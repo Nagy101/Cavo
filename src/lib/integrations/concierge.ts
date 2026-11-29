@@ -10,6 +10,28 @@ import type { BookingFormValues } from "@/lib/validations/booking";
 import type { EventInquiryFormValues } from "@/lib/validations/events";
 import type { VenueSlug } from "@/types/cavo";
 
+const OCCASION_AR_MAP: Record<string, string> = {
+  "Casual Dining / Coffee": "غداء أو عشاء أو قهوة",
+  "Morning Nile Breakfast": "فطار الصباح على النيل",
+  "Sunset / Romantic Evening": "أمسية غروب أو عشاء خاص",
+  "Birthday / Celebration": "عيد ميلاد أو احتفال",
+  "Business Hosting": "لقاء عمل أو استضافة",
+};
+
+const EVENT_TYPE_AR_MAP: Record<string, string> = {
+  "Birthday Celebration": "حفل عيد ميلاد",
+  "Proposal / Anniversary": "خطوبة أو عيد زواج",
+  "Corporate / VIP Hosting": "عشاء شركات وكبار الشخصيات",
+  "Private Family Feast": "عزومة عائلية خاصة",
+};
+
+const SETUP_AR_MAP: Record<string, string> = {
+  "Floral & Table Styling": "تنسيق زهور وديكور طاولات",
+  "Curated Dining Spread": "سفرة ومأكولات مخصصة للمجموعة",
+  "Music / Acoustic Setup": "تجهيز موسيقى وصوتيات",
+  "Celebration Cake": "تورتة احتفال خاصة",
+};
+
 export interface ConciergeEndpoint {
   whatsappDigits: string;
   phoneDisplay: string;
@@ -55,17 +77,20 @@ export function formatBookingWhatsAppMessage(
     ] ?? data.seatingPreference;
 
   if (locale === "ar") {
+    const occasionAr = data.occasion
+      ? OCCASION_AR_MAP[data.occasion] ?? data.occasion
+      : "";
     return [
-      `مرحباً فريق كافو آيلاند (${concierge.venueName.ar})`,
-      `مرجع الطلب: ${referenceId}`,
+      `أهلاً فريق كافو آيلاند (${concierge.venueName.ar})`,
+      `رقم الطلب: ${referenceId}`,
       `الاسم: ${data.fullName}`,
       `الموبايل: ${data.phone}`,
       data.email ? `البريد الإلكتروني: ${data.email}` : "",
-      `الوجهة المطلوبة: ${concierge.venueName.ar}`,
-      seatingLabel ? `تفضيل الجلسة: ${seatingLabel}` : "",
+      `الوجهة: ${concierge.venueName.ar}`,
+      seatingLabel ? `الجلسة المفضلة: ${seatingLabel}` : "",
       `التاريخ والوقت: ${data.date} الساعة ${data.time}`,
       `عدد الأفراد: ${data.guests}`,
-      data.occasion ? `المناسبة: ${data.occasion}` : "",
+      occasionAr ? `المناسبة: ${occasionAr}` : "",
       data.specialRequests ? `ملاحظات: ${data.specialRequests}` : "",
     ]
       .filter(Boolean)
@@ -94,23 +119,27 @@ export function formatEventWhatsAppMessage(
   referenceId: string,
   locale: Locale
 ): string {
+  const matchedVenue = getVenueBySlug(data.preferredVenue);
+
   if (locale === "ar") {
+    const eventTypeAr = EVENT_TYPE_AR_MAP[data.eventType] ?? data.eventType;
+    const venueAr = matchedVenue?.name.ar ?? data.preferredVenue;
+    const setupAr = data.setupPreferences.map((item) => SETUP_AR_MAP[item] ?? item);
+
     return [
-      `استفسار مناسبة خاصة — كافو آيلاند`,
-      `مرجع الطلب: ${referenceId}`,
+      `طلب حجز مناسبة خاصة — كافو آيلاند`,
+      `رقم الطلب: ${referenceId}`,
       `الاسم: ${data.fullName}`,
       `الموبايل: ${data.phone}`,
       `البريد الإلكتروني: ${data.email}`,
-      `نوع المناسبة: ${data.eventType}`,
-      `الوجهة المفضلة: ${data.preferredVenue}`,
+      `نوع المناسبة: ${eventTypeAr}`,
+      `المكان المفضل: ${venueAr}`,
       `التاريخ والوقت: ${data.preferredDate} الساعة ${data.preferredTime}`,
       `عدد الضيوف: ${data.guestsCount}`,
       data.budgetRange ? `الميزانية التقريبية: ${data.budgetRange}` : "",
-      data.setupPreferences.length
-        ? `التجهيزات المطلوبة: ${data.setupPreferences.join("، ")}`
-        : "",
+      setupAr.length ? `التجهيزات المطلوبة: ${setupAr.join("، ")}` : "",
       data.additionalRequirements
-        ? `متطلبات إضافية: ${data.additionalRequirements}`
+        ? `ملاحظات إضافية: ${data.additionalRequirements}`
         : "",
     ]
       .filter(Boolean)
@@ -124,7 +153,7 @@ export function formatEventWhatsAppMessage(
     `Phone: ${data.phone}`,
     `Email: ${data.email}`,
     `Event Type: ${data.eventType}`,
-    `Preferred Venue: ${data.preferredVenue}`,
+    `Preferred Venue: ${matchedVenue?.name.en ?? data.preferredVenue}`,
     `Date & Time: ${data.preferredDate} at ${data.preferredTime}`,
     `Estimated Guests: ${data.guestsCount}`,
     data.budgetRange ? `Budget Range: ${data.budgetRange}` : "",

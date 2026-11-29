@@ -24,11 +24,11 @@ export const dayToNightChapters: DayToNightChapter[] = [
     venueLabel: { en: "Main Restaurant", ar: "المطعم الرئيسي" },
     headline: {
       en: "Sunlight Across the Timber Pergola.",
-      ar: "أشعة الصباح على البرجولا الخشبية.",
+      ar: "صباح مشرق على النيل.",
     },
     description: {
       en: "Bright Nile light pours through panoramic glass as guests gather for Egyptian and continental breakfasts, flaky croissants, and CAVO espresso.",
-      ar: "ضوء النيل الصباحي يملأ الصالة مع تشكيلة الفطار المصري والأوروبي والكرواسون الطازج وفنجان كابتشينو كافو.",
+      ar: "ابدأ يومك في هدوء الصباح أمام النيل مع الفطار المصري والأوروبي، الكرواسون الطازج، وفنجان قهوة من كافو.",
     },
     image: "/media/hero/main-day.jpg",
     theme: "soft-white",
@@ -42,11 +42,11 @@ export const dayToNightChapters: DayToNightChapter[] = [
     venueLabel: { en: "Main Restaurant & Boat", ar: "المطعم والمركب" },
     headline: {
       en: "Long Lunches at Water Level.",
-      ar: "غداء ممتد بمحاذاة المياه.",
+      ar: "غداء رايق على النيل مباشرة.",
     },
     description: {
       en: "Passing riverboats drift past open-air tables and plush window booths while fresh salads, baked tajins, wood-fired pizzas, and iced drinks arrive.",
-      ar: "المراكب النيلية تمر بهدوء أمام الجلسات المفتوحة وبوثات النوافذ وسط السلطات الطازجة والطواجن والبيتزا والمشروبات المثلجة.",
+      ar: "طاولات مفتوحة وجلسات مريحة على النيل مع تشكيلة السلطات والطواجن والبيتزا والمشروبات المنعشة.",
     },
     image: "/media/hero/main-terrace.jpg",
     theme: "ivory",
@@ -55,16 +55,16 @@ export const dayToNightChapters: DayToNightChapter[] = [
     id: "sunset",
     order: "03",
     periodLabel: { en: "Sunset", ar: "الغروب" },
-    timeRange: { en: "Golden Hour", ar: "الساعة الذهبية" },
+    timeRange: { en: "Golden Hour", ar: "وقت الغروب" },
     venueSlug: "private-yacht",
     venueLabel: { en: "Boat & Private Yacht", ar: "المركب واليخت الخاص" },
     headline: {
       en: "Warm Bronze Reflections on the Nile.",
-      ar: "انعكاسات الغروب الذهبية على النهر.",
+      ar: "أحلى وقت على النيل قبل المغرب.",
     },
     description: {
       en: "As Cairo shifts from blue sky to dusk, backlit CAVO architecture warms the lounge while Yachts by Cavo and the open Boat deck welcome evening guests.",
-      ar: "مع تحول السماء إلى الغسق تتوهج الإضاءة الذهبية حول شعار كافو وتبدأ أمسيات سطح المركب وإبحار اليخت الخاص.",
+      ar: "مع هدوء الشمس وألوان الغروب فوق الزمالك، تبدأ سهرات سطح المركب ورحلات اليخت الخاص على النيل.",
     },
     image: "/media/hero/main-evening.jpg",
     theme: "espresso",
@@ -75,14 +75,14 @@ export const dayToNightChapters: DayToNightChapter[] = [
     periodLabel: { en: "Night", ar: "الليل" },
     timeRange: { en: "Until 4:00 AM", ar: "حتى 4:00 فجراً" },
     venueSlug: "elite",
-    venueLabel: { en: "Elite & Boat After Dark", ar: "إيليت وأمسيات الليل" },
+    venueLabel: { en: "Elite & Boat After Dark", ar: "كافو إيليت وسهرات الليل" },
     headline: {
       en: "Intimate Lamps & City Lights Until Dawn.",
-      ar: "مصابيح خافتة وأضواء القاهرة حتى الفجر.",
+      ar: "عشاء هادئ وسهرة حتى الفجر.",
     },
     description: {
       en: "Matte-black table lamps illuminate fine dinners at CAVO Elite while live music nights and skyline views carry hospitality until 4:00 AM.",
-      ar: "مصابيح الطاولات الخافتة تحتضن عشاء كافو إيليت الفاخر بالتوازي مع ليالي الموسيقى الحية وإطلالة النيل حتى الرابعة فجراً.",
+      ar: "إضاءة دافئة على الطاولات وأطباق عشاء مميزة في كافو إيليت، إلى جانب ليالي الموسيقى الحية وإطلالة القاهرة حتى الرابعة فجراً.",
     },
     image: "/media/venues/elite/elite-night-dinner.jpg",
     theme: "obsidian",
@@ -101,70 +101,70 @@ export interface FinderIntent {
 export const experienceFinderIntents: FinderIntent[] = [
   {
     id: "dining",
-    questionTag: { en: "Dining & Food", ar: "طعام وضيافة" },
+    questionTag: { en: "Dining & Food", ar: "فطار أو غداء" },
     title: {
       en: "Dining & Food",
-      ar: "الفطار، الغداء، والقهوة المختصة",
+      ar: "فطار، غداء، وقهوة على النيل",
     },
     subtitle: {
       en: "All-day kitchen menu, morning brunch spreads, and sunlit timber architecture.",
-      ar: "منيو متكامل طوال اليوم مع فطار الصباح وتصميم البرجولا الخشبية الدافئة.",
+      ar: "منيو كامل طوال اليوم مع فطار الصباح وجلسات دافئة مطلة على النيل.",
     },
     recommendedVenue: "main-restaurant",
     recommendationNote: {
       en: "Recommended: Main Restaurant · Open daily from 8:00 AM",
-      ar: "الاختيار الأنسب: المطعم الرئيسي · مفتوح يومياً من 8:00 صباحاً",
+      ar: "نرشح لك: المطعم الرئيسي · مفتوح يومياً من 8:00 صباحاً",
     },
   },
   {
     id: "breeze",
-    questionTag: { en: "A Night by the Nile", ar: "أمسية على النيل" },
+    questionTag: { en: "A Night by the Nile", ar: "قعدة مفتوحة على النيل" },
     title: {
       en: "A Night by the Nile",
-      ar: "أمسية مفتوحة على ضفاف النيل",
+      ar: "سهرة في الهواء الطلق على النيل",
     },
     subtitle: {
       en: "Open-air riverfront seating, mocktails, shisha, and passing Nile boats at sunset & night.",
-      ar: "جلسات هواء طلق مباشرة فوق النهر مع الموكتيلات والشيشة وأضواء القاهرة.",
+      ar: "جلسات مفتوحة مباشرة على النيل مع الموكتيلات والشيشة وإطلالة الزمالك.",
     },
     recommendedVenue: "boat",
     recommendationNote: {
       en: "Recommended: Boat · Open-air Nile City deck",
-      ar: "الاختيار الأنسب: المركب (Boat) · سطح مفتوح مباشرة على النيل",
+      ar: "نرشح لك: المركب · جلسات مفتوحة مباشرة على النيل",
     },
   },
   {
     id: "celebrate",
-    questionTag: { en: "Private Celebration", ar: "احتفال خاص" },
+    questionTag: { en: "Private Celebration", ar: "مناسبة خاصة أو يخت" },
     title: {
       en: "Private Celebration",
-      ar: "مناسبة خاصة أو رحلة يخت",
+      ar: "احتفال خاص أو رحلة يخت",
     },
     subtitle: {
       en: "Birthdays, proposals, family milestones, or VIP dinners arranged aboard Yachts by Cavo.",
-      ar: "أعياد ميلاد، خطوبة، أو عزومة خاصة تُرتّب على متن اليخت الخاص.",
+      ar: "أعياد ميلاد، خطوبة، أو عزومة خاصة على متن اليخت الخاص.",
     },
     recommendedVenue: "private-yacht",
     recommendationNote: {
       en: "Recommended: Private Yacht (Yachts by Cavo) · +20 128 666 6482",
-      ar: "الاختيار الأنسب: اليخت الخاص (Yachts by Cavo) · 01286666482",
+      ar: "نرشح لك: اليخت الخاص (يخوت كافو) · 01286666482",
     },
   },
   {
     id: "nightlife",
-    questionTag: { en: "Nightlife", ar: "سهر وأجواء راقية" },
+    questionTag: { en: "Nightlife", ar: "عشاء راقٍ وسهر" },
     title: {
       en: "Nightlife & Elevated Dinner",
-      ar: "أجواء السهر والعشاء الهادئ",
+      ar: "عشاء هادئ وسهرة راقية",
     },
     subtitle: {
       en: "Candlelit booths, ambient lamps, refined dining, and late-night rhythm until 4:00 AM.",
-      ar: "بوثات بإضاءة خافتة، أطباق مميزة، وموسيقى مسائية حتى 4:00 فجراً.",
+      ar: "جلسات بإضاءة خافتة، أطباق مختارة، وأجواء مسائية هادئة حتى 4:00 فجراً.",
     },
     recommendedVenue: "elite",
     recommendationNote: {
       en: "Recommended: CAVO Elite · Dedicated Desk (+20 121 201 1201)",
-      ar: "الاختيار الأنسب: كافو إيليت (CAVO Elite) · 01212011201",
+      ar: "نرشح لك: كافو إيليت · 01212011201",
     },
   },
 ];
@@ -180,55 +180,55 @@ export const faqItems: FaqItem[] = [
     id: "difference",
     question: {
       en: "What distinguishes Main Restaurant, Boat, Private Yacht, and Elite?",
-      ar: "ما الفرق بين المطعم الرئيسي، المركب (Boat)، اليخت الخاص، وإيليت (Elite)؟",
+      ar: "إيه الفرق بين المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت؟",
     },
     answer: {
       en: "All four experiences are part of CAVO Island at Nile City Boat, Zamalek. Main Restaurant offers indoor all-day dining (8:00 AM–4:00 AM); Boat delivers open-air riverside tables directly above the Nile; Private Yacht (Yachts by Cavo) provides private chartered Nile cruises arranged per inquiry; and Elite offers a quieter, candlelit fine-dining and late-night lounge setting.",
-      ar: "التجارب الأربع تتبع علامة كافو آيلاند في مركب نايل سيتي بالزمالك: المطعم الرئيسي يقدّم الضيافة طوال اليوم داخل القاعة المعمارية؛ المركب (Boat) يوفر جلسات مفتوحة في الهواء الطلق مباشرة على النيل؛ اليخت الخاص (Yachts by Cavo) يختص بالرحلات والحفلات الخاصة؛ وإيليت (Elite) يقدّم تجربة عشاء وسهر أكثر هدوءاً وفخامة.",
+      ar: "الأربع تجارب موجودة في كافو آيلاند على مركب نايل سيتي بالزمالك: المطعم الرئيسي لقعدة داخلية مريحة طوال اليوم من الفطار للعشاء، والمركب لجلسات الهواء الطلق المباشرة على النيل، واليخت الخاص لرحلات ومناسبات خاصة بالكامل، وكافو إيليت لأجواء عشاء وسهر أكثر هدوءاً وخصوصية.",
     },
   },
   {
     id: "taxes",
     question: {
       en: "Are service charge and VAT included in the listed menu prices?",
-      ar: "هل أسعار المنيو تشمل رسوم الخدمة والضريبة؟",
+      ar: "هل أسعار المنيو شاملة الخدمة والضريبة؟",
     },
     answer: {
       en: "Per CAVO's official digital menu, listed prices are in EGP before a 12% service charge and 14% VAT. Our interactive menu includes a transparent pre-visit estimator showing subtotal, 12% service, and 14% VAT.",
-      ar: "كما هو موضح في المنيو الرسمي: الأسعار المعلنة بالجنيه المصري قبل إضافة 12% خدمة و14% ضريبة قيمة مضافة. أضفنا في صفحة المنيو حاسبة تقديرية توضّح المبلغ النهائي بشفافية قبل الطلب.",
+      ar: "أسعار المنيو بالجنيه المصري غير شاملة 12% خدمة و14% ضريبة قيمة مضافة. وتقدر تستخدم حاسبة الفاتورة في صفحة المنيو لتعرف الإجمالي الصافي شامل الخدمة والضريبة بوضوح قبل الزيارة.",
     },
   },
   {
     id: "location",
     question: {
       en: "Where is CAVO Island located?",
-      ar: "أين يقع كافو آيلاند بالتحديد؟",
+      ar: "فين موقع كافو آيلاند بالتحديد؟",
     },
     answer: {
       en: "CAVO Island is located aboard Nile City Boat along the Zamalek Nile Corniche in Cairo, Egypt. Use the Directions button on this page to open the route directly in Google Maps.",
-      ar: "يقع كافو آيلاند على متن مركب نايل سيتي بكورنيش الزمالك، القاهرة. اضغط على زر (افتح الاتجاهات) لفتح المسار مباشرة على خرائط جوجل.",
+      ar: "موقعنا على مركب نايل سيتي، كورنيش الزمالك، القاهرة. اضغط على زر «الاتجاهات» لفتح الطريق مباشرة على خرائط جوجل.",
     },
   },
   {
     id: "parking",
     question: {
       en: "Is parking or valet available near Nile City Boat?",
-      ar: "هل تتوافر مواقف سيارات أو خدمة Valet أمام المركب؟",
+      ar: "هل يوجد جراج أو خدمة فاليه أمام المركب؟",
     },
     answer: {
       en: "Parking and valet arrangements along the corniche can vary by evening peak hours—please ask our host team when confirming your reservation so they can advise the smoothest arrival option.",
-      ar: "تختلف خيارات الركن والـ Valet على الكورنيش حسب التوقيت والذروة؛ يُرجى سؤال فريق الاستقبال عند تأكيد الحجز لإرشادك لأسهل مدخل وموقف متاح.",
+      ar: "تتوفر خيارات الفاليه والركن على الكورنيش أمام المركب وقد تختلف حسب أوقات الزحمة المسائية؛ اسأل فريق الاستقبال عند تأكيد حجزك ليدلك على أسهل مدخل.",
     },
   },
   {
     id: "confirmations",
     question: {
       en: "Does submitting the booking form confirm my table immediately?",
-      ar: "هل إرسال نموذج الحجز عبر الموقع يعني تأكيد الطاولة تلقائياً؟",
+      ar: "هل إرسال طلب الحجز من الموقع يؤكد الطاولة فوراً؟",
     },
     answer: {
       en: "Submitting prepares an organized reservation request routed to the dedicated WhatsApp desk for your chosen venue. Live table or yacht availability is not automated yet—your reservation becomes confirmed only once our host team replies.",
-      ar: "إرسال النموذج يجهّز طلب حجز منظم ويوجّهه مباشرة لرقم الواتساب الخاص بالوجهة المختارة. لا توجد أتمتة لحظية لتوافر الطاولات، ويُعتبر الحجز مؤكداً فقط بعد رد فريق الاستقبال.",
+      ar: "إرسال النموذج يجهّز تفاصيل حجزك ويرسلها مباشرة على واتساب فريق الاستقبال الخاص بالوجهة التي اخترتها، ويتأكد الحجز فور رد الفريق عليك ومراجعة التوافر.",
     },
   },
   {
@@ -238,8 +238,8 @@ export const faqItems: FaqItem[] = [
       ar: "ما هي مواعيد العمل في كافو؟",
     },
     answer: {
-      en: "CAVO's published schedule runs daily from 8:00 AM to 4:00 AM (with 24/7 hospitality noted on CAVO's official Instagram profile). Private Yacht cruises are scheduled directly upon charter inquiry.",
-      ar: "مواعيد العمل المنشورة يومياً من 8:00 صباحاً حتى 4:00 فجراً (كما يُشار على إنستغرام كافو إلى خدمة ممتدة 24/7). مواعيد اليخت الخاص تُنسّق بالطلب المسبق.",
+      en: "CAVO's published schedule runs daily from 8:00 AM to 4:00 AM. Private Yacht cruises are scheduled directly upon charter inquiry.",
+      ar: "نستقبلكم يومياً من 8:00 صباحاً حتى 4:00 فجراً، أما رحلات اليخت الخاص فتُحجز وتُنسّق مسبقاً مع فريق اليخوت حسب الموعد المناسب لك.",
     },
   },
 ];

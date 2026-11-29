@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "CAVO Island",
     description:
       "Four Nile venues aboard Nile City Boat, Zamalek: Main Restaurant, Boat, Private Yacht (Yachts by Cavo), and CAVO Elite.",
-    start_url: "/en",
+    start_url: "/",
     display: "standalone",
     background_color: "#f6f3ee",
     theme_color: "#2c241d",

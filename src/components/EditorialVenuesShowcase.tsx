@@ -27,7 +27,7 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
             <Compass className="h-4 w-4 shrink-0 text-[var(--cavo-gold-deep)]" />
             <span className="text-xs font-bold text-[var(--cavo-ink)]">
               {isAr
-                ? "اختر أجواء زيارتك لنرشّح لك الوجهة الأنسب:"
+                ? "اختر الأجواء التي تفضلها لنرشّح لك المكان الأنسب:"
                 : "Select your mood for an instant venue match:"}
             </span>
           </div>
@@ -68,7 +68,7 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
               onClick={() => setSelectedIntentId(null)}
               className="text-[11px] font-semibold text-[var(--cavo-smoke)] underline hover:text-[var(--cavo-ink)]"
             >
-              {isAr ? "عرض الكل بالتساوي" : "Reset"}
+              {isAr ? "عرض الكل" : "Reset"}
             </button>
           </div>
         )}

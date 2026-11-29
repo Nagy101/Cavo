@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -38,7 +38,7 @@ import {
 import { localePath, type Locale } from "@/lib/i18n";
 import { getTodayCairoDateString } from "@/lib/validations/booking";
 import {
-  eventInquirySchema,
+  getEventInquirySchema,
   type EventInquiryFormValues,
 } from "@/lib/validations/events";
 
@@ -144,6 +144,8 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
   const [submitError, setSubmitError] = useState("");
   const [result, setResult] = useState<SubmissionResult | null>(null);
 
+  const localizedSchema = useMemo(() => getEventInquirySchema(locale), [locale]);
+
   const {
     register,
     handleSubmit,
@@ -151,7 +153,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<EventInquiryFormValues>({
-    resolver: zodResolver(eventInquirySchema),
+    resolver: zodResolver(localizedSchema),
     defaultValues: {
       fullName: "",
       phone: "",
@@ -218,13 +220,13 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--cavo-gold)]/40 bg-[#f1ede6] px-3 py-1 font-mono text-xs font-bold text-[var(--cavo-gold-deep)]">
-              <span>{isAr ? "مرجع المناسبة:" : "EVENT BRIEF:"}</span>
+              <span>{isAr ? "رقم الطلب:" : "EVENT BRIEF:"}</span>
               <span>{result.referenceId}</span>
             </div>
 
             <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-4xl">
               {isAr
-                ? "تم تجهيز ملف المناسبة الخاصة بنجاح"
+                ? "تفاصيل مناسبتك جاهزة للإرسال"
                 : "Your Private Event Brief Is Ready"}
             </h2>
 
@@ -232,7 +234,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cavo-terracotta)]" />
               <span>
                 {isAr
-                  ? "خطوة أخيرة: اضغط على زر (إرسال الملف عبر واتساب) ليراجع فريق يخوت ومناسبات كافو الإتاحة والسعة والتكلفة المخصصة لمناسبتك."
+                  ? "خطوة أخيرة: اضغط على «إرسال التفاصيل عبر واتساب» ليتواصل معك فريق اليخوت والمناسبات ويؤكد لك التوافر والتكلفة."
                   : "Final step: tap (Send Brief via WhatsApp) so our Private Events & Yachts team can confirm availability, capacity, and tailored pricing."}
               </span>
             </div>
@@ -294,7 +296,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
             <MessageCircle className="h-4 w-4" />
             <span>
               {isAr
-                ? `إرسال الملف عبر واتساب (${result.conciergePhone})`
+                ? `إرسال التفاصيل عبر واتساب (${result.conciergePhone})`
                 : `Send Brief via WhatsApp (${result.conciergePhone})`}
             </span>
           </a>
@@ -774,10 +776,10 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
             <span>
               {isSubmitting
                 ? isAr
-                  ? "جاري تجهيز ملف المناسبة..."
+                  ? "جاري تجهيز الطلب..."
                   : "Preparing Event Brief..."
                 : isAr
-                  ? "تجهيز وإرسال ملف المناسبة الخاصة"
+                  ? "تجهيز وإرسال طلب المناسبة"
                   : "Prepare & Submit Event Inquiry"}
             </span>
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -805,7 +807,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
 
             <div className="absolute inset-x-3.5 bottom-3">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-[#dfc398]">
-                {isAr ? "ملخص المناسبة الحية" : "LIVE CHARTER BRIEF"}
+                {isAr ? "ملخص طلبك" : "LIVE CHARTER BRIEF"}
               </p>
               <h3 className="font-display text-2xl font-semibold text-white">
                 {selectedEventLabel}

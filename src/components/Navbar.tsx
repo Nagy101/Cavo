@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { LocaleSwitchButton } from "@/components/LocaleSwitchButton";
 import { navCopy } from "@/data/copy";
 import { venues } from "@/data/venues";
 import { trackCavoEvent } from "@/lib/analytics";
@@ -33,7 +34,6 @@ export function Navbar({ locale }: NavbarProps) {
   const megaContainerRef = useRef<HTMLDivElement>(null);
 
   const copy = navCopy[locale];
-  const otherLocale: Locale = locale === "en" ? "ar" : "en";
 
   useEffect(() => {
     let rafId: number | null = null;
@@ -97,9 +97,6 @@ export function Navbar({ locale }: NavbarProps) {
       window.removeEventListener("mousedown", onPointerDown);
     };
   }, [megaOpen]);
-
-  const subPath = pathname.replace(/^\/(en|ar)(?=\/|$)/, "");
-  const switchHref = `/${otherLocale}${subPath}`;
 
   const primaryLinks = [
     { href: localePath(locale, "menu"), label: copy.menu },
@@ -182,7 +179,7 @@ export function Navbar({ locale }: NavbarProps) {
                     >
                       <Sparkles className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
                       {isAr
-                        ? "أربع تجارب فاخرة على مركب نايل سيتي"
+                        ? "أربع تجارب على مركب نايل سيتي · الزمالك"
                         : "FOUR NILE VENUES · ONE DESTINATION"}
                     </span>
                     <Link
@@ -191,7 +188,7 @@ export function Navbar({ locale }: NavbarProps) {
                       className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--cavo-gold-deep)] transition hover:text-[var(--cavo-terracotta)]"
                     >
                       <span>
-                        {isAr ? "استعراض جميع التجارب" : "All Experiences"}
+                        {isAr ? "كل التجارب" : "All Experiences"}
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                     </Link>
@@ -247,12 +244,12 @@ export function Navbar({ locale }: NavbarProps) {
                       <div>
                         <p className="text-xs font-bold text-[var(--cavo-ink)]">
                           {isAr
-                            ? "المناسبات الخاصة وحجز اليخت (Yachts by Cavo)"
+                            ? "المناسبات الخاصة واليخت الخاص"
                             : "Private Events & Yachts by Cavo Charters"}
                         </p>
                         <p className="text-[11px] text-[var(--cavo-smoke)]">
                           {isAr
-                            ? "أعياد الميلاد، الخطوبة، وعزومات اليخت واللاونج الخاص"
+                            ? "أعياد ميلاد، خطوبة، وعزومات خاصة على النيل"
                             : "Birthdays, proposals, corporate dinners & private Nile cruises"}
                         </p>
                       </div>
@@ -290,19 +287,18 @@ export function Navbar({ locale }: NavbarProps) {
 
         {/* Desktop Actions */}
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href={switchHref}
-            onClick={() =>
-              trackCavoEvent("language_change", {
-                from: locale,
-                to: otherLocale,
-              })
+          <LocaleSwitchButton
+            locale={locale}
+            ariaLabel={
+              isAr
+                ? "Switch website language to English"
+                : "التبديل إلى اللغة العربية"
             }
             className="cavo-btn-pearl inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
           >
             <Globe className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
             <span>{copy.switchLabel}</span>
-          </Link>
+          </LocaleSwitchButton>
 
           <Link
             href={localePath(locale, "book")}
@@ -318,18 +314,18 @@ export function Navbar({ locale }: NavbarProps) {
 
         {/* Mobile Actions: Clean & Airy Language Switch + Menu Drawer Trigger */}
         <div className="flex items-center gap-2 lg:hidden">
-          <Link
-            href={switchHref}
-            onClick={() =>
-              trackCavoEvent("language_change", {
-                from: locale,
-                to: otherLocale,
-              })
+          <LocaleSwitchButton
+            locale={locale}
+            ariaLabel={
+              isAr
+                ? "Switch website language to English"
+                : "التبديل إلى اللغة العربية"
             }
-            className="cavo-btn-pearl rounded-full px-3.5 py-1.5 text-xs font-semibold"
+            className="cavo-btn-pearl inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
-            {copy.switchLabel}
-          </Link>
+            <Globe className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
+            <span>{copy.switchLabel}</span>
+          </LocaleSwitchButton>
 
           <button
             type="button"
@@ -422,6 +418,22 @@ export function Navbar({ locale }: NavbarProps) {
             >
               {copy.reserve}
             </Link>
+
+            <LocaleSwitchButton
+              locale={locale}
+              onBeforeSwitch={() => setMobileOpen(false)}
+              ariaLabel={
+                isAr
+                  ? "Switch website language to English"
+                  : "التبديل إلى اللغة العربية"
+              }
+              className="cavo-btn-pearl mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-xs font-semibold"
+            >
+              <Globe className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
+              <span>
+                {isAr ? "Switch to English" : "التصفح بالعربية"}
+              </span>
+            </LocaleSwitchButton>
           </div>
         </div>
       )}

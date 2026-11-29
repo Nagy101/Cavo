@@ -58,7 +58,7 @@ const venueAtmosphereSpecs: Record<
     icon: "sun",
     setting: {
       en: "Indoor Sunlit Timber Hall",
-      ar: "قاعة داخلية بالبرجولا الخشبية",
+      ar: "قاعة داخلية بإطلالة على النيل",
     },
     bestTime: {
       en: "8:00 AM Morning to Evening",
@@ -66,11 +66,11 @@ const venueAtmosphereSpecs: Record<
     },
     vibe: {
       en: "Sunlit Calm & Oriental Live Nights",
-      ar: "إشراقة الصباح وسهرات الطرب الحي",
+      ar: "هدوء الصباح وسهرات الطرب الحي",
     },
     musicAndStyle: {
       en: "Acoustic Oriental Bands & Match Nights",
-      ar: "فرق طرب حي (تختيستا) وشاشات مباريات",
+      ar: "فرق طرب حي (تختيستا) وعرض المباريات",
     },
   },
   boat: {
@@ -79,19 +79,19 @@ const venueAtmosphereSpecs: Record<
     icon: "wind",
     setting: {
       en: "Open-Air Riverside Deck",
-      ar: "سطح مفتوح مباشرة فوق النيل",
+      ar: "جلسات مفتوحة على النيل مباشرة",
     },
     bestTime: {
       en: "Golden Sunset to 4:00 AM",
-      ar: "من ساعة الغروب حتى 4:00 فجراً",
+      ar: "من وقت الغروب حتى 4:00 فجراً",
     },
     vibe: {
       en: "River Breeze, Shisha & Skyline Lights",
-      ar: "نسمة النيل، الشيشة وأضواء القاهرة",
+      ar: "هواء النيل، شيشة، وأضواء القاهرة",
     },
     musicAndStyle: {
       en: "Upbeat Riverside Social Lounge",
-      ar: "أجواء اجتماعية مفتوحة بمحاذاة المياه",
+      ar: "أجواء اجتماعية مفتوحة على النيل",
     },
   },
   "private-yacht": {
@@ -100,11 +100,11 @@ const venueAtmosphereSpecs: Record<
     icon: "anchor",
     setting: {
       en: "Cruising Private Nile Yacht",
-      ar: "يخت خاص يبحر في قلب النيل",
+      ar: "يخت خاص يبحر في النيل",
     },
     bestTime: {
       en: "Custom Daylight, Sunset or Night Charter",
-      ar: "رحلات نهارية أو غروب أو ليلية بالحجز",
+      ar: "رحلات نهارية أو غروب أو مسائية بالحجز",
     },
     vibe: {
       en: "100% Private Milestone Celebrations",
@@ -112,28 +112,28 @@ const venueAtmosphereSpecs: Record<
     },
     musicAndStyle: {
       en: "Custom Sound, Decor & Onboard Dining",
-      ar: "موسيقى وتجهيز وسفرة خاصة حسب طلبك",
+      ar: "موسيقى وتجهيز وسفرة حسب طلبك",
     },
   },
   elite: {
     moodId: "nightlife",
-    moodLabel: { en: "Fine Dinner & Late Night", ar: "عشاء فاخر وسهر راقٍ" },
+    moodLabel: { en: "Fine Dinner & Late Night", ar: "عشاء راقٍ وسهر" },
     icon: "moon",
     setting: {
       en: "Panoramic Booths & Ambient Lamps",
-      ar: "بوثات بانورامية وإضاءة خافتة",
+      ar: "بوثات مطلة على النيل وإضاءة هادئة",
     },
     bestTime: {
       en: "Lunch to Late Night (4:00 AM)",
-      ar: "من الغداء حتى السهر المتأخر (4 فجراً)",
+      ar: "من الغداء حتى 4:00 فجراً",
     },
     vibe: {
       en: "Intimate Fine Dining & VIP Lounge",
-      ar: "هدوء راقٍ وعشاء على أضواء النيل",
+      ar: "هدوء وخصوصية وعشاء على النيل",
     },
     musicAndStyle: {
       en: "Curated Deep Lounge & Fine Ambience",
-      ar: "موسيقى مختارة وخصوصية عالية",
+      ar: "موسيقى مختارة وأجواء راقية",
     },
   },
 };
@@ -234,7 +234,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                   <Sparkles className="h-3 w-3 shrink-0 text-[var(--cavo-gold)]" />
                   <span className={isAr ? "" : "editorial-eyebrow-en"}>
                     {isAr
-                      ? "أربع عوالم على مركب نايل سيتي"
+                      ? "أربع تجارب على مركب نايل سيتي"
                       : "FOUR WORLDS ABOARD NILE CITY BOAT"}
                   </span>
                 </div>
@@ -243,9 +243,9 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
               <h1 className="font-display text-2xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-4xl lg:text-[46px]">
                 {isAr ? (
                   <>
-                    أربع تجارب ضيافة على النيل،{" "}
+                    أربع تجارب على النيل،{" "}
                     <span className="cavo-gold-text">
-                      لكل لحظة عالمها الخاص.
+                      اختر المكان الذي يناسب يومك.
                     </span>
                   </>
                 ) : (
@@ -260,7 +260,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
 
               <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
                 {isAr
-                  ? "استكشف الفرق بين المطعم الرئيسي، المركب المفتوح (Boat)، اليخت الخاص، وكافو إيليت — قارن الأجواء والجلسات وتصفح صور كل وجهة بهدوء قبل الحجز."
+                  ? "تعرّف على الفرق بين المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت — قارن الأجواء والجلسات وتصفح صور كل مكان قبل الحجز."
                   : "Discover Main Restaurant, the open-air Boat deck, Yachts by Cavo, and CAVO Elite—compare settings, browse live venue photography, and reserve your preferred table."}
               </p>
             </div>
@@ -272,7 +272,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--cavo-gold-deep)] sm:text-xs">
                     <Compass className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
                     {isAr
-                      ? "ما هو مود زيارتك اليوم؟ (اضغط للترشيح):"
+                      ? "ما الأجواء التي تفضلها اليوم؟"
                       : "What's Your Mood Today? (Tap to Match):"}
                   </span>
                   {highlightedSlug !== "all" && (
@@ -628,7 +628,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
               </span>
               <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-3xl">
                 {isAr
-                  ? "الفرق بين تجارب كافو الأربع في نظرة واحدة."
+                  ? "مقارنة سريعة بين تجارب كافو الأربع."
                   : "Compare All Four Experiences Side by Side."}
               </h2>
             </div>
@@ -638,7 +638,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
               className="cavo-btn-gold inline-flex items-center gap-1.5 self-start rounded-full px-5 py-2.5 text-xs font-semibold sm:self-auto"
             >
               <CalendarCheck className="h-3.5 w-3.5" />
-              <span>{isAr ? "انتقل لصفحة الحجز" : "Go to Reservation Form"}</span>
+              <span>{isAr ? "احجز الآن" : "Go to Reservation Form"}</span>
             </Link>
           </div>
 
@@ -813,7 +813,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
               </span>
               <h2 className="font-display text-2xl font-semibold text-white sm:text-4xl">
                 {isAr
-                  ? "صمّم مناسبتك الخاصة على يخت كافو أو سطح المركب."
+                  ? "احتفل بمناسبتك الخاصة على يخت كافو أو سطح المركب."
                   : "Tailor Your Private Event Aboard Yachts by Cavo."}
               </h2>
             </div>
@@ -824,7 +824,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                 className="cavo-btn-gold inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold"
               >
                 <span>
-                  {isAr ? "خطط لمناسبتك الخاصة" : "Plan a Private Event"}
+                  {isAr ? "خطط لمناسبتك" : "Plan a Private Event"}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </Link>
@@ -834,7 +834,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#d6bc96]/45 bg-white/10 px-5 py-3 text-xs font-semibold text-[#f8f2e8] backdrop-blur-sm transition hover:bg-white/20"
               >
                 <UtensilsCrossed className="h-3.5 w-3.5 text-[#e5caa4]" />
-                <span>{isAr ? "استعرض المنيو" : "Explore Menu"}</span>
+                <span>{isAr ? "تصفح المنيو" : "Explore Menu"}</span>
               </Link>
             </div>
           </div>

@@ -15,19 +15,19 @@ export const venues: VenueData[] = [
     },
     role: {
       en: "All-Day Dining & Lounge",
-      ar: "ضيافة طوال اليوم",
+      ar: "مطعم ولاونج طوال اليوم",
     },
     tagline: {
       en: "Sunlit Nile mornings flowing into warm timber-pergola evenings.",
-      ar: "صباحات مشمسة على النيل تمتد إلى أمسيات دافئة تحت البرجولا الخشبية.",
+      ar: "صباح مشمس على النيل وأمسيات دافئة في قلب الزمالك.",
     },
     shortDesc: {
       en: "Breakfast, specialty coffee, main kitchen signatures, and live entertainment inside CAVO's architectural dining hall.",
-      ar: "فطار، قهوة مختصة، أطباق المطبخ الرئيسية، وليالي موسيقية حية داخل التصميم المعماري الدافئ لكافو.",
+      ar: "فطار، قهوة مختصة، وأطباق مطبخنا الرئيسية مع ليالي الطرب والمباريات داخل القاعة الرئيسية.",
     },
     fullStory: {
       en: "The architectural anchor of CAVO Island aboard Nile City Boat, Zamalek. Framed by warm natural timber beams, botanical planters, and sculptural curved ivory booths, Main Restaurant welcomes guests from 8:00 AM Nile-edge breakfasts through daytime lunches, afternoon coffee, and evening table gatherings featuring live music and match screenings.",
-      ar: "القلب المعماري لكافو آيلاند على متن مركب نايل سيتي بالزمالك. تصميم يجمع بين الأسقف الخشبية الدافئة والنباتات الطبيعية والجلسات المنحنية الأنيقة، ليبدأ يومك من فطار الثامنة صباحاً على النيل ويمتد عبر الغداء والقهوة حتى أمسيات الطرب الحي ومشاهدة المباريات الكبرى.",
+      ar: "القاعة الرئيسية لكافو آيلاند على مركب نايل سيتي بالزمالك. ديكور دافئ يجمع بين الأخشاب الطبيعية والزرع والجلسات المريحة المطلة على النيل، لنستقبلك من فطار الثامنة صباحاً مروراً بالغداء والقهوة وحتى سهرات الموسيقى الحية ومشاهدة المباريات الكبرى.",
     },
     heroImage: "/media/hero/main-evening.jpg",
     cardImage: "/media/hero/main-day.jpg",
@@ -36,42 +36,42 @@ export const venues: VenueData[] = [
         src: "/media/hero/main-day.jpg",
         alt: {
           en: "Sunlit Main Restaurant interior with timber pergola and ivory booths",
-          ar: "قاعة المطعم الرئيسي في ضوء النهار بتصميم البرجولا الخشبية",
+          ar: "القاعة الرئيسية في كافو بضوء النهار وجلساتها المريحة",
         },
       },
       {
         src: "/media/hero/main-terrace.jpg",
         alt: {
           en: "Nile-edge Egyptian breakfast spread on CAVO placemats",
-          ar: "طاولة فطار مصري متكاملة مباشرة على إطلالة النيل",
+          ar: "فطار مصري متكامل على طاولة مطلة على النيل",
         },
       },
       {
         src: "/media/venues/main-restaurant/night-dining-hall.jpg",
         alt: {
           en: "Evening dining service inside CAVO Island Zamalek",
-          ar: "الأجواء المسائية داخل المطعم الرئيسي بالزمالك",
+          ar: "أجواء العشاء المسائية في المطعم الرئيسي بالزمالك",
         },
       },
       {
         src: "/media/venues/main-restaurant/interior-blossom.webp",
         alt: {
           en: "Curved seating around the red blossom centerpiece",
-          ar: "الجلسات الدائرية حول شجرة الزهور المميزة",
+          ar: "الجلسات الدائرية حول ديكور الزهور المميز داخل كافو",
         },
       },
       {
         src: "/media/gallery/takhtista-live.jpg",
         alt: {
           en: "TAKHTISTA live acoustic oriental music performance at CAVO",
-          ar: "أجواء الموسيقى الشرقية الحية مع تختيستا في كافو",
+          ar: "حفلة طرب وموسيقى حية مع تختيستا في كافو",
         },
       },
       {
         src: "/media/gallery/interior-wave-wall.jpg",
         alt: {
           en: "Sculpted CAVO backlit feature wall and dining tables",
-          ar: "الجدار المضيء بشعار كافو ومنطقة الطاولات",
+          ar: "شعار كافو المضيء وجلسات القاعة الداخلية",
         },
       },
     ],
@@ -88,7 +88,7 @@ export const venues: VenueData[] = [
       ],
       ar: [
         "فطار الصباح على النيل",
-        "غداء العائلات والأصدقاء",
+        "غداء العائلة والأصدقاء",
         "القهوة المختصة والحلويات",
         "ليالي الطرب والمباريات",
       ],
@@ -98,7 +98,7 @@ export const venues: VenueData[] = [
         id: "nile-window",
         label: {
           en: "Nile Window Preference (subject to availability)",
-          ar: "تفضيل طاولة مطلة على النيل (حسب التوافر)",
+          ar: "طاولة على النيل مباشرة (حسب التوافر)",
         },
         requiresConfirmation: true,
       },
@@ -113,7 +113,7 @@ export const venues: VenueData[] = [
         id: "terrace-edge",
         label: {
           en: "Riverside Edge Table",
-          ar: "طاولة قريبة من المياه",
+          ar: "طاولة قريبة من النيل",
         },
         requiresConfirmation: true,
       },
@@ -126,10 +126,10 @@ export const venues: VenueData[] = [
         "Live match screenings and shisha menu available",
       ],
       ar: [
-        "31 صنفاً في قسم الفطار من ساعات الصباح الأولى",
-        "مطبخ متكامل: مشاوي، طواجن، باستا، بيتزا وسلطات",
-        "سهرات موسيقية حية منشورة على @cavoisland (تختيستا وكاسيت 90s)",
-        "شاشات عرض للمباريات الكبرى وخدمة شيشة",
+        "31 صنف فطار من الساعات الأولى للصباح",
+        "مطبخ متكامل: مشويات، طواجن، باستا، بيتزا، وسلطات",
+        "سهرات موسيقية حية منتظمة (تختيستا وكاسيت 90s)",
+        "شاشات لعرض المباريات الكبرى وخدمة شيشة",
       ],
     },
     atmosphereTheme: "warm",
@@ -143,23 +143,23 @@ export const venues: VenueData[] = [
     number: "02",
     name: {
       en: "Boat",
-      ar: "المركب (Boat)",
+      ar: "المركب",
     },
     role: {
       en: "Open-Air Riverside Evenings",
-      ar: "أمسيات مفتوحة على النيل",
+      ar: "جلسات مفتوحة على النيل",
     },
     tagline: {
       en: "Open skies, river breeze, and Cairo's illuminated skyline at water level.",
-      ar: "سماء مفتوحة، نسمة النيل، وإطلالة مباشرة على أضواء القاهرة من على السطح.",
+      ar: "هواء النيل المفتوح وإطلالة القاهرة المضيئة مباشرة من على السطح.",
     },
     shortDesc: {
       en: "Open-air social seating directly above the Nile aboard Nile City Boat—crafted for sunset drinks, passing riverboats, and breezy evenings.",
-      ar: "جلسات مفتوحة على ضفة النيل مباشرة فوق مركب نايل سيتي، مصممة لوقت الغروب والسهر وسط أضواء النهر.",
+      ar: "جلسات مفتوحة في الهواء الطلق على النيل مباشرة، مثالية للغروب، المشروبات المنعشة، ولمّة الأصحاب.",
     },
     fullStory: {
       en: "CAVO's Boat experience seats guests right along the open-air riverside deck in Zamalek. By afternoon, sunlight reflects off passing Nile boats alongside cold mocktails and coffees; after sunset, timber deck lanterns glow against Cairo's night skyline for an unhurried outdoor gathering directly on the water.",
-      ar: "تجربة المركب تضعك مباشرة في الهواء الطلق على ضفة الزمالك. عصراً تتلألأ المياه أمام المراكب المارة مع المشروبات الباردة والقهوة، وبعد الغروب تنعكس أضواء السطح الخشبي مع أفق القاهرة الليلي لأمسية اجتماعية مفتوحة مباشرة على النيل.",
+      ar: "تجربة المركب في كافو تمنحك جلسة مفتوحة على النيل مباشرة في الزمالك. وقت العصر والغروب تستمتع بالهواء الطلق والقهوة والمشروبات الباردة أمام المراكب المارة، وبعد الليل تتحول الجلسة إلى سهرة رايقة وسط أضواء القاهرة على المياه.",
     },
     heroImage: "/media/hero/boat-nile-sunset.jpg",
     cardImage: "/media/hero/boat-nile-night.jpg",
@@ -168,35 +168,35 @@ export const venues: VenueData[] = [
         src: "/media/hero/boat-nile-sunset.jpg",
         alt: {
           en: "Nile City Boat illuminated at golden hour facing Cairo Tower",
-          ar: "مركب نايل سيتي في ساعة الغروب أمام برج القاهرة",
+          ar: "مركب نايل سيتي وقت الغروب أمام برج القاهرة",
         },
       },
       {
         src: "/media/hero/boat-nile-night.jpg",
         alt: {
           en: "CAVO Boat glowing along the Zamalek Nile waterfront at night",
-          ar: "أضواء مركب كافو ليلاً على ضفاف النيل بالزمالك",
+          ar: "أجواء مركب كافو ليلاً على نيل الزمالك",
         },
       },
       {
         src: "/media/hero/boat-nile-day.jpg",
         alt: {
           en: "Sunlit open-air Nile City Boat deck with passing feluccas",
-          ar: "سطح مركب نايل سيتي المفتوح نهاراً أمام المراكب الشراعية",
+          ar: "سطح المركب المفتوح بالنهار على النيل",
         },
       },
       {
         src: "/media/venues/boat/nile-terrace-day.jpg",
         alt: {
           en: "Daytime open-air Nile terrace at Zamalek",
-          ar: "تراس المركب المفتوح بالنهار على نيل الزمالك",
+          ar: "تراس المركب المفتوح بالنهار في الزمالك",
         },
       },
       {
         src: "/media/venues/boat/boat-lounge-sofas.jpg",
         alt: {
           en: "Sofa seating along the riverboat deck",
-          ar: "جلسات الكنب المريحة بطول المركب",
+          ar: "جلسات الكنب المريحة على سطح المركب",
         },
       },
     ],
@@ -212,10 +212,10 @@ export const venues: VenueData[] = [
         "Shisha & Late-Night Breeze",
       ],
       ar: [
-        "مشروبات الغروب والنسمة المفتوحة",
-        "أمسيات الهواء الطلق على النيل",
-        "تجمعات الأصدقاء",
-        "الشيشة وسهرات الليل المفتوحة",
+        "وقت الغروب والموكتيلات",
+        "سهرات الهواء الطلق",
+        "تجمعات الأصحاب",
+        "الشيشة وسهرات الليل",
       ],
     },
     seatingOptions: [
@@ -223,7 +223,7 @@ export const venues: VenueData[] = [
         id: "open-railing",
         label: {
           en: "Railing Waterline Preference",
-          ar: "تفضيل طاولة ملاصقة لسور النيل",
+          ar: "طاولة على النيل مباشرة",
         },
         requiresConfirmation: true,
       },
@@ -244,10 +244,10 @@ export const venues: VenueData[] = [
         "Included cleanly in our online reservation selector",
       ],
       ar: [
-        "جلسات مفتوحة مباشرة على النيل فوق مركب نايل سيتي",
-        "تقديم المنيو الكامل والقهوة والموكتيلات والشيشة",
-        "إطلالة مفتوحة على كورنيش الزمالك وأضواء القاهرة",
-        "متاحة للحجز الإلكتروني المباشر مع تأكيد الاستقبال",
+        "جلسات مفتوحة في الهواء الطلق مباشرة فوق النيل",
+        "المنيو الكامل متاح: أكل، قهوة مختصة، موكتيلات، وشيشة",
+        "إطلالة مفتوحة على نيل الزمالك وبرج القاهرة",
+        "حجز سهل ومباشر عبر فريق استقبال المركب",
       ],
     },
     atmosphereTheme: "sunset",
@@ -265,19 +265,19 @@ export const venues: VenueData[] = [
     },
     role: {
       en: "Yachts by Cavo · Private Charters",
-      ar: "يخوت كافو · رحلات وحفلات خاصة",
+      ar: "يخوت كافو · رحلات ومناسبات خاصة",
     },
     tagline: {
       en: "Your own private escape gliding past Cairo's skyline.",
-      ar: "تجربتك الخاصة والمستقلة تُبحر بك أمام معالم القاهرة.",
+      ar: "يخت خاص بك وبضيوفك في قلب النيل.",
     },
     shortDesc: {
       en: "Bespoke Nile yacht charters via Yachts by Cavo for birthdays, intimate dinners, and private group celebrations—tailored directly upon inquiry.",
-      ar: "رحلات يخت خاصة عبر Yachts by Cavo لأعياد الميلاد، العزومات الراقية، والمناسبات الخاصة — تُنسّق تفاصيلها مباشرة حسب طلبك.",
+      ar: "رحلات يخت خاصة لأعياد الميلاد، الخطوبة، والعزومات الخاصة — نرتّب معك كل التفاصيل حسب عدد ضيوفك.",
     },
     fullStory: {
       en: "Yachts by Cavo brings CAVO's hospitality out onto the water aboard a dedicated Nile cruiser featuring curved leather lounge booths, full onboard table service, and panoramic skyline views toward Cairo Tower. Because guest counts, sailing durations, and menu spreads vary by celebration, every charter is arranged directly with our dedicated Yachts by Cavo reservations line (+20 128 666 6482).",
-      ar: "تقدّم Yachts by Cavo تجربة كافو كاملةً أثناء الإبحار على النيل داخل جلسات جلدية دائرية مريحة مع تقديم الطعام والمشروبات على متن اليخت وإطلالة مباشرة على برج القاهرة. وبما أن تفاصيل كل مناسبة (المدة، عدد الضيوف، وتجهيز المنيو) تختلف من حجز لآخر، يتم تنسيق كل رحلة مباشرة عبر خط يخوت كافو المخصص (+201286666482).",
+      ar: "مع يخوت كافو تعيش ضيافة كافو بالكامل أثناء الإبحار في النيل، بجلسات جلدية مريحة، سفرة طعام ومشروبات كاملة على اليخت، وإطلالة مباشرة على برج القاهرة. وبما أن كل رحلة لها عدد ضيوف ومدة وتجهيزات مختلفة، ننسّق معك كل التفاصيل مباشرة عبر خط يخوت كافو (+20 128 666 6482).",
     },
     heroImage: "/media/venues/private-yacht/yacht-night-dinner.jpg",
     cardImage: "/media/venues/private-yacht/yacht-exterior.jpg",
@@ -286,7 +286,7 @@ export const venues: VenueData[] = [
         src: "/media/venues/private-yacht/yacht-exterior.jpg",
         alt: {
           en: "Yachts by Cavo cruiser on the Nile in Cairo",
-          ar: "اليخت الخاص من كافو على صفحة النيل",
+          ar: "يخت كافو الخاص على النيل في القاهرة",
         },
       },
       {
@@ -300,27 +300,27 @@ export const venues: VenueData[] = [
         src: "/media/venues/private-yacht/yacht-deck-day.jpg",
         alt: {
           en: "Curved tan leather booth & daytime lunch spread on board",
-          ar: "الجلسة الجلدية المميزة وسفرة الغداء أثناء الإبحار نهاراً",
+          ar: "الجلسة الجلدية وسفرة الغداء على اليخت نهاراً",
         },
       },
       {
         src: "/media/venues/private-yacht/yacht-dining-table.jpg",
         alt: {
           en: "Wood-fired pizza, starters, and drinks served aboard Yachts by Cavo",
-          ar: "بيتزا ومقبلات ومشروبات تُقدم طازجة على متن اليخت",
+          ar: "بيتزا ومقبلات ومشروبات طازجة على متن اليخت",
         },
       },
       {
         src: "/media/venues/private-yacht/yacht-nile-cruise.jpg",
         alt: {
           en: "Daytime cruise view past Cairo Opera & Zamalek waterfront",
-          ar: "إطلالة الإبحار النهاري أمام أوبرا القاهرة والزمالك",
+          ar: "جولة نهارية باليخت أمام دار الأوبرا والزمالك",
         },
       },
     ],
     hours: {
       en: "By Charter Inquiry · Confirm Sailing Hours Directly",
-      ar: "بالحجز المسبق · تُحدد مواعيد الإبحار بالتنسيق المباشر",
+      ar: "بالحجز المسبق · المواعيد حسب تنسيق الرحلة",
     },
     bestFor: {
       en: [
@@ -330,10 +330,10 @@ export const venues: VenueData[] = [
         "Executive & Group Hosting",
       ],
       ar: [
-        "أعياد الميلاد والمناسبات الخاصة",
-        "الخطوبة والمناسبات الرومانسية",
-        "عزومات العائلة الخاصة",
-        "استضافة المجموعات والشركات",
+        "أعياد الميلاد والاحتفالات",
+        "الخطوبة والمناسبات الخاصة",
+        "العزومات العائلية",
+        "استضافة الشركات والضيوف",
       ],
     },
     seatingOptions: [
@@ -341,7 +341,7 @@ export const venues: VenueData[] = [
         id: "private-charter-inquiry",
         label: {
           en: "Private Charter Inquiry (Custom Arrangement)",
-          ar: "استفسار رحلة يخت خاصة (تنسيق كامل)",
+          ar: "رحلة يخت خاصة بتجهيز كامل",
         },
         requiresConfirmation: true,
       },
@@ -349,7 +349,7 @@ export const venues: VenueData[] = [
         id: "sunset-cruise-pref",
         label: {
           en: "Sunset Timeframe Preference",
-          ar: "تفضيل توقيت الغروب",
+          ar: "رحلة وقت الغروب",
         },
         requiresConfirmation: true,
       },
@@ -357,7 +357,7 @@ export const venues: VenueData[] = [
         id: "night-cruise-pref",
         label: {
           en: "Night Skyline Preference",
-          ar: "تفضيل الإبحار الليلي",
+          ar: "رحلة مسائية على النيل",
         },
         requiresConfirmation: true,
       },
@@ -370,10 +370,10 @@ export const venues: VenueData[] = [
         "Vessel capacity, duration & rates confirmed per inquiry",
       ],
       ar: [
-        "خط تنسيق مخصص ليخوت كافو (+201286666482)",
-        "جلسات جلدية فاخرة وتجهيز طاولات طعام على متن اليخت",
-        "إمكانية تنسيق سفرة كاملة من مطبخ كافو",
-        "تأكيد السعة والمدة والتكلفة مباشرة عند الاستفسار",
+        "خط مباشر مخصص لحجوزات اليخوت (+20 128 666 6482)",
+        "جلسات جلدية مريحة وخدمة ضيافة كاملة على متن اليخت",
+        "تجهيز سفرة طعام ومشروبات من مطبخ كافو حسب اختيارك",
+        "تحديد عدد الضيوف ومدة الرحلة والتكلفة مباشرة مع الفريق",
       ],
     },
     atmosphereTheme: "nile",
@@ -387,23 +387,23 @@ export const venues: VenueData[] = [
     number: "04",
     name: {
       en: "Elite",
-      ar: "إيليت (Elite)",
+      ar: "كافو إيليت",
     },
     role: {
       en: "From Lunch to Late-Night Luxury",
-      ar: "فخامة الضيافة من الغداء حتى السهر",
+      ar: "عشاء راقٍ ولاونج مسائي",
     },
     tagline: {
       en: "Elevate your experience on the Nile with intimate lighting and polished dining.",
-      ar: "ارتقِ بتجربتك على النيل وسط إضاءة خافتة وأطباق فاخرة وجلسات راقية.",
+      ar: "أجواء أهدأ، إضاءة دافئة، وتجربة عشاء راقية على النيل.",
     },
     shortDesc: {
       en: "CAVO Elite offers upholstered Nile window booths, ambient table lamps, signature mains, and an elevated atmosphere from lunch to late night.",
-      ar: "تجربة CAVO Elite تجمع بين البوثات المطلة على النيل، الإضاءة الحميمية بالمصابيح السوداء، الأطباق الفاخرة، وأجواء السهر الراقية.",
+      ar: "جلسات مريحة مطلة على النيل، إضاءة هادئة، وأطباق مختارة لوجبة غداء أو سهرة راقية حتى الفجر.",
     },
     fullStory: {
       en: "Designed for guests seeking a quieter, more elevated setting within the CAVO collection at Nile City Boat. From sunlit riverside lunches to dimly lit late-night tables accented with matte-black lamps, cloth napkins, steaks, seafood spreads, and refined music, CAVO Elite operates with its own dedicated guest desk (+20 121 201 1201).",
-      ar: "كافو إيليت صُمم للضيوف الباحثين عن خصوصية أعلى وهدوء راقٍ داخل مركب نايل سيتي. من غداء مطل على نوافذ النيل إلى عشاء على أضواء المصابيح الخافتة وأطباق الستيك والمأكولات البحرية والموسيقى المختارة، مع فريق استقبال وواتساب مخصص لتأكيد طاولتك (+201212011201).",
+      ar: "كافو إيليت مخصص لمن يبحث عن هدوء وخصوصية أعلى داخل مركب نايل سيتي. من غداء راقٍ أمام النيل إلى عشاء على أضواء الطاولات الخافتة مع أطباق الستيك والمأكولات البحرية والموسيقى المختارة، وله فريق استقبال وخط حجز مخصص (+20 121 201 1201).",
     },
     heroImage: "/media/hero/main-evening.jpg",
     cardImage: "/media/hero/main-evening.jpg",
@@ -412,48 +412,48 @@ export const venues: VenueData[] = [
         src: "/media/venues/elite/elite-night-dinner.jpg",
         alt: {
           en: "CAVO Elite evening dinner table with black lamps overlooking the Nile",
-          ar: "عشاء في كافو إيليت مع الإضاءة الخافتة وإطلالة النيل الليلية",
+          ar: "عشاء ليلي في كافو إيليت بإضاءة هادئة على النيل",
         },
       },
       {
         src: "/media/venues/elite/elite-window-feast.jpg",
         alt: {
           en: "Upholstered Nile window booth with full CAVO Elite spread",
-          ar: "بوث مبطن أمام النوافذ البانورامية مع سفرة كافو إيليت",
+          ar: "جلسة بوث مطلة على النيل مع سفرة كافو إيليت",
         },
       },
       {
         src: "/media/venues/elite/elite-day-lounge.jpg",
         alt: {
           en: "From lunch to dinner riverside view inside CAVO Elite",
-          ar: "إطلالة الغداء والعشاء المطلة على النيل داخل كافو إيليت",
+          ar: "إطلالة النيل النهارية داخل كافو إيليت",
         },
       },
       {
         src: "/media/venues/elite/elite-skyline-night.jpg",
         alt: {
           en: "Late-night Zamalek skyline from CAVO Elite",
-          ar: "أجواء السهر الليلية وأفق الزمالك المضيء من كافو إيليت",
+          ar: "إطلالة الزمالك الليلية من كافو إيليت",
         },
       },
       {
         src: "/media/venues/elite/cavo-sign-glow.jpg",
         alt: {
           en: "Warm backlit CAVO emblem beside signature table service",
-          ar: "شعار كافو المضيء بجانب طاولة الضيافة",
+          ar: "شعار كافو المضيء بجانب طاولات العشاء",
         },
       },
       {
         src: "/media/venues/elite/lounge-bar.webp",
         alt: {
           en: "After-dark lounge atmosphere at CAVO",
-          ar: "إضاءة اللاونج الليلي داخل كافو",
+          ar: "أجواء اللاونج المسائية في كافو إيليت",
         },
       },
     ],
     hours: {
       en: "From Lunch to Late Night · Until 4:00 AM",
-      ar: "من الغداء حتى السهر المتأخر · يومياً حتى 4:00 فجراً",
+      ar: "من الغداء حتى 4:00 فجراً يومياً",
     },
     bestFor: {
       en: [
@@ -463,10 +463,10 @@ export const venues: VenueData[] = [
         "Private Celebratory Tables",
       ],
       ar: [
-        "سهرات وعشاء راقٍ",
-        "غداء وعشاء بطابع خاص",
-        "أجواء لاونج ليلية هادئة",
-        "طاولات الاحتفالات الخاصة",
+        "عشاء خاص وسهرات راقية",
+        "غداء وعشاء بهدوء وخصوصية",
+        "أجواء لاونج ليلية",
+        "طاولات المناسبات الخاصة",
       ],
     },
     seatingOptions: [
@@ -474,7 +474,7 @@ export const venues: VenueData[] = [
         id: "elite-window-booth",
         label: {
           en: "Upholstered Nile Window Booth",
-          ar: "بوث مطل على النيل",
+          ar: "جلسة بوث مطلة على النيل",
         },
         requiresConfirmation: true,
       },
@@ -489,7 +489,7 @@ export const venues: VenueData[] = [
         id: "elite-lounge-area",
         label: {
           en: "Late-Night Lounge Section",
-          ar: "منطقة اللاونج الليلية",
+          ar: "قسم اللاونج الليلي",
         },
         requiresConfirmation: true,
       },
@@ -502,10 +502,10 @@ export const venues: VenueData[] = [
         "Curated music atmosphere in Zamalek",
       ],
       ar: [
-        "خط واتساب مخصص لإيليت (201212011201+) وخط اتصال (201212021202+)",
-        "تجربة متكاملة من الغداء حتى السهر المتأخر",
-        "بوثات بانورامية مريحة مع مصابيح طاولات خافتة",
-        "أجواء موسيقية مختارة في قلب الزمالك",
+        "خط واتساب مخصص لإيليت (+20 121 201 1201) وخط اتصال (+20 121 202 1202)",
+        "نستقبلك من الغداء وحتى ساعات الفجر",
+        "جلسات بوث مريحة بإطلالة مباشرة على النيل وإضاءة هادئة",
+        "موسيقى مختارة وأجواء راقية في قلب الزمالك",
       ],
     },
     atmosphereTheme: "dark",
@@ -522,15 +522,15 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
     id: "sunset-gathering",
     name: {
       en: "Golden Hour & Sunset Charter",
-      ar: "استفسار رحلة ساعة الغروب",
+      ar: "رحلة الغروب على النيل",
     },
     subtitle: {
       en: "Designed around Cairo's golden-hour light for proposals, anniversaries, and intimate celebrations.",
-      ar: "مصممة حول ألوان الغروب على النيل لطلبات الخطوبة، أعياد الزواج، والتجمعات الخاصة.",
+      ar: "أجواء هادئة وقت الغروب مثالية للخطوبة، عيد الزواج، أو سهرة خاصة بعيداً عن الزحمة.",
     },
     confirmationNote: {
       en: "Sailing duration, guest capacity & pricing confirmed upon inquiry",
-      ar: "تُحدد المدة، السعة، والتكلفة بالتنسيق المباشر مع فريق اليخوت",
+      ar: "تُحدد المدة وعدد الضيوف والتكلفة بالتنسيق المباشر مع فريق اليخوت",
     },
     suggestedFocus: {
       en: [
@@ -539,9 +539,9 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
         "Direct consultation via +20 128 666 6482",
       ],
       ar: [
-        "تنسيق الصعود من مرسى نايل سيتي بالزمالك",
-        "إمكانية تجهيز ضيافة وطعام من مطبخ كافو",
-        "تنسيق مباشر عبر خط 01286666482",
+        "التجمع والصعود من مركب نايل سيتي بالزمالك",
+        "إمكانية تجهيز سفرة طعام ومشروبات من مطبخ كافو",
+        "تنسيق مباشر على رقم 01286666482",
       ],
     },
   },
@@ -549,15 +549,15 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
     id: "milestone-birthday",
     name: {
       en: "Birthday & Private Celebration",
-      ar: "استفسار حفل عيد ميلاد أو احتفال خاص",
+      ar: "أعياد الميلاد والاحتفالات الخاصة",
     },
     subtitle: {
       en: "Tailored cruise gatherings with shared dining spreads, curved leather seating, and Nile views.",
-      ar: "تجمعات احتفالية على متن اليخت مع طاولات مشاركة وجلسات جلدية وإطلالة النيل.",
+      ar: "احتفل مع أصحابك أو عائلتك على اليخت مع سفرة كاملة، جلسات مريحة، وموسيقى تناسب يومك.",
     },
     confirmationNote: {
       en: "Custom setup & menu arrangements confirmed directly",
-      ar: "تُؤكد تفاصيل التجهيز والمنيو مباشرة مع إدارة اليخوت",
+      ar: "نرتّب معك التجهيزات واختيارات المنيو بالتفصيل قبل الموعد",
     },
     suggestedFocus: {
       en: [
@@ -566,9 +566,9 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
         "Custom styling & music requests noted for team review",
       ],
       ar: [
-        "مرونة اختيار الفترة (نهارية، غروب، أو ليلية)",
-        "خيارات ضيافة متنوعة للمجموعات من المنيو الرسمي",
-        "إمكانية إضافة متطلبات التجهيز والموسيقى في الاستفسار",
+        "مواعيد مرنة: نهارية، وقت الغروب، أو مسائية",
+        "سفرة مشاركة للمجموعات من البيتزا والمشويات والمقبلات والمشروبات",
+        "إمكانية تنسيق ديكور وتورتة وموسيقى حسب طلبك",
       ],
     },
   },
@@ -576,15 +576,15 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
     id: "corporate-hosting",
     name: {
       en: "VIP & Executive Nile Hosting",
-      ar: "استفسار استضافة شركات وكبار الشخصيات",
+      ar: "استضافة الشركات وعشاء العمل",
     },
     subtitle: {
       en: "Private cruising hospitality along Zamalek's waterfront for executive dinners and visiting partners.",
-      ar: "ضيافة نيلية خاصة على كورنيش الزمالك لعشاء العمل واستضافة الشركاء والوفود.",
+      ar: "استضافة خاصة لضيوفك وشركاء العمل على النيل أمام برج القاهرة والزمالك بكل خصوصية.",
     },
     confirmationNote: {
       en: "Tailored quote & confirmed schedule provided by Yachts by Cavo",
-      ar: "يُقدّم عرض السعر والتفاصيل الرسمية بعد مراجعة الطلب",
+      ar: "نجهّز لك عرض سعر وتفاصيل الرحلة بالكامل بعد مراجعة طلبك",
     },
     suggestedFocus: {
       en: [
@@ -593,9 +593,9 @@ export const privateYachtInquiryFormats: PrivateYachtInquiryFormat[] = [
         "Single point of contact for arrival & hosting",
       ],
       ar: [
-        "توزيع طاولات خاص أمام برج القاهرة والزمالك",
-        "شفافية كاملة في تسعير المنيو (+12% خدمة و14% ضريبة)",
-        "منسّق متابعة واحد للاستقبال والضيافة",
+        "تجهيز طاولات خاص أمام إطلالة برج القاهرة والزمالك",
+        "أسعار واضحة للمنيو (+12% خدمة و14% ضريبة)",
+        "متابعة مباشرة من فريقنا للاستقبال وتنظيم اليوم بالكامل",
       ],
     },
   },

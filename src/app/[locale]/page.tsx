@@ -48,16 +48,16 @@ export default async function HomePage({
             <div className="min-w-0">
               <p className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cavo-border)] bg-[#f8f6f2] px-3.5 py-1 text-[11px] font-semibold text-[var(--cavo-gold-deep)] sm:text-xs">
                 <Sparkles className="h-3 w-3 text-[var(--cavo-gold)]" />
-                {isAr ? "اختار أجواءك" : "FIND YOUR CAVO MOMENT"}
+                {isAr ? "اختر أجواءك" : "FIND YOUR CAVO MOMENT"}
               </p>
               <h2 className="font-display mt-3 text-2xl font-semibold sm:text-4xl lg:text-5xl">
                 {isAr
-                  ? "زيارة هادية، سهرة على النيل، ولا يخت خاص؟"
+                  ? "غداء هادئ، سهرة على النيل، أم يخت خاص؟"
                   : "A relaxed lunch, a Nile-side evening, or your own yacht?"}
               </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--cavo-smoke)] sm:text-base">
                 {isAr
-                  ? "كل تجربة ليها طابعها. اختار اللي يناسب يومك وشوف التفاصيل قبل الحجز."
+                  ? "لكل وجهة في كافو طابعها الخاص. اختر المكان الذي يناسب يومك وتعرّف على التفاصيل قبل الحجز."
                   : "Each setting has its own rhythm. Pick the one that fits your plans and see the details before you book."}
               </p>
             </div>
@@ -84,7 +84,7 @@ export default async function HomePage({
               {isAr ? "من مطبخ كافو" : "FROM THE CAVO KITCHEN"}
             </p>
             <h2 className="font-display mt-3 text-2xl font-semibold sm:text-4xl lg:text-5xl">
-              {isAr ? "ابدأ بأطباقنا المفضلة." : "Start with a few favourites."}
+              {isAr ? "أشهر أطباق كافو." : "Start with a few favourites."}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--cavo-smoke)] sm:text-base">
               {siteConfig.taxNotice[locale]}
@@ -116,23 +116,23 @@ export default async function HomePage({
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1b130d]/55 to-transparent lg:bg-gradient-to-r" />
                 <div className="absolute bottom-4 start-4 rounded-full border border-white/35 bg-[#1b130d]/55 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md sm:bottom-6 sm:start-6">
-                  {isAr ? "Yachts by Cavo" : "Yachts by Cavo · Zamalek"}
+                  {isAr ? "يخوت كافو · الزمالك" : "Yachts by Cavo · Zamalek"}
                 </div>
               </div>
 
               <div className="relative flex flex-col justify-center p-6 sm:p-10 lg:p-12">
                 <p className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d6bc96]/35 bg-white/[0.06] px-3.5 py-1 text-[11px] font-semibold text-[#ebd4b2] sm:text-xs">
                   <Anchor className="h-3.5 w-3.5" />
-                  {isAr ? "مناسبات على طريقتك" : "A LITTLE MORE PERSONAL"}
+                  {isAr ? "مناسبات خاصة" : "A LITTLE MORE PERSONAL"}
                 </p>
                 <h2 className="font-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
                   {isAr
-                    ? "احتفلوا على النيل، والباقي علينا."
+                    ? "احتفل بمناسبتك على النيل، والباقي علينا."
                     : "Make the occasion a Nile story."}
                 </h2>
                 <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#ded2c0] sm:text-base">
                   {isAr
-                    ? "عيد ميلاد، مناسبة خاصة، أو عشاء بعيد عن الزحمة. احكيلنا فكرتك وفريق اليخوت ينسّق معاك التفاصيل."
+                    ? "عيد ميلاد، خطوبة، أو عشاء خاص بعيداً عن الزحمة. شاركنا فكرتك وفريق يخوت كافو يرتّب معك كل التفاصيل."
                     : "Birthdays, anniversaries, and private dinners. Tell the yacht team what you have in mind and shape the details together."}
                 </p>
                 <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
@@ -149,7 +149,7 @@ export default async function HomePage({
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#d6bc96]/45 bg-white/10 px-6 py-3 text-xs font-semibold text-[#f8f2e8] transition hover:bg-white/15"
                   >
-                    {isAr ? "اسأل فريق اليخت" : "ASK THE YACHT TEAM"}
+                    {isAr ? "تواصل مع فريق اليخوت" : "ASK THE YACHT TEAM"}
                   </a>
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default async function HomePage({
               {isAr ? "من قلب المكان" : "A FEW MOMENTS AT CAVO"}
             </p>
             <h2 className="font-display mt-3 text-2xl font-semibold sm:text-4xl lg:text-5xl">
-              {isAr ? "شوف الأجواء بنفسك." : "Get a feel for the place."}
+              {isAr ? "لمحة من أجواء كافو." : "Get a feel for the place."}
             </h2>
           </div>
           <Link
@@ -191,7 +191,7 @@ export default async function HomePage({
               {isAr ? "في الزمالك، على النيل" : "ON THE NILE IN ZAMALEK"}
             </p>
             <h2 className="font-display text-3xl font-semibold sm:text-4xl lg:text-5xl">
-              {isAr ? "مكان سهل توصل له." : "Easy to find. Worth the visit."}
+              {isAr ? "وصول سهل في قلب الزمالك." : "Easy to find. Worth the visit."}
             </h2>
             <p className="text-sm leading-relaxed text-[var(--cavo-smoke)] sm:text-base">
               {siteConfig.landmarkNote[locale]}

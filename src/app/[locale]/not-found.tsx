@@ -21,7 +21,7 @@ export default function LocaleNotFound() {
           className="mt-2 font-ar text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm"
           dir="rtl"
         >
-          الصفحة المطلوبة غير موجودة. يمكنك العودة للصفحة الرئيسية أو استكشاف
+          الصفحة المطلوبة غير موجودة. يمكنك العودة إلى الصفحة الرئيسية أو تصفح
           تجارب كافو الأربع على النيل.
         </p>
 

@@ -41,7 +41,7 @@ export const businessConfirmationRegistry: Record<
     confirmationStatus: "requires_business_confirmation",
     note: {
       en: "Parking and valet availability along Nile City Boat corniche should be confirmed with the host desk when booking.",
-      ar: "يُرجى التأكد من توافر خدمة ركن السيارات (Valet) أمام مركب نايل سيتي عند تأكيد الحجز مع فريق الاستقبال.",
+      ar: "تتوفر خدمة الفاليه ومواقف السيارات على كورنيش الزمالك أمام مركب نايل سيتي — اسأل فريق الاستقبال عند تأكيد الحجز لمعرفة أنسب مدخل في وقت زيارتك.",
     },
   },
   privateYachtCapacityAndRates: {
@@ -49,7 +49,7 @@ export const businessConfirmationRegistry: Record<
     confirmationStatus: "requires_business_confirmation",
     note: {
       en: "Maximum guest capacity, hourly charter rates, and sailing routes are confirmed per vessel directly with Yachts by Cavo (+20 128 666 6482).",
-      ar: "السعة القصوى للضيوف وتكلفة الإبحار بالساعة تُحدد وتُؤكد مباشرة حسب اليخت المتاح عبر خط Yachts by Cavo (+20 128 666 6482).",
+      ar: "عدد الضيوف وسعر الساعة وخط سير الرحلة يتم تأكيدها مباشرة حسب اليخت المتاح عبر فريق يخوت كافو (+20 128 666 6482).",
     },
   },
   minimumSpendPolicy: {
@@ -57,7 +57,7 @@ export const businessConfirmationRegistry: Record<
     confirmationStatus: "requires_business_confirmation",
     note: {
       en: "Any weekend, live-night, or Elite minimum-spend policy is communicated directly by the venue host desk prior to final confirmation.",
-      ar: "أي سياسة حد أدنى للإنفاق (Minimum Spend) في السهرات أو إيليت تُوضح مسبقاً عبر فريق الاستقبال قبل تأكيد الحجز.",
+      ar: "يوضح لك فريق الاستقبال أي تفاصيل خاصة بالحد الأدنى للطلبات في عطلات نهاية الأسبوع أو سهرات كافو إيليت قبل تأكيد الحجز.",
     },
   },
   officialEventPackages: {
@@ -65,7 +65,7 @@ export const businessConfirmationRegistry: Record<
     confirmationStatus: "requires_business_confirmation",
     note: {
       en: "Every private event and yacht charter is tailored to your guest count, styling, and dining preferences directly with our events desk.",
-      ar: "كل مناسبة خاصة أو رحلة يخت تُصمّم بالكامل حسب عدد الضيوف، التجهيزات، وقائمة الضيافة بالتنسيق المباشر مع فريق المناسبات.",
+      ar: "نرتّب كل مناسبة خاصة أو رحلة يخت حسب عدد ضيوفك، الديكور، واختيارات المنيو بالتنسيق المباشر مع فريق المناسبات.",
     },
   },
   liveReservationApi: {
@@ -73,7 +73,7 @@ export const businessConfirmationRegistry: Record<
     confirmationStatus: "requires_business_confirmation",
     note: {
       en: "Every reservation request is reviewed personally by our host desk aboard Nile City Boat to confirm your preferred waterside table.",
-      ar: "يُراجع فريق الاستقبال على مركب نايل سيتي كل طلب حجز شخصياً لتأكيد أفضل طاولة متاحة على النيل.",
+      ar: "يراجع فريق الاستقبال على مركب نايل سيتي طلبك شخصياً لتأكيد أفضل طاولة متاحة لك على النيل.",
     },
   },
 };
@@ -86,32 +86,32 @@ export const siteConfig = {
   shortBrand: "CAVO",
   tagline: {
     en: "Four Nile venues. One CAVO experience.",
-    ar: "أربع تجارب على النيل. وجهة كافو واحدة.",
+    ar: "أربع تجارب على النيل في مكان واحد.",
   } satisfies LocalizedString,
   address: {
     en: "Nile City Boat, Zamalek, Cairo, Egypt",
-    ar: "مركب نايل سيتي، الزمالك، القاهرة، مصر",
+    ar: "مركب نايل سيتي، الزمالك، القاهرة",
   } satisfies LocalizedString,
   landmarkNote: {
     en: "Moored along the Zamalek Nile Corniche aboard Nile City Boat, Cairo.",
-    ar: "على كورنيش الزمالك بالنيل على متن مركب نايل سيتي، القاهرة.",
+    ar: "على كورنيش النيل في الزمالك، على متن مركب نايل سيتي، القاهرة.",
   } satisfies LocalizedString,
   hours: {
     en: "Daily · 8:00 AM – 4:00 AM",
     ar: "يومياً · 8:00 صباحاً – 4:00 فجراً",
   } satisfies LocalizedString,
   hoursInstagramNote: {
-    en: "Published website schedule: 8:00 AM – 4:00 AM daily (Instagram bio also notes 24/7 hospitality availability).",
-    ar: "مواعيد الموقع الرسمية: يومياً من 8:00 صباحاً حتى 4:00 فجراً (مع الإشارة على إنستغرام لاستقبال على مدار الساعة).",
+    en: "Open daily from 8:00 AM to 4:00 AM aboard Nile City Boat, Zamalek.",
+    ar: "نستقبلكم يومياً من 8:00 صباحاً حتى 4:00 فجراً على مركب نايل سيتي بالزمالك.",
   } satisfies LocalizedString,
   email: "cavo.island@gmail.com",
   taxNotice: {
     en: "Published menu prices are in EGP before 12% service charge and 14% VAT.",
-    ar: "الأسعار المعلنة بالمنيو بالجنيه المصري قبل إضافة 12% خدمة و14% ضريبة قيمة مضافة.",
+    ar: "الأسعار بالجنيه المصري غير شاملة 12% خدمة و14% ضريبة قيمة مضافة.",
   } satisfies LocalizedString,
   taxBadgeShort: {
     en: "+ 12% service & 14% VAT",
-    ar: "يضاف 12% خدمة و 14% ضريبة",
+    ar: "+ 12% خدمة و14% ضريبة",
   } satisfies LocalizedString,
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Nile+City+Boat+Zamalek+Cairo+Egypt&output=embed",
@@ -146,7 +146,7 @@ export const siteConfig = {
       id: "yacht",
       label: {
         en: "Yachts by Cavo",
-        ar: "يخوت كافو (Yachts by Cavo)",
+        ar: "يخوت كافو",
       },
       phoneDisplay: "+20 128 666 6482",
       telHref: "tel:+201286666482",
@@ -156,7 +156,7 @@ export const siteConfig = {
       id: "elite",
       label: {
         en: "CAVO Elite",
-        ar: "كافو إيليت (CAVO Elite)",
+        ar: "كافو إيليت",
       },
       phoneDisplay: "+20 121 201 1201",
       telHref: "tel:+201212011201",

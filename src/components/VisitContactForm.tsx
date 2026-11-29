@@ -30,15 +30,15 @@ const quickPrompts = [
     label: { en: "Tonight's Table", ar: "حجز طاولة اليوم" },
     text: {
       en: "Hello CAVO, I would like to ask about table availability for tonight.",
-      ar: "مرحباً كافو، أرغب في الاستفسار عن إتاحة طاولة اليوم.",
+      ar: "أهلاً كافو، عايز أسأل عن توافر طاولة النهارده.",
     },
   },
   {
     id: "live",
-    label: { en: "Live Music Nights", ar: "مواعيد السهرات واللايف" },
+    label: { en: "Live Music Nights", ar: "سهرات الموسيقى الحية" },
     text: {
       en: "Hello CAVO, could you share this week's live music & evening schedule?",
-      ar: "مرحباً كافو، ممكن تفاصيل وجدول سهرات الموسيقى الحية هذا الأسبوع؟",
+      ar: "أهلاً كافو، ممكن تفاصيل ومواعيد سهرات الموسيقى الحية هذا الأسبوع؟",
     },
   },
   {
@@ -46,15 +46,15 @@ const quickPrompts = [
     label: { en: "Private Yacht Info", ar: "استفسار يخت خاص" },
     text: {
       en: "Hello Yachts by Cavo, I'd like details on booking a private Nile yacht cruise.",
-      ar: "مرحباً يخوت كافو، أرغب في معرفة تفاصيل حجز رحلة أو مناسبة على اليخت الخاص.",
+      ar: "أهلاً يخوت كافو، عايز أعرف تفاصيل حجز رحلة أو مناسبة على اليخت الخاص.",
     },
   },
   {
     id: "valet",
-    label: { en: "Arrival & Valet", ar: "الوصول وركن السيارات" },
+    label: { en: "Arrival & Valet", ar: "الوصول والفاليه" },
     text: {
       en: "Hello CAVO, what is the best arrival point and valet option at Nile City Boat?",
-      ar: "مرحباً كافو، ما هي أسهل نقطة وصول وخدمة Valet أمام مركب نايل سيتي؟",
+      ar: "أهلاً كافو، إيه أسهل مدخل وخدمة فاليه أمام مركب نايل سيتي؟",
     },
   },
 ];

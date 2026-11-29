@@ -15,7 +15,7 @@ const homeMenuTabs = [
   },
   {
     id: "grills-mains",
-    label: { en: "Grills & Tajins", ar: "المشاوي والطواجن" },
+    label: { en: "Grills & Tajins", ar: "المشويات والطواجن" },
   },
   {
     id: "morning",
@@ -101,7 +101,7 @@ export function HomeMenuShowcase({ locale }: { locale: Locale }) {
           <UtensilsCrossed className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           <span>
             {isAr
-              ? "استعرض المنيو الكامل (378+ صنف)"
+              ? "تصفح المنيو الكامل (378+ صنف)"
               : "FULL MENU (378+ ITEMS)"}
           </span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
@@ -178,10 +178,10 @@ export function HomeMenuShowcase({ locale }: { locale: Locale }) {
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--cavo-gold-deep)] transition group-hover:text-[var(--cavo-terracotta)] sm:text-xs"
                 >
                   <span className="sm:hidden">
-                    {isAr ? "التفاصيل والمنيو" : "View Menu"}
+                    {isAr ? "عرض المنيو" : "View Menu"}
                   </span>
                   <span className="hidden sm:inline">
-                    {isAr ? "تفاصيل وحاسبة الفاتورة" : "Estimator & Menu"}
+                    {isAr ? "المنيو وحاسبة الفاتورة" : "Estimator & Menu"}
                   </span>
                   <ArrowRight className="h-3 w-3 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 sm:h-3.5 sm:w-3.5" />
                 </Link>

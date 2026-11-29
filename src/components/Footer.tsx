@@ -63,7 +63,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 }`}
               >
                 <Sparkles className="h-3 w-3 text-[var(--cavo-gold)]" />
-                <span>{isAr ? "استكشف" : "Explore"}</span>
+                <span>{isAr ? "روابط سريعة" : "Explore"}</span>
               </h3>
               <ul className="space-y-2.5 text-sm text-[var(--cavo-smoke)]">
                 <li>

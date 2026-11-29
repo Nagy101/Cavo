@@ -5,7 +5,14 @@ import { navCopy } from "@/data/copy";
 import { galleryItems } from "@/data/gallery";
 import { menuItems } from "@/data/menu";
 import { venues } from "@/data/venues";
-import { getDirection, isValidLocale, localePath } from "@/lib/i18n";
+import {
+  detectLocaleFromAcceptLanguage,
+  detectLocaleFromNavigatorLanguages,
+  getDirection,
+  getLocaleSwitchPath,
+  isValidLocale,
+  localePath,
+} from "@/lib/i18n";
 import {
   calculateMenuBillEstimate,
   formatBookingWhatsAppMessage,
@@ -14,12 +21,16 @@ import {
 } from "@/lib/integrations/concierge";
 import {
   bookingSchema,
+  getBookingSchema,
   getTodayCairoDateString,
   VENUE_SLUGS,
 } from "@/lib/validations/booking";
-import { eventInquirySchema } from "@/lib/validations/events";
+import {
+  eventInquirySchema,
+  getEventInquirySchema,
+} from "@/lib/validations/events";
 
-describe("CAVO i18n helpers", () => {
+describe("CAVO i18n helpers & mobile locale detection", () => {
   it("validates locales and computes LTR/RTL directions", () => {
     expect(isValidLocale("en")).toBe(true);
     expect(isValidLocale("ar")).toBe(true);
@@ -28,6 +39,37 @@ describe("CAVO i18n helpers", () => {
     expect(getDirection("ar")).toBe("rtl");
     expect(localePath("en", "/experiences/boat")).toBe("/en/experiences/boat");
     expect(localePath("ar", "")).toBe("/ar");
+  });
+
+  it("detects Arabic and English accurately from Accept-Language headers", () => {
+    expect(
+      detectLocaleFromAcceptLanguage("ar-EG,ar;q=0.9,en-US;q=0.8,en;q=0.7")
+    ).toBe("ar");
+    expect(
+      detectLocaleFromAcceptLanguage("en-US,en;q=0.9,ar-EG;q=0.8")
+    ).toBe("en");
+    expect(
+      detectLocaleFromAcceptLanguage("fr-FR,fr;q=0.9,ar;q=0.8,en;q=0.5")
+    ).toBe("ar");
+    expect(detectLocaleFromAcceptLanguage("ar;q=0,en;q=0.8")).toBe("en");
+    expect(detectLocaleFromAcceptLanguage(null)).toBe("en");
+  });
+
+  it("detects device locale from navigator.languages", () => {
+    expect(detectLocaleFromNavigatorLanguages(["ar-EG", "en-US"])).toBe("ar");
+    expect(detectLocaleFromNavigatorLanguages(["en-GB", "ar-EG"])).toBe("en");
+    expect(detectLocaleFromNavigatorLanguages([], "ar")).toBe("ar");
+  });
+
+  it("switches locale paths while preserving subpaths, query params, and hashes", () => {
+    expect(getLocaleSwitchPath("/ar", "en")).toBe("/en");
+    expect(getLocaleSwitchPath("/en", "ar")).toBe("/ar");
+    expect(getLocaleSwitchPath("/ar/book", "en", "?venue=boat")).toBe(
+      "/en/book?venue=boat"
+    );
+    expect(
+      getLocaleSwitchPath("/en/experiences/private-yacht", "ar", "", "#gallery")
+    ).toBe("/ar/experiences/private-yacht#gallery");
   });
 });
 
@@ -63,8 +105,8 @@ describe("Booking validation schema", () => {
     }
   });
 
-  it("rejects past dates, unknown venues, and short names/phones", () => {
-    const bad = bookingSchema.safeParse({
+  it("rejects past dates, unknown venues, and short names/phones with localized messages", () => {
+    const badEn = bookingSchema.safeParse({
       venue: "unknown-venue",
       date: "2020-01-01",
       time: "20:00",
@@ -72,10 +114,24 @@ describe("Booking validation schema", () => {
       fullName: "A",
       phone: "123",
     });
-    expect(bad.success).toBe(false);
+    expect(badEn.success).toBe(false);
+
+    const badAr = getBookingSchema("ar").safeParse({
+      venue: "boat",
+      date: "2020-01-01",
+      time: "20:00",
+      guests: 2,
+      fullName: "أ",
+      phone: "123",
+    });
+    expect(badAr.success).toBe(false);
+    if (!badAr.success) {
+      expect(badAr.error.flatten().fieldErrors.fullName?.[0]).toContain("اسمك");
+      expect(badAr.error.flatten().fieldErrors.phone?.[0]).toContain("موبايل");
+    }
   });
 
-  it("formats bilingual WhatsApp messages cleanly", () => {
+  it("formats bilingual WhatsApp messages cleanly without leaking raw English IDs in Arabic", () => {
     const msg = formatBookingWhatsAppMessage(
       {
         venue: "boat",
@@ -84,12 +140,15 @@ describe("Booking validation schema", () => {
         guests: 3,
         fullName: "Nour El Din",
         phone: "01001122334",
+        occasion: "Birthday / Celebration",
       },
       "CAVO-12345",
       "ar"
     );
     expect(msg).toContain("CAVO-12345");
     expect(msg).toContain("المركب");
+    expect(msg).toContain("عيد ميلاد أو احتفال");
+    expect(msg).not.toContain("Birthday / Celebration");
   });
 });
 
@@ -112,9 +171,9 @@ describe("Private Event inquiry validation", () => {
     });
     expect(valid.success).toBe(true);
 
-    const invalid = eventInquirySchema.safeParse({
-      fullName: "Salma",
-      phone: "+20 122 444 5555",
+    const invalidAr = getEventInquirySchema("ar").safeParse({
+      fullName: "س",
+      phone: "123",
       email: "not-an-email",
       eventType: "Birthday",
       preferredVenue: "private-yacht",
@@ -123,11 +182,14 @@ describe("Private Event inquiry validation", () => {
       guestsCount: 1,
       setupPreferences: [],
     });
-    expect(invalid.success).toBe(false);
+    expect(invalidAr.success).toBe(false);
+    if (!invalidAr.success) {
+      expect(invalidAr.error.flatten().fieldErrors.email?.[0]).toContain("بريد");
+    }
   });
 
-  it("formats structured event WhatsApp brief", () => {
-    const brief = formatEventWhatsAppMessage(
+  it("formats structured event WhatsApp briefs in both English and Arabic", () => {
+    const briefEn = formatEventWhatsAppMessage(
       {
         fullName: "Omar Adel",
         phone: "01280001111",
@@ -142,8 +204,29 @@ describe("Private Event inquiry validation", () => {
       "CAVO-EVT-99999",
       "en"
     );
-    expect(brief).toContain("CAVO-EVT-99999");
-    expect(brief).toContain("Celebration Cake");
+    expect(briefEn).toContain("CAVO-EVT-99999");
+    expect(briefEn).toContain("Celebration Cake");
+
+    const briefAr = formatEventWhatsAppMessage(
+      {
+        fullName: "عمر عادل",
+        phone: "01280001111",
+        email: "omar@example.com",
+        eventType: "Proposal / Anniversary",
+        preferredVenue: "private-yacht",
+        preferredDate: today,
+        preferredTime: "17:30",
+        guestsCount: 6,
+        setupPreferences: ["Celebration Cake"],
+      },
+      "CAVO-EVT-99999",
+      "ar"
+    );
+    expect(briefAr).toContain("اليخت الخاص");
+    expect(briefAr).toContain("خطوبة أو عيد زواج");
+    expect(briefAr).toContain("تورتة احتفال خاصة");
+    expect(briefAr).not.toContain("private-yacht");
+    expect(briefAr).not.toContain("Celebration Cake");
   });
 });
 

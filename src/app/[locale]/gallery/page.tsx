@@ -73,14 +73,14 @@ export default async function GalleryPage({
             <div className="flex flex-wrap items-center gap-2">
               <Breadcrumbs
                 locale={locale}
-                items={[{ label: isAr ? "المعرض المرئي" : "Gallery" }]}
+                items={[{ label: isAr ? "المعرض" : "Gallery" }]}
               />
               <span className="text-[var(--cavo-border)]">·</span>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cavo-border)] bg-[#f8f6f2] px-3 py-0.5 text-[10px] font-semibold text-[var(--cavo-gold-deep)] shadow-sm sm:text-[11px]">
                 <Sparkles className="h-3 w-3 shrink-0 text-[var(--cavo-gold)]" />
                 <span className={isAr ? "" : "editorial-eyebrow-en"}>
                   {isAr
-                    ? "الأرشيف المرئي الرسمي · الزمالك"
+                    ? "صور وفيديوهات من كافو · الزمالك"
                     : "THE CAVO VISUAL ARCHIVE"}
                 </span>
               </div>
@@ -90,7 +90,7 @@ export default async function GalleryPage({
               {isAr ? (
                 <>
                   المكان، المذاق،{" "}
-                  <span className="cavo-gold-text">وسحر السهر على النيل.</span>
+                  <span className="cavo-gold-text">وأجواء الليل على النيل.</span>
                 </>
               ) : (
                 <>
@@ -102,7 +102,7 @@ export default async function GalleryPage({
 
             <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-base">
               {isAr
-                ? "كل لقطة وفيديو هنا موثّق من داخل وجهات كافو الأربع على متن مركب نايل سيتي بالزمالك — تصفح حسب الأجواء واضغط على أي كادر للمشاهدة بالحجم الكامل."
+                ? "لقطات وفيديوهات حقيقية من المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت على نيل الزمالك — اضغط على أي صورة أو فيديو للمشاهدة بالحجم الكامل."
                 : "Every frame and film is captured inside Main Restaurant, Boat, Yachts by Cavo, and CAVO Elite along the Zamalek Nile Corniche."}
             </p>
           </div>
@@ -116,7 +116,7 @@ export default async function GalleryPage({
                     <AnimatedCounter target={galleryItems.length} />
                   </p>
                   <p className="text-[10px] font-semibold text-[var(--cavo-smoke)] sm:text-[11px]">
-                    {isAr ? "كادر ولقطة" : "Curated Frames"}
+                    {isAr ? "صورة ولقطة" : "Curated Frames"}
                   </p>
                 </div>
                 <div className="px-2">
@@ -187,12 +187,12 @@ export default async function GalleryPage({
               </span>
               <h2 className="font-display text-2xl font-semibold text-white sm:text-4xl">
                 {isAr
-                  ? "عِش الأجواء بنفسك على ضفة النيل بالزمالك."
+                  ? "نتشرف بزيارتك على النيل في الزمالك."
                   : "Step Inside the Frame Aboard Nile City Boat."}
               </h2>
               <p className="text-xs leading-relaxed text-[#ded2c0] sm:text-sm">
                 {isAr
-                  ? "اختر وجهتك المفضلة بين المطعم الرئيسي، المركب المفتوح، اليخت الخاص، أو كافو إيليت واحجز طاولتك الآن."
+                  ? "اختر المكان المناسب لك بين المطعم الرئيسي، المركب، اليخت الخاص، أو كافو إيليت واحجز طاولتك الآن."
                   : "Select your preferred setting across our four signature Nile destinations and reserve your table."}
               </p>
             </div>
@@ -204,7 +204,7 @@ export default async function GalleryPage({
               >
                 <CalendarCheck className="h-3.5 w-3.5" />
                 <span>
-                  {isAr ? "احجز تجربتك الآن" : "Reserve Your Experience"}
+                  {isAr ? "احجز طاولتك الآن" : "Reserve Your Experience"}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
               </Link>

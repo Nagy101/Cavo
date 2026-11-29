@@ -169,7 +169,7 @@ export function VenueDetailClient({
               <div className="rounded-[22px] border border-[var(--cavo-gold)]/35 bg-[#f8f6f2] p-3 shadow-[0_14px_34px_-16px_rgba(70,54,36,0.14)] sm:rounded-[26px] sm:p-4">
                 <div className="mb-2 flex items-center justify-between px-1 text-[11px]">
                   <span className="font-bold text-[var(--cavo-gold-deep)]">
-                    {isAr ? "تبديل سريع بين التجارب الأربع:" : "Switch CAVO Venue:"}
+                    {isAr ? "انتقل بين تجارب كافو:" : "Switch CAVO Venue:"}
                   </span>
                   <a
                     href={venue.instagramUrl}
@@ -287,7 +287,7 @@ export function VenueDetailClient({
                   {/* Top Photo Counter & Fullscreen Trigger */}
                   <div className="absolute inset-x-3 top-3 z-30 flex items-center justify-between sm:inset-x-4 sm:top-4">
                     <span className="rounded-full border border-white/45 bg-[#f6f3ee]/95 px-3 py-1 font-mono text-[10px] font-bold text-[var(--cavo-gold-deep)] shadow-sm backdrop-blur-md sm:text-xs">
-                      {isAr ? "معرض صور الوجهة" : "VENUE GALLERY"} · 0
+                      {isAr ? "صور المكان" : "VENUE GALLERY"} · 0
                       {currentHeroIdx + 1} / 0{photos.length}
                     </span>
 
@@ -375,7 +375,7 @@ export function VenueDetailClient({
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-gold-deep)]">
                         <Compass className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
                         {isAr
-                          ? "1. اختر منطقة الجلوس المفضلة:"
+                          ? "1. اختر الجلسة المفضلة:"
                           : "1. Choose Your Seating Zone:"}
                       </span>
                     </div>
@@ -506,7 +506,7 @@ export function VenueDetailClient({
                   >
                     <MessageCircle className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
                     <span>
-                      {isAr ? "اطلب الجلسة واتساب" : "WhatsApp This Zone"}
+                      {isAr ? "تواصل واتساب لهذه الجلسة" : "WhatsApp This Zone"}
                     </span>
                   </a>
                 </div>
@@ -529,7 +529,7 @@ export function VenueDetailClient({
               </span>
               <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-3xl">
                 {isAr
-                  ? "رتّب رحلة اليخت المناسبة لمناسبتك."
+                  ? "اختر الرحلة المناسبة لمناسبتك."
                   : "Ways Guests Charter Yachts by Cavo."}
               </h2>
             </div>
@@ -567,7 +567,7 @@ export function VenueDetailClient({
                   >
                     <span>
                       {isAr
-                        ? "صمّم استفسار هذه المناسبة"
+                        ? "اطلب تفاصيل هذه الرحلة"
                         : "Start Charter Inquiry"}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -603,7 +603,7 @@ export function VenueDetailClient({
             >
               <span>
                 {isAr
-                  ? "استعرض المنيو التفاعلي وحاسبة الفاتورة"
+                  ? "تصفح المنيو وحاسبة الفاتورة"
                   : "Explore Interactive Menu"}
               </span>
               <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
@@ -645,7 +645,7 @@ export function VenueDetailClient({
                 </div>
 
                 <div className="mt-2 flex items-center justify-between border-t border-[var(--cavo-border)]/70 px-1.5 pt-2 text-[10px] font-semibold text-[var(--cavo-gold-deep)] sm:text-[11px]">
-                  <span>{isAr ? "احسبها في المنيو" : "Estimate in Menu"}</span>
+                  <span>{isAr ? "عرض في المنيو" : "Estimate in Menu"}</span>
                   <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                 </div>
               </Link>
@@ -665,7 +665,7 @@ export function VenueDetailClient({
               href={localePath(locale, "experiences")}
               className="text-xs font-semibold text-[var(--cavo-gold-deep)] hover:underline"
             >
-              {isAr ? "مقارنة الـ 4 تجارب" : "Compare All 4"}
+              {isAr ? "قارن كل التجارب" : "Compare All 4"}
             </Link>
           </div>
 

@@ -19,7 +19,8 @@ export function BrandMark({
 
   return (
     <span
-      className="group inline-flex items-center gap-3 select-none"
+      translate="no"
+      className="notranslate group inline-flex items-center gap-3 select-none"
       dir="ltr"
     >
       <span

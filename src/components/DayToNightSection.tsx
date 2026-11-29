@@ -122,7 +122,7 @@ export function DayToNightSection({ locale }: { locale: Locale }) {
               <Sparkles className="h-3 w-3 shrink-0 text-[#d4b488]" />
               <span>
                 {isAr
-                  ? "04 · إيقاع النيل من الصباح حتى الفجر"
+                  ? "04 · من الصباح حتى الفجر على النيل"
                   : "04 · DAY TO NIGHT ON THE NILE"}
               </span>
             </p>
@@ -132,7 +132,7 @@ export function DayToNightSection({ locale }: { locale: Locale }) {
               }`}
             >
               {isAr
-                ? "تجربة يتبدّل سحرها مع كل ساعة على النهر."
+                ? "أجواء مختلفة في كل وقت من اليوم."
                 : "A Living Atmosphere Shifting With Every Hour."}
             </h2>
           </div>

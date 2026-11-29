@@ -27,18 +27,18 @@ const heroScenes = [
     badge: { en: "01 · Main Restaurant", ar: "01 · المطعم الرئيسي" },
     title: {
       en: "Sunlit Timber Pergola & Bouclé Lounges",
-      ar: "البرجولا الخشبية المشمسة وجلسات البوكليه الفاخرة",
+      ar: "القاعة الرئيسية بضوء الصباح على النيل",
     },
-    time: { en: "Morning & Daytime", ar: "إشراقة الصباح والنهار" },
+    time: { en: "Morning & Daytime", ar: "الصباح والنهار" },
   },
   {
     id: "golden-dusk",
     venueSlug: "elite",
     src: "/media/hero/main-evening.jpg",
-    badge: { en: "02 · Golden Dusk Glow", ar: "02 · توهّج المساء الدافئ" },
+    badge: { en: "02 · Golden Dusk Glow", ar: "02 · أجواء المساء" },
     title: {
       en: "Warm Backlit Architecture & Evening Hospitality",
-      ar: "الإضاءة المعمارية الدافئة وأمسيات الزمالك الراقية",
+      ar: "عشاء دافئ وأمسيات هادئة في الزمالك",
     },
     time: { en: "Sunset to 4:00 AM", ar: "من الغروب حتى 4:00 فجراً" },
   },
@@ -60,7 +60,7 @@ const heroScenes = [
     badge: { en: "04 · Yachts by Cavo", ar: "04 · اليخت الخاص" },
     title: {
       en: "Illuminated Nile Nights & Private Charters",
-      ar: "ليالي النيل المضيئة ورحلات اليخت الخاص",
+      ar: "سهرات النيل ورحلات اليخت الخاص",
     },
     time: { en: "Bespoke Private Cruises", ar: "رحلات ومناسبات خاصة" },
   },
@@ -104,10 +104,10 @@ export function EditorialHero({ locale }: EditorialHeroProps) {
     ? [
         { lead: "كافو آيلاند", detail: "مركب نايل سيتي · الزمالك" },
         { lead: "المطعم الرئيسي", detail: "فطار وغداء وعشاء على النيل" },
-        { lead: "المركب المفتوح", detail: "جلسات على ضفة النهر" },
+        { lead: "المركب المفتوح", detail: "جلسات في الهواء الطلق" },
         { lead: "يخوت كافو", detail: "رحلات وحفلات خاصة" },
-        { lead: "كافو إيليت", detail: "أمسيات راقية وسهر مميز" },
-        { lead: "+378 صنف", detail: "مطبخ كافو الرسمي" },
+        { lead: "كافو إيليت", detail: "عشاء راقٍ ولاونج مسائي" },
+        { lead: "+378 صنف", detail: "من مطبخ كافو" },
         { lead: "يومياً", detail: "من 8:00 صباحاً حتى 4:00 فجراً" },
       ]
     : [
@@ -169,8 +169,8 @@ export function EditorialHero({ locale }: EditorialHeroProps) {
             >
               {isAr ? (
                 <>
-                  القاهرة، من منظور{" "}
-                  <span className="cavo-gold-text">أكثر فخامة على النيل.</span>
+                  القاهرة بإطلالة{" "}
+                  <span className="cavo-gold-text">مختلفة على النيل.</span>
                 </>
               ) : (
                 <>
@@ -184,7 +184,7 @@ export function EditorialHero({ locale }: EditorialHeroProps) {
 
             <p className="mt-2.5 max-w-xl break-words text-[13px] leading-relaxed text-[var(--cavo-smoke)] sm:mt-5 sm:text-base lg:text-lg">
               {isAr
-                ? "ابدأ بفطار على ضوء النيل، كمّل بأمسية على المركب، أو خلّي مناسبتك رحلة خاصة وسط القاهرة."
+                ? "ابدأ يومك بفطار على النيل، أو اسهر في الهواء الطلق على المركب، أو احجز يختاً خاصاً لمناسبتك في قلب الزمالك."
                 : "Start with a sunlit breakfast, linger for an evening by the river, or take the celebration out on a private yacht."}
             </p>
 
@@ -200,7 +200,7 @@ export function EditorialHero({ locale }: EditorialHeroProps) {
                 }`}
               >
                 <span>
-                  {isAr ? "احجز تجربتك الآن" : "RESERVE EXPERIENCE"}
+                  {isAr ? "احجز طاولتك الآن" : "RESERVE EXPERIENCE"}
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
               </Link>

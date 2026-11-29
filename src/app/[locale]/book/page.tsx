@@ -18,11 +18,11 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "حجز طاولة أو يخت خاص | كافو آيلاند الزمالك"
+        ? "احجز طاولة أو يخت خاص | كافو آيلاند"
         : "Reserve Your Experience | CAVO Island",
     description:
       locale === "ar"
-        ? "احجز طاولتك في المطعم الرئيسي، المركب المفتوح (Boat)، اليخت الخاص، أو كافو إيليت على مركب نايل سيتي بالزمالك مع توجيه فوري لمكتب استقبال الوجهة."
+        ? "احجز طاولتك في المطعم الرئيسي، المركب، اليخت الخاص، أو كافو إيليت على مركب نايل سيتي بالزمالك مع تواصل مباشر مع فريق الاستقبال."
         : "Request reservations for Main Restaurant, Boat, Private Yacht, or CAVO Elite aboard Nile City Boat, Zamalek with direct venue concierge routing.",
     alternates: {
       canonical: `/${locale}/book`,
@@ -70,7 +70,7 @@ export default async function BookPage({
                 <Sparkles className="h-3 w-3 shrink-0 text-[var(--cavo-gold)]" />
                 <span className={isAr ? "" : "editorial-eyebrow-en"}>
                   {isAr
-                    ? "طلب حجز مباشر · التجارب الأربع"
+                    ? "حجز مباشر · تجارب كافو الأربع"
                     : "DIRECT RESERVATION · ALL 4 VENUES"}
                 </span>
               </div>
@@ -79,7 +79,7 @@ export default async function BookPage({
             <h1 className="font-display text-2xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-4xl lg:text-[44px]">
               {isAr ? (
                 <>
-                  اختر وجهتك وجلستك على النيل،{" "}
+                  احجز طاولتك على النيل،{" "}
                   <span className="cavo-gold-text">في أقل من دقيقة.</span>
                 </>
               ) : (
@@ -94,7 +94,7 @@ export default async function BookPage({
 
             <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
               {isAr
-                ? "حدد التجربة، منطقة الجلوس المفضلة، والتوقيت ليتم تجهيز بطاقة حجزك وتوجيهها مباشرة لمكتب الاستقبال المختص في مركب نايل سيتي بالزمالك."
+                ? "اختر المكان، الجلسة المفضلة، والموعد المناسب لك وسنوجّه طلبك مباشرة لفريق الاستقبال على مركب نايل سيتي بالزمالك."
                 : "Select your preferred CAVO venue, seating zone, and time slot—your request is routed directly to that venue's dedicated concierge desk aboard Nile City Boat."}
             </p>
           </div>
@@ -138,7 +138,7 @@ export default async function BookPage({
                 <span className="inline-flex items-center gap-1 text-[var(--cavo-smoke)]">
                   <Anchor className="h-3 w-3 text-[var(--cavo-gold)]" />
                   {isAr
-                    ? "تخطط لحفل كبير أو يخت خاص؟"
+                    ? "ترتّب لمناسبة كبيرة أو رحلة يخت؟"
                     : "Planning a large party or yacht charter?"}
                 </span>
                 <Link
@@ -146,7 +146,7 @@ export default async function BookPage({
                   className="inline-flex items-center gap-1 font-bold text-[var(--cavo-gold-deep)] hover:underline"
                 >
                   <span>
-                    {isAr ? "مخطط المناسبات" : "Private Events"}
+                    {isAr ? "المناسبات الخاصة" : "Private Events"}
                   </span>
                   <ArrowRight className="h-3 w-3 rtl:rotate-180" />
                 </Link>

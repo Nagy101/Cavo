@@ -68,21 +68,21 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
     icon: "sunrise",
     skyStateBadge: {
       en: "Daylight · Morning Sunshine on the Nile",
-      ar: "نهار مشرق · شمس الصباح على النيل",
+      ar: "الصباح · شمس النيل الهادئة",
     },
     periodName: { en: "Morning", ar: "الصباح" },
     timeWindow: { en: "8:00 AM – 12:00 PM", ar: "8:00 ص – 12:00 ظ" },
     venueTag: {
       en: "Main Restaurant · Sunlit Timber Pergola",
-      ar: "المطعم الرئيسي · البرجولا الخشبية المشمسة",
+      ar: "المطعم الرئيسي · إطلالة النيل الصباحية",
     },
     title: {
       en: "Sunrise Breakfast Right at the Water's Edge",
-      ar: "فطار الصباح على الترابيزة قدام النيل مباشرة",
+      ar: "فطار الصباح أمام النيل مباشرة",
     },
     subtitle: {
       en: "Bright morning daylight sparkles across the Nile right beside your table as golden French croissants, artisanal pastries, farm honey, and specialty cappuccino arrive.",
-      ar: "ضوء النهار الصباحي يلمع على مياه النيل والمراكب الشراعية بجوار طاولتك مباشرة مع الكرواسون الفرنسي الطازج، المخبوزات الساخنة، والعسل والقهوة المختصة.",
+      ar: "ابدأ يومك أمام النيل مع الكرواسون الفرنسي الطازج، الفطير والمخبوزات الساخنة، العسل، وفنجان كابتشينو من كافو.",
     },
     tableHighlights: {
       en: [
@@ -91,9 +91,9 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
         "Specialty Latte & Fresh Orange",
       ],
       ar: [
-        "كرواسون سلمون مدخن طازج",
-        "مخبوزات فرنسية وعسل نحل",
-        "كابتشينو مختص وعصير فريش",
+        "كرواسون سلمون مدخن",
+        "مخبوزات طازجة وعسل نحل",
+        "قهوة مختصة وعصير برتقال فريش",
       ],
     },
     image: "/media/menu/times/morning-nile-table.jpg",
@@ -105,21 +105,21 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
     icon: "sun",
     skyStateBadge: {
       en: "Full Daylight · Clear Cairo Sky & River Breeze",
-      ar: "عز النهار · سماء صافية ونسيم النيل",
+      ar: "الظهيرة · نسمة النيل وسط النهار",
     },
     periodName: { en: "Afternoon", ar: "الظهيرة" },
     timeWindow: { en: "12:00 PM – 5:00 PM", ar: "12:00 ظ – 5:00 م" },
     venueTag: {
       en: "Waterfront Deck · Panoramic Nile & Cairo Tower View",
-      ar: "تراس النيل · إطلالة مفتوحة على النهر وبرج القاهرة",
+      ar: "تراس النيل · إطلالة مفتوحة أمام برج القاهرة",
     },
     title: {
       en: "Sunlit Midday Lunch Beside Passing Riverboats",
-      ar: "غداء النهار المشمس بمحاذاة مياه النيل",
+      ar: "غداء رايق وسط النهار على النيل",
     },
     subtitle: {
       en: "Under a clear blue daytime sky overlooking the Nile and Cairo Tower, gather around wood-fired artisanal pizza, fresh rocca & avocado salad, and ice-cold refreshments.",
-      ar: "في قلب النهار الصافي وأمام مياه النيل الفيروزية وبرج القاهرة، استمتع بالبيتزا الإيطالية المخبوزة طازجة، سلطة الجرجير بالأفوكادو، والمشروبات المثلجة.",
+      ar: "استمتع بغداء هادئ أمام النيل وبرج القاهرة مع البيتزا الطازجة، سلطة الجرجير بالأفوكادو، والمشروبات المثلجة.",
     },
     tableHighlights: {
       en: [
@@ -128,9 +128,9 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
         "Iced Orange Espresso & Kiwi Cooler",
       ],
       ar: [
-        "بيتزا إيطالية مخبوزة طازجة",
-        "سلطة جرجير بالأفوكادو الطازج",
-        "أمريكانو برتقال وموكتيل كيوي مثلج",
+        "بيتزا إيطالية طازجة",
+        "سلطة جرجير بالأفوكادو",
+        "أمريكانو برتقال وكولر كيوي",
       ],
     },
     image: "/media/menu/times/afternoon-nile-table.jpg",
@@ -142,21 +142,21 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
     icon: "sunset",
     skyStateBadge: {
       en: "Golden Hour · Warm Sunset Reflections on Water",
-      ar: "ساعة الغروب · انعكاس الشمس الذهبي على النيل",
+      ar: "الغروب · أجمل ساعة على النيل",
     },
     periodName: { en: "Sunset", ar: "الغروب" },
     timeWindow: { en: "5:00 PM – 8:00 PM", ar: "5:00 م – 8:00 م" },
     venueTag: {
       en: "Open-Air Boat Deck & Private Yacht Horizon",
-      ar: "سطح المركب المفتوح وإطلالة الغروب",
+      ar: "سطح المركب المفتوح · وقت الغروب",
     },
     title: {
       en: "Golden-Hour Charcoal Grills & Sunset Mocktails",
-      ar: "مشاوي الفحم وموكتيلات الغروب في الساعة الذهبية",
+      ar: "مشويات على الفحم وموكتيلات وقت الغروب",
     },
     subtitle: {
       en: "As the Cairo sky turns warm amber and bronze over the rippling Nile beside your table, savor house-marinated charcoal mixed grills and glowing sunset mocktails.",
-      ar: "مع تحول السماء للون الذهبي الدافئ وانعكاس الغروب على صفحة النيل بجوار طاولتك، تُقدّم تشكيلة مشاوي كافو على الفحم الحي مع موكتيلات الغروب المنعشة.",
+      ar: "مع غروب الشمس فوق الزمالك، استمتع بتشكيلة مشويات كافو على الفحم مع المقبلات الشرقية والموكتيلات المنعشة.",
     },
     tableHighlights: {
       en: [
@@ -165,8 +165,8 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
         "Signature Sunset Citrus Mocktails",
       ],
       ar: [
-        "ريش ضأن ومشاوي كافو على الفحم",
-        "مقبلات شرقية وخبز ساخن",
+        "ريش ضأن ومشويات كافو على الفحم",
+        "مقبلات شرقية وعيش سخن",
         "موكتيلات الغروب المنعشة",
       ],
     },
@@ -179,7 +179,7 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
     icon: "moon",
     skyStateBadge: {
       en: "After Dark · Shimmering Cairo Lights on the Night Nile",
-      ar: "سحر الليل · أضواء القاهرة تتلألأ على النيل",
+      ar: "المساء · أضواء القاهرة على النيل",
     },
     periodName: { en: "Night", ar: "الليل" },
     timeWindow: { en: "8:00 PM – 4:00 AM", ar: "8:00 م – 4:00 فجراً" },
@@ -189,11 +189,11 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
     },
     title: {
       en: "Intimate Lamp-Lit Dinner Under Cairo's Night Skyline",
-      ar: "عشاء وسهر ليلي على أضواء النيل حتى الرابعة فجراً",
+      ar: "عشاء هادئ وسهرة على النيل حتى الفجر",
     },
     subtitle: {
       en: "Warm bronze table lamps illuminate your waterside table against the dark Nile shimmering with golden city lights—featuring fine main courses, Italian tiramisu, and fresh mojito mocktails.",
-      ar: "أباجورات الطاولات النحاسية الدافئة تضيء جلستك أمام النيل ليلاً مع انعكاس أضواء القاهرة الساحرة، أطباق العشاء الفاخرة، التيراميسو الإيطالي، وموكتيلات السهر.",
+      ar: "إضاءة هادئة على الطاولات أمام أضواء النيل الليلية مع أطباق العشاء والطواجن، التيراميسو الإيطالي، وموكتيلات السهر.",
     },
     tableHighlights: {
       en: [
@@ -202,9 +202,9 @@ const nileTableTimeChapters: NileTableTimeChapter[] = [
         "Fresh Berry & Mint Mojito Mocktails",
       ],
       ar: [
-        "أطباق العشاء الفاخرة والطواجن",
-        "تيراميسو الماسكاربوني الإيطالي",
-        "موكتيل التوت والموهيتو الفريش",
+        "أطباق العشاء والطواجن",
+        "تيراميسو إيطالي",
+        "موهيتو وموكتيلات طازجة",
       ],
     },
     image: "/media/menu/times/night-nile-table.jpg",
@@ -225,11 +225,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/cavo-mixed-grills.jpg",
     chefNote: {
       en: "Curated highlights from our 378+ item kitchen archive—prepared fresh daily from 8:00 AM until 4:00 AM.",
-      ar: "مختارات الشيف من أرشيف مطبخ كافو (+378 صنف) — تُحضّر طازجة يومياً من 8 صباحاً حتى 4 فجراً.",
+      ar: "مختارات من قائمة مطبخنا التي تضم أكثر من 378 صنفاً — تُحضّر طازجة يومياً من 8 صباحاً حتى 4 فجراً.",
     },
     recommendedVenue: {
       en: "Served across all 4 CAVO Nile venues",
-      ar: "متاح في تجارب كافو الأربع على النيل",
+      ar: "متاح في جميع وجهات كافو الأربع",
     },
     venueSlug: "main-restaurant",
   },
@@ -237,11 +237,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/salmon-croissant.jpg",
     chefNote: {
       en: "Freshly baked croissants, farm clotted cream feteer, and hearty breakfast spreads by the morning Nile.",
-      ar: "كرواسون فرنسي مخبوز بالزبدة، فطير مشلتت بالقشطة والعسل، وفطار متكامل تحت شمس النيل.",
+      ar: "كرواسون طازج، فطير مشلتت بالقشطة والعسل، وتشكيلة فطار متكاملة على النيل.",
     },
     recommendedVenue: {
       en: "Main Restaurant (Morning Sun)",
-      ar: "المطعم الرئيسي (شمس الصباح)",
+      ar: "المطعم الرئيسي",
     },
     venueSlug: "main-restaurant",
   },
@@ -249,7 +249,7 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/rocca-avocado.jpg",
     chefNote: {
       en: "Crisp baby greens, creamy avocado, aged balsamic reductions, and slow-simmered traditional broths.",
-      ar: "خضروات طازجة مع الأفوكادو وصوص البلسميك المعتق، وشوربات مصرية غنية مطهية بعناية.",
+      ar: "سلطات طازجة بالأفوكادو والبلسميك، وشوربات مصرية ساخنة.",
     },
     recommendedVenue: {
       en: "Main Restaurant & Private Yacht",
@@ -261,11 +261,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/muhammara.jpg",
     chefNote: {
       en: "Cold and hot Levantine & Egyptian mezze crafted for sharing around the table before your main course.",
-      ar: "مقبلات باردة وساخنة من المطبخ المصري والشامي مثالية للمشاركة وسط الطاولة.",
+      ar: "مقبلات باردة وساخنة من المطبخ المصري والشرقي للمشاركة على الطاولة.",
     },
     recommendedVenue: {
       en: "Main Restaurant & Open-Air Boat",
-      ar: "المطعم الرئيسي والمركب المفتوح",
+      ar: "المطعم الرئيسي والمركب",
     },
     venueSlug: "boat",
   },
@@ -273,7 +273,7 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/rice-meammar-meat.jpg",
     chefNote: {
       en: "Oven-bubbled Egyptian rice meammar with buffalo cream alongside contemporary glazed poultry & beef.",
-      ar: "طواجن الأرز المعمر بالقشطة والسمن البلدي إلى جانب الأطباق الرئيسية بلمسة شيف كافو.",
+      ar: "طواجن أرز معمر بالسمن البلدي والقشطة إلى جانب الأطباق الرئيسية المختارة.",
     },
     recommendedVenue: {
       en: "Main Restaurant & CAVO Elite",
@@ -285,7 +285,7 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/cavo-mixed-grills.jpg",
     chefNote: {
       en: "Prime cuts of kebab, kofta, tarab, lamb chops, and shish tawook grilled to order over live charcoal.",
-      ar: "تشكيلة فاخرة من الكباب، الكفتة، الطرب، والريش الضأن المشوية على الفحم الحي لحظة الطلب.",
+      ar: "كباب، كفتة، طرب، ريش ضأن، وشيش طاووق مشوية على الفحم لحظة الطلب.",
     },
     recommendedVenue: {
       en: "Main Restaurant, Yacht & Elite",
@@ -297,7 +297,7 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/penne-alfredo.jpg",
     chefNote: {
       en: "Blistered artisanal crusts, rich Italian ragu, velvety parmesan alfredo, and gourmet sandwiches.",
-      ar: "عجينة بيتزا إيطالية مخبوزة طازجة، صوصات باستا غنية بالبارميزان، وسندويشات كافو المميزة.",
+      ar: "بيتزا مخبوزة طازجة، باستا بصوصات غنية، وسندوتشات كافو المميزة.",
     },
     recommendedVenue: {
       en: "Main Restaurant & Open-Air Boat",
@@ -309,11 +309,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/tiramisu.png",
     chefNote: {
       en: "Table-poured warm chocolate tsunami cake, authentic mascarpone tiramisu, and golden Belgian waffles.",
-      ar: "تيراميسو الماسكاربوني الإيطالي، كيك تسونامي الغارق بالشوكولاتة الدافئة، والوافل البلجيكي.",
+      ar: "تيراميسو إيطالي، تسونامي كيك بالشوكولاتة الدافئة، ووافل بلجيكي مقرمش.",
     },
     recommendedVenue: {
       en: "Open-Air Boat & CAVO Elite",
-      ar: "المركب المفتوح وكافو إيليت",
+      ar: "المركب وكافو إيليت",
     },
     venueSlug: "boat",
   },
@@ -321,11 +321,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/menu/dishes/cucumber-kiwi.jpg",
     chefNote: {
       en: "170+ specialty coffees, ceremonial matcha, tropical Nile-sunset mocktails, and 100% fresh juices.",
-      ar: "أكثر من 170 مشروباً من القهوة المختصة، الماتشا، موكتيلات الغروب، والعصائر الفريش.",
+      ar: "أكثر من 170 مشروباً من القهوة المختصة والماتشا والموكتيلات والعصائر الطازجة.",
     },
     recommendedVenue: {
       en: "Open-Air Boat & Morning Terrace",
-      ar: "سطح المركب وتراس الصباح",
+      ar: "المركب وتراس الصباح",
     },
     venueSlug: "boat",
   },
@@ -333,11 +333,11 @@ const categoryEditorialMeta: Record<
     thumb: "/media/venues/boat/nile-deck-night.jpg",
     chefNote: {
       en: "Signature riverside blends with dedicated charcoal service designed for open-air Nile evenings.",
-      ar: "خلطات كافو الخاصة مع خدمة فحم متواصلة لسهرات الهواء الطلق على ضفاف النيل.",
+      ar: "خلطات كافو الخاصة مع متابعة مستمرة للفحم لسهرات الهواء الطلق على النيل.",
     },
     recommendedVenue: {
       en: "Open-Air Boat & Late-Night Lounge",
-      ar: "المركب المفتوح وسهرات الليل",
+      ar: "المركب واللاونج الليلي",
     },
     venueSlug: "boat",
   },
@@ -552,7 +552,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   <Sparkles className="h-3 w-3 shrink-0 text-[var(--cavo-gold)]" />
                   <span className={isAr ? "" : "editorial-eyebrow-en"}>
                     {isAr
-                      ? "أربع أوقات على طاولتك أمام النيل"
+                      ? "من الصباح حتى الفجر على النيل"
                       : "FOUR HOURS AT YOUR NILE TABLE"}
                   </span>
                 </div>
@@ -561,9 +561,9 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               <h1 className="font-display text-2xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-4xl lg:text-[44px]">
                 {isAr ? (
                   <>
-                    من شمس الصباح لأضواء الليل،{" "}
+                    من فطار الصباح حتى عشاء الفجر،{" "}
                     <span className="cavo-gold-text">
-                      طاولتك على النيل ليها طعم تاني.
+                      لكل وقت مذاقه الخاص على النيل.
                     </span>
                   </>
                 ) : (
@@ -578,7 +578,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
 
               <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
                 {isAr
-                  ? "شوف شكل قعدتك وأطباقك على الترابيزة قدام النيل مباشرة في أربع أوقات مختلفة (الصباح · الظهيرة · الغروب · الليل)، وبعدها استكشف المنيو الكامل بالأسفل."
+                  ? "تعرّف على أجواء طاولتك وأشهر الأطباق في أربعة أوقات مختلفة من اليوم، وتصفح المنيو الكامل بالأسعار بالأسفل."
                   : "Preview your waterside table across four moments of the day—bright morning sunshine, midday river breeze, golden sunset, and shimmering night lights."}
               </p>
             </div>
@@ -601,7 +601,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       09
                     </p>
                     <p className="text-[10px] font-semibold text-[var(--cavo-smoke)] sm:text-[11px]">
-                      {isAr ? "فصول طهي" : "Menu Chapters"}
+                      {isAr ? "أقسام متنوعة" : "Menu Chapters"}
                     </p>
                   </div>
                   <div className="px-2">
@@ -825,7 +825,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   <div className="mb-2.5 flex items-center justify-between px-0.5">
                     <span className="text-[11px] font-bold text-[var(--cavo-gold-deep)] sm:text-xs">
                       {isAr
-                        ? "اختار التوقيت عشان تشوف شكل الترابيزة والنيل:"
+                        ? "اختر التوقيت لمشاهدة الأجواء على النيل:"
                         : "Tap Any Hour to Preview Your Nile Table:"}
                     </span>
                     <span className="font-mono text-[11px] font-bold text-[var(--cavo-gold-deep)]">
@@ -947,7 +947,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             <div className="mb-2.5 flex items-center justify-between px-1">
               <span className="text-xs font-bold text-[var(--cavo-gold-deep)]">
                 {isAr
-                  ? "فصول المنيو الـ 9 (اسحب واختر القسم):"
+                  ? "أقسام المنيو (اختر القسم):"
                   : "9 Culinary Chapters (Select a Category):"}
               </span>
 
@@ -1283,7 +1283,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                             {isSignature && (
                               <span className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/45 bg-[#f6f3ee]/92 px-2 py-0.5 text-[9px] font-bold text-[var(--cavo-gold-deep)] shadow-sm backdrop-blur-md sm:start-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
                                 <Sparkles className="h-2.5 w-2.5 text-[var(--cavo-gold)]" />
-                                <span>{isAr ? "توقيع كافو" : "Signature"}</span>
+                                <span>{isAr ? "من اختيار الشيف" : "Signature"}</span>
                               </span>
                             )}
 
@@ -1340,7 +1340,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                                   <Plus className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
                                   <span>
                                     {isAr
-                                      ? "أضف لحاسبة الفاتورة"
+                                      ? "أضف لحساب الفاتورة"
                                       : "Add to Bill Estimator"}
                                   </span>
                                 </button>
@@ -1440,7 +1440,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                                   className="cavo-btn-pearl inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
                                 >
                                   <Plus className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
-                                  <span>{isAr ? "أضف للحسبة" : "Estimate"}</span>
+                                  <span>{isAr ? "أضف للحساب" : "Estimate"}</span>
                                 </button>
                               ) : (
                                 <div className="cavo-gold-gradient inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-xs text-white">
@@ -1581,7 +1581,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                 <Calculator className="h-3.5 w-3.5" />
                 <span>
                   {isAr
-                    ? `حاسبة الفاتورة وتقسيم الشلة (${totalCount})`
+                    ? `حاسبة الفاتورة وتقسيم الحساب (${totalCount})`
                     : `Bill & Split Calculator (${totalCount})`}
                 </span>
               </button>
@@ -1636,7 +1636,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               onClick={() => setBillDrawerOpen(true)}
               className="cavo-btn-gold shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold sm:px-5 sm:text-xs"
             >
-              {isAr ? "فتح الحاسبة وتقسيم الشلة" : "Open Bill & Split"}
+              {isAr ? "عرض الفاتورة والتقسيم" : "Open Bill & Split"}
             </button>
           </div>
         </div>
@@ -1650,7 +1650,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
           role="dialog"
           aria-modal="true"
           aria-label={
-            isAr ? "حاسبة الفاتورة وتقسيم الشلة" : "Bill & Table Split Estimator"
+            isAr ? "حاسبة الفاتورة وتقسيم الحساب" : "Bill & Table Split Estimator"
           }
         >
           <div
@@ -1663,13 +1663,13 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                     <Calculator className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
                     <span>
                       {isAr
-                        ? "حاسبة الفاتورة الذكية وتقسيم الشلة"
+                        ? "حاسبة الفاتورة وتقسيم الحساب"
                         : "TRANSPARENT BILL & SPLIT CALCULATOR"}
                     </span>
                   </span>
                   <h3 className="font-display text-2xl font-semibold text-[var(--cavo-ink)]">
                     {isAr
-                      ? "تقدير فاتورتك قبل الزيارة"
+                      ? "احسب فاتورتك قبل الزيارة"
                       : "Your Pre-Visit Bill Estimate"}
                   </h3>
                 </div>
@@ -1812,7 +1812,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                     <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cavo-border)] pt-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-ink)]">
                         <Users className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
-                        {isAr ? "تقسيم على عدد الشلة:" : "Split Across Guests:"}
+                        {isAr ? "تقسيم الفاتورة على:" : "Split Across Guests:"}
                       </span>
                       <div className="flex items-center gap-1">
                         {[1, 2, 4, 6, 8].map((n) => (
@@ -1956,7 +1956,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       <div className="rounded-2xl border border-[var(--cavo-border)] bg-[#f1ede6] p-3 text-xs">
                         <p className="font-bold text-[var(--cavo-gold-deep)]">
                           {isAr
-                            ? "تفصيل السعر الشفاف:"
+                            ? "تفاصيل السعر:"
                             : "Transparent Price Breakdown:"}
                         </p>
                         <div className="mt-1.5 space-y-1 text-[var(--cavo-smoke)]">
@@ -2024,7 +2024,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>
-                      {isAr ? "أضف لحاسبة الفاتورة" : "Add to Bill Estimator"}
+                      {isAr ? "أضف لحساب الفاتورة" : "Add to Bill Estimator"}
                     </span>
                   </button>
 

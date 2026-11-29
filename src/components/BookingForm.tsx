@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -40,7 +40,7 @@ import {
 } from "@/lib/integrations/concierge";
 import { localePath, type Locale } from "@/lib/i18n";
 import {
-  bookingSchema,
+  getBookingSchema,
   getTodayCairoDateString,
   type BookingFormValues,
 } from "@/lib/validations/booking";
@@ -139,6 +139,8 @@ export function BookingForm({ locale }: { locale: Locale }) {
   const [submitError, setSubmitError] = useState("");
   const [result, setResult] = useState<SubmissionResult | null>(null);
 
+  const localizedSchema = useMemo(() => getBookingSchema(locale), [locale]);
+
   const {
     register,
     handleSubmit,
@@ -147,7 +149,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
     trigger,
     formState: { errors, isSubmitting },
   } = useForm<BookingFormValues>({
-    resolver: zodResolver(bookingSchema),
+    resolver: zodResolver(localizedSchema),
     defaultValues: {
       venue: validInitialSlug,
       date: todayIso,
@@ -245,13 +247,13 @@ export function BookingForm({ locale }: { locale: Locale }) {
           </div>
           <div className="min-w-0 flex-1">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--cavo-gold)]/40 bg-[#f1ede6] px-3 py-1 font-mono text-xs font-bold text-[var(--cavo-gold-deep)]">
-              <span>{isAr ? "مرجع الطلب:" : "REFERENCE:"}</span>
+              <span>{isAr ? "رقم الطلب:" : "REFERENCE:"}</span>
               <span>{result.referenceId}</span>
             </div>
 
             <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-4xl">
               {isAr
-                ? "تم تجهيز بطاقة طلب الحجز بنجاح"
+                ? "طلب حجزك جاهز للإرسال"
                 : "Your Reservation Request Is Ready"}
             </h2>
 
@@ -259,7 +261,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cavo-terracotta)]" />
               <span>
                 {isAr
-                  ? "خطوة أخيرة لتأكيد الطاولة: اضغط على زر (إرسال الطلب عبر واتساب) بالأسفل ليراجع مكتب الاستقبال التوافر ويؤكد حجزك رسمياً."
+                  ? "خطوة أخيرة: اضغط على «إرسال الطلب عبر واتساب» بالأسفل ليراجع فريق الاستقبال التوافر ويؤكد لك الحجز."
                   : "Final step to confirm your table: tap (Send Request on WhatsApp) below so our venue host desk can verify table availability and confirm your booking."}
               </span>
             </div>
@@ -462,7 +464,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
                 >
                   <div className="min-w-0">
                     <span className="font-mono text-[10px] font-bold text-[var(--cavo-gold-deep)]">
-                      ZONE 0{idx + 1}
+                      {isAr ? `خيار 0${idx + 1}` : `ZONE 0${idx + 1}`}
                     </span>
                     <p className="mt-0.5 text-xs font-bold text-[var(--cavo-ink)]">
                       {opt.label[locale]}
@@ -841,7 +843,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
           <div className="rounded-2xl border border-[var(--cavo-gold)] bg-[#efe7db] p-4">
             <p className="text-xs font-bold text-[var(--cavo-gold-deep)]">
               {isAr
-                ? "مراجعة سريعة قبل تجهيز بطاقة الحجز:"
+                ? "مراجعة سريعة قبل إرسال طلب الحجز:"
                 : "Quick Review Before Generating Your Request:"}
             </p>
             <div className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-3">
@@ -930,7 +932,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
                         ? "جاري التجهيز..."
                         : "Preparing..."
                       : isAr
-                      ? "تأكيد وتجهيز بطاقة الحجز"
+                      ? "تأكيد وتجهيز طلب الحجز"
                       : "Confirm & Prepare Booking"}
                   </span>
                 </button>
@@ -975,7 +977,7 @@ export function BookingForm({ locale }: { locale: Locale }) {
 
             <div className="absolute inset-x-3.5 bottom-2.5">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-[#dfc398]">
-                {isAr ? "بطاقة ملخص الحجز الحية" : "LIVE RESERVATION PASS"}
+                {isAr ? "ملخص حجزك" : "LIVE RESERVATION PASS"}
               </p>
               <h2 className="font-display text-2xl font-semibold text-white">
                 {selectedVenue.name[locale]}

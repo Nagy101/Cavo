@@ -97,7 +97,7 @@ export default async function ContactPage({
       },
       desc: {
         en: "Arrive along Zamalek Nile Corniche at Nile City Boat. Ask our host team upon booking for peak-hour valet guidance.",
-        ar: "الوصول عبر كورنيش النيل بالزمالك أمام مركب نايل سيتي. اسأل فريق الاستقبال عند الحجز لإرشادك لأسهل نقطة ركن أو Valet.",
+        ar: "العنوان على كورنيش النيل بالزمالك أمام مركب نايل سيتي. اسأل فريق الاستقبال عند الحجز لمعرفة أنسب مدخل وخدمة الفاليه.",
       },
     },
     {
@@ -105,11 +105,11 @@ export default async function ContactPage({
       icon: Anchor,
       title: {
         en: "Nile City Boat Boarding",
-        ar: "بوابة مركب نايل سيتي",
+        ar: "مدخل مركب نايل سيتي",
       },
       desc: {
         en: "Our welcome hosts at the main gangway direct you straight to Main Restaurant, Boat deck, Yachts by Cavo, or CAVO Elite.",
-        ar: "فريق الاستقبال عند مدخل المركب يرحب بك ويوجهك مباشرة للمطعم الرئيسي، المركب المفتوح، اليخت الخاص، أو كافو إيليت.",
+        ar: "فريق الاستقبال عند المدخل يرحب بك ويوجهك مباشرة للمطعم الرئيسي، المركب، اليخت الخاص، أو كافو إيليت.",
       },
     },
     {
@@ -117,11 +117,11 @@ export default async function ContactPage({
       icon: Clock,
       title: {
         en: "20 Hours of Daily Hospitality",
-        ar: "20 ساعة ضيافة يومية",
+        ar: "مواعيد العمل اليومية",
       },
       desc: {
         en: "Open daily from 8:00 AM morning brunch through golden sunset dinners and late-night vibes until 4:00 AM.",
-        ar: "نستقبلكم يومياً من 8:00 صباحاً لفطار الصباح والقهوة، مروراً بالغداء والغروب، وحتى 4:00 فجراً للسهر والعشاء.",
+        ar: "نستقبلك يومياً من 8:00 صباحاً للفطار والقهوة، مروراً بالغداء والغروب، وحتى 4:00 فجراً للعشاء والسهر.",
       },
     },
   ];
@@ -163,8 +163,8 @@ export default async function ContactPage({
               <h1 className="font-display text-2xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-4xl lg:text-[44px]">
                 {isAr ? (
                   <>
-                    تواصل مع استقبال كافو،{" "}
-                    <span className="cavo-gold-text">واعرف طريقك للنيل بسهولة.</span>
+                    تواصل مع فريق كافو،{" "}
+                    <span className="cavo-gold-text">وموقعنا على نيل الزمالك.</span>
                   </>
                 ) : (
                   <>
@@ -178,7 +178,7 @@ export default async function ContactPage({
 
               <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
                 {isAr
-                  ? "خطوط اتصال وواتساب مخصصة لكل وجهة من تجارب كافو الأربع على متن مركب نايل سيتي بالزمالك، مع خريطة الوصول المباشرة ومواعيد العمل اليومية."
+                  ? "أرقام الاتصال والواتساب المباشرة لكل تجربة من تجارب كافو على مركب نايل سيتي بالزمالك، مع خريطة الوصول ومواعيد العمل اليومية."
                   : "Direct phone and WhatsApp concierge desks for all four CAVO Island experiences aboard Nile City Boat in Zamalek, alongside live Google Maps routing and daily hours."}
               </p>
             </div>
@@ -432,7 +432,7 @@ export default async function ContactPage({
                 </span>
                 <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-4xl">
                   {isAr
-                    ? "كل ما تحتاج معرفته قبل وصولك."
+                    ? "إجابات سريعة قبل زيارتك."
                     : "Everything to Know Before You Arrive."}
                 </h2>
               </div>

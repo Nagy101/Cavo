@@ -31,7 +31,7 @@ export async function generateMetadata({
         : "Private Events & Yacht Charters | CAVO Island",
     description:
       locale === "ar"
-        ? "صمّم استفسار حفل عيد ميلاد، خطوبة، أو عزومة شركات على متن يخوت كافو أو سطح المركب بالزمالك."
+        ? "رتّب عيد ميلاد، خطوبة، أو عشاء شركات على متن يخوت كافو أو سطح المركب بالزمالك."
         : "Submit an inquiry for birthdays, proposals, and VIP corporate gatherings aboard Yachts by Cavo or CAVO Boat in Zamalek.",
     alternates: {
       canonical: `/${locale}/private-events`,
@@ -94,8 +94,8 @@ export default async function PrivateEventsPage({
             <h1 className="font-display text-3xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-5xl">
               {isAr ? (
                 <>
-                  صمّم مناسبتك الخاصة،{" "}
-                  <span className="cavo-gold-text">على صفحة نيل الزمالك.</span>
+                  احتفل بمناسبتك الخاصة{" "}
+                  <span className="cavo-gold-text">على نيل الزمالك.</span>
                 </>
               ) : (
                 <>
@@ -109,7 +109,7 @@ export default async function PrivateEventsPage({
 
             <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-base">
               {isAr
-                ? "من أعياد الميلاد وحفلات الخطوبة إلى عشاء الشركات ورحلات اليخت المستقلة عبر Yachts by Cavo — جهّز تفاصيل مناسبتك في دقيقة ليراجعها فريق التنسيق ويؤكد لك الإتاحة والتكلفة."
+                ? "من أعياد الميلاد والخطوبة إلى عشاء الشركات ورحلات اليخت الخاص — اختر تفاصيل مناسبتك وسيتواصل معك فريق التنسيق لتأكيد التوافر والتكلفة."
                 : "From milestone birthdays and sunset proposals to executive dinners aboard Yachts by Cavo—build your tailored event brief for direct concierge confirmation."}
             </p>
 
@@ -197,7 +197,7 @@ export default async function PrivateEventsPage({
               </span>
               <h2 className="font-display mt-2 text-2xl font-semibold text-[var(--cavo-ink)] sm:text-4xl">
                 {isAr
-                  ? "تنسيقات مرنة تُفصّل على مقاس احتفالك."
+                  ? "ترتيبات مرنة تناسب كل مناسبة."
                   : "Tailored Formats Designed Around Your Guests."}
               </h2>
               <p className="mt-1.5 text-xs text-[var(--cavo-smoke)] sm:text-sm">

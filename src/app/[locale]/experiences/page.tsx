@@ -13,11 +13,11 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "جولة تفاعلية في تجارب كافو الأربع على النيل"
+        ? "تجارب كافو الأربع على النيل"
         : "Interactive Tour of Our Four Nile Experiences",
     description:
       locale === "ar"
-        ? "استكشف وقارن بين المطعم الرئيسي، المركب (Boat)، اليخت الخاص، وكافو إيليت في الزمالك: الجلسات، الأطباق المميزة، والحجز المباشر."
+        ? "تعرّف على الفرق بين المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت في الزمالك: الجلسات، الأطباق، والحجز المباشر."
         : "Explore and compare Main Restaurant, Boat, Private Yacht, and CAVO Elite aboard Nile City Boat, Zamalek: seating zones, menu pairings, and direct booking.",
     alternates: {
       canonical: `/${locale}/experiences`,

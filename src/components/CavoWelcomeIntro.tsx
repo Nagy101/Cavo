@@ -368,7 +368,7 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
                 }`}
               >
                 {isAr
-                  ? "القاهرة، من منظور أهدأ وأرقى على ضفة النيل."
+                  ? "القاهرة بإطلالة مختلفة وأهدأ على النيل."
                   : "Cairo, from a calmer view on the Nile."}
               </p>
             </div>
@@ -467,10 +467,10 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
         >
           {playbackFailed
             ? isAr
-              ? "اضغط تشغيل من أدوات الفيديو لبدء المشاهدة."
+              ? "اضغط على زر التشغيل في الفيديو لبدء المشاهدة."
               : "Tap play on the video controls to start watching."
             : isAr
-              ? "الفيديو مكتوم في البداية. تقدر تفعّل الصوت من أدوات المشاهدة."
+              ? "الفيديو يبدأ بدون صوت، ويمكنك تشغيل الصوت من أدوات الفيديو."
               : "The film starts muted. Turn on sound from the player controls."}
         </p>
         <button

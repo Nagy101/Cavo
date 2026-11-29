@@ -23,6 +23,42 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/en",
+        headers: [
+          {
+            key: "Content-Language",
+            value: "en",
+          },
+        ],
+      },
+      {
+        source: "/en/:path*",
+        headers: [
+          {
+            key: "Content-Language",
+            value: "en",
+          },
+        ],
+      },
+      {
+        source: "/ar",
+        headers: [
+          {
+            key: "Content-Language",
+            value: "ar",
+          },
+        ],
+      },
+      {
+        source: "/ar/:path*",
+        headers: [
+          {
+            key: "Content-Language",
+            value: "ar",
+          },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
           {
@@ -44,59 +80,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/",
-        destination: "/en",
-        permanent: false,
-      },
-      {
-        source: "/yacht",
-        destination: "/en/experiences/private-yacht",
-        permanent: true,
-      },
-      {
-        source: "/visit",
-        destination: "/en/contact",
-        permanent: true,
-      },
-      {
         source: "/:locale(en|ar)/visit",
         destination: "/:locale/contact",
         permanent: true,
-      },
-      {
-        source: "/experiences",
-        destination: "/en/experiences",
-        permanent: false,
-      },
-      {
-        source: "/experiences/:slug",
-        destination: "/en/experiences/:slug",
-        permanent: false,
-      },
-      {
-        source: "/menu",
-        destination: "/en/menu",
-        permanent: false,
-      },
-      {
-        source: "/book",
-        destination: "/en/book",
-        permanent: false,
-      },
-      {
-        source: "/private-events",
-        destination: "/en/private-events",
-        permanent: false,
-      },
-      {
-        source: "/gallery",
-        destination: "/en/gallery",
-        permanent: false,
-      },
-      {
-        source: "/contact",
-        destination: "/en/contact",
-        permanent: false,
       },
     ];
   },
