@@ -1,2120 +1,501 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createPortal } from "react-dom";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpDown,
-  Calculator,
-  CalendarCheck,
-  ChevronLeft,
-  ChevronRight,
-  Coffee,
+  ArrowUpRight,
   ExternalLink,
-  LayoutGrid,
-  List,
-  Maximize2,
   MessageCircle,
   Minus,
-  Moon,
   Plus,
+  Receipt,
   Search,
-  Sparkles,
-  Sun,
-  Sunrise,
-  Sunset,
   Trash2,
-  Users,
-  Utensils,
-  UtensilsCrossed,
   X,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import {
   dietaryLabels,
   menuCategories,
   menuItems,
-  type DietaryTag,
   type MenuCategoryId,
-  type MenuItem,
 } from "@/data/menu";
 import { buildWhatsAppUrl, siteConfig } from "@/data/site";
-import { trackCavoEvent } from "@/lib/analytics";
 import { calculateMenuBillEstimate } from "@/lib/integrations/concierge";
 import { localePath, type Locale } from "@/lib/i18n";
-import type { VenueSlug } from "@/types/cavo";
-
-interface NileTableTimeChapter {
-  id: "morning" | "afternoon" | "sunset" | "night";
-  number: string;
-  icon: "sunrise" | "sun" | "sunset" | "moon";
-  skyStateBadge: Record<Locale, string>;
-  periodName: Record<Locale, string>;
-  timeWindow: Record<Locale, string>;
-  venueTag: Record<Locale, string>;
-  title: Record<Locale, string>;
-  subtitle: Record<Locale, string>;
-  tableHighlights: Record<Locale, string[]>;
-  image: string;
-  targetCategory: MenuCategoryId;
-}
-
-const nileTableTimeChapters: NileTableTimeChapter[] = [
-  {
-    id: "morning",
-    number: "01",
-    icon: "sunrise",
-    skyStateBadge: {
-      en: "Daylight · Morning Sunshine on the Nile",
-      ar: "الصباح · شمس النيل الهادئة",
-    },
-    periodName: { en: "Morning", ar: "الصباح" },
-    timeWindow: { en: "8:00 AM – 12:00 PM", ar: "8:00 ص – 12:00 ظ" },
-    venueTag: {
-      en: "Main Restaurant · Sunlit Timber Pergola",
-      ar: "المطعم الرئيسي · إطلالة النيل الصباحية",
-    },
-    title: {
-      en: "Sunrise Breakfast Right at the Water's Edge",
-      ar: "فطار الصباح أمام النيل مباشرة",
-    },
-    subtitle: {
-      en: "Bright morning daylight sparkles across the Nile right beside your table as golden French croissants, artisanal pastries, farm honey, and specialty cappuccino arrive.",
-      ar: "ابدأ يومك أمام النيل مع الكرواسون الفرنسي الطازج، الفطير والمخبوزات الساخنة، العسل، وفنجان كابتشينو من كافو.",
-    },
-    tableHighlights: {
-      en: [
-        "Smoked Salmon Croissant",
-        "Golden Pastries & Farm Honey",
-        "Specialty Latte & Fresh Orange",
-      ],
-      ar: [
-        "كرواسون سلمون مدخن",
-        "مخبوزات طازجة وعسل نحل",
-        "قهوة مختصة وعصير برتقال فريش",
-      ],
-    },
-    image: "/media/menu/times/morning-nile-table.jpg",
-    targetCategory: "breakfast",
-  },
-  {
-    id: "afternoon",
-    number: "02",
-    icon: "sun",
-    skyStateBadge: {
-      en: "Full Daylight · Clear Cairo Sky & River Breeze",
-      ar: "الظهيرة · نسمة النيل وسط النهار",
-    },
-    periodName: { en: "Afternoon", ar: "الظهيرة" },
-    timeWindow: { en: "12:00 PM – 5:00 PM", ar: "12:00 ظ – 5:00 م" },
-    venueTag: {
-      en: "Waterfront Deck · Panoramic Nile & Cairo Tower View",
-      ar: "تراس النيل · إطلالة مفتوحة أمام برج القاهرة",
-    },
-    title: {
-      en: "Sunlit Midday Lunch Beside Passing Riverboats",
-      ar: "غداء رايق وسط النهار على النيل",
-    },
-    subtitle: {
-      en: "Under a clear blue daytime sky overlooking the Nile and Cairo Tower, gather around wood-fired artisanal pizza, fresh rocca & avocado salad, and ice-cold refreshments.",
-      ar: "استمتع بغداء هادئ أمام النيل وبرج القاهرة مع البيتزا الطازجة، سلطة الجرجير بالأفوكادو، والمشروبات المثلجة.",
-    },
-    tableHighlights: {
-      en: [
-        "Artisanal Wood-Fired Pizza",
-        "Rocca & Creamy Avocado Salad",
-        "Iced Orange Espresso & Kiwi Cooler",
-      ],
-      ar: [
-        "بيتزا إيطالية طازجة",
-        "سلطة جرجير بالأفوكادو",
-        "أمريكانو برتقال وكولر كيوي",
-      ],
-    },
-    image: "/media/menu/times/afternoon-nile-table.jpg",
-    targetCategory: "pizza-pasta",
-  },
-  {
-    id: "sunset",
-    number: "03",
-    icon: "sunset",
-    skyStateBadge: {
-      en: "Golden Hour · Warm Sunset Reflections on Water",
-      ar: "الغروب · أجمل ساعة على النيل",
-    },
-    periodName: { en: "Sunset", ar: "الغروب" },
-    timeWindow: { en: "5:00 PM – 8:00 PM", ar: "5:00 م – 8:00 م" },
-    venueTag: {
-      en: "Open-Air Boat Deck & Private Yacht Horizon",
-      ar: "سطح المركب المفتوح · وقت الغروب",
-    },
-    title: {
-      en: "Golden-Hour Charcoal Grills & Sunset Mocktails",
-      ar: "مشويات على الفحم وموكتيلات وقت الغروب",
-    },
-    subtitle: {
-      en: "As the Cairo sky turns warm amber and bronze over the rippling Nile beside your table, savor house-marinated charcoal mixed grills and glowing sunset mocktails.",
-      ar: "مع غروب الشمس فوق الزمالك، استمتع بتشكيلة مشويات كافو على الفحم مع المقبلات الشرقية والموكتيلات المنعشة.",
-    },
-    tableHighlights: {
-      en: [
-        "Charcoal Lamb Chops & Mixed Grills",
-        "Warm Baladi Bread & Oriental Dips",
-        "Signature Sunset Citrus Mocktails",
-      ],
-      ar: [
-        "ريش ضأن ومشويات كافو على الفحم",
-        "مقبلات شرقية وعيش سخن",
-        "موكتيلات الغروب المنعشة",
-      ],
-    },
-    image: "/media/menu/times/sunset-nile-table.jpg",
-    targetCategory: "grills",
-  },
-  {
-    id: "night",
-    number: "04",
-    icon: "moon",
-    skyStateBadge: {
-      en: "After Dark · Shimmering Cairo Lights on the Night Nile",
-      ar: "المساء · أضواء القاهرة على النيل",
-    },
-    periodName: { en: "Night", ar: "الليل" },
-    timeWindow: { en: "8:00 PM – 4:00 AM", ar: "8:00 م – 4:00 فجراً" },
-    venueTag: {
-      en: "CAVO Elite & Late-Night Riverfront Tables",
-      ar: "كافو إيليت وطاولات السهر على النيل",
-    },
-    title: {
-      en: "Intimate Lamp-Lit Dinner Under Cairo's Night Skyline",
-      ar: "عشاء هادئ وسهرة على النيل حتى الفجر",
-    },
-    subtitle: {
-      en: "Warm bronze table lamps illuminate your waterside table against the dark Nile shimmering with golden city lights—featuring fine main courses, Italian tiramisu, and fresh mojito mocktails.",
-      ar: "إضاءة هادئة على الطاولات أمام أضواء النيل الليلية مع أطباق العشاء والطواجن، التيراميسو الإيطالي، وموكتيلات السهر.",
-    },
-    tableHighlights: {
-      en: [
-        "Gourmet Night Dinner & Tajins",
-        "Classic Italian Mascarpone Tiramisu",
-        "Fresh Berry & Mint Mojito Mocktails",
-      ],
-      ar: [
-        "أطباق العشاء والطواجن",
-        "تيراميسو إيطالي",
-        "موهيتو وموكتيلات طازجة",
-      ],
-    },
-    image: "/media/menu/times/night-nile-table.jpg",
-    targetCategory: "desserts",
-  },
-];
-
-const categoryEditorialMeta: Record<
-  MenuCategoryId | "all",
-  {
-    thumb: string;
-    chefNote: Record<Locale, string>;
-    recommendedVenue: Record<Locale, string>;
-    venueSlug: VenueSlug;
-  }
-> = {
-  all: {
-    thumb: "/media/menu/dishes/cavo-mixed-grills.jpg",
-    chefNote: {
-      en: "Curated highlights from our 378+ item kitchen archive—prepared fresh daily from 8:00 AM until 4:00 AM.",
-      ar: "مختارات من قائمة مطبخنا التي تضم أكثر من 378 صنفاً — تُحضّر طازجة يومياً من 8 صباحاً حتى 4 فجراً.",
-    },
-    recommendedVenue: {
-      en: "Served across all 4 CAVO Nile venues",
-      ar: "متاح في جميع وجهات كافو الأربع",
-    },
-    venueSlug: "main-restaurant",
-  },
-  breakfast: {
-    thumb: "/media/menu/dishes/salmon-croissant.jpg",
-    chefNote: {
-      en: "Freshly baked croissants, farm clotted cream feteer, and hearty breakfast spreads by the morning Nile.",
-      ar: "كرواسون طازج، فطير مشلتت بالقشطة والعسل، وتشكيلة فطار متكاملة على النيل.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant (Morning Sun)",
-      ar: "المطعم الرئيسي",
-    },
-    venueSlug: "main-restaurant",
-  },
-  "soups-salads": {
-    thumb: "/media/menu/dishes/rocca-avocado.jpg",
-    chefNote: {
-      en: "Crisp baby greens, creamy avocado, aged balsamic reductions, and slow-simmered traditional broths.",
-      ar: "سلطات طازجة بالأفوكادو والبلسميك، وشوربات مصرية ساخنة.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant & Private Yacht",
-      ar: "المطعم الرئيسي واليخت الخاص",
-    },
-    venueSlug: "main-restaurant",
-  },
-  appetizers: {
-    thumb: "/media/menu/dishes/muhammara.jpg",
-    chefNote: {
-      en: "Cold and hot Levantine & Egyptian mezze crafted for sharing around the table before your main course.",
-      ar: "مقبلات باردة وساخنة من المطبخ المصري والشرقي للمشاركة على الطاولة.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant & Open-Air Boat",
-      ar: "المطعم الرئيسي والمركب",
-    },
-    venueSlug: "boat",
-  },
-  "tajins-mains": {
-    thumb: "/media/menu/dishes/rice-meammar-meat.jpg",
-    chefNote: {
-      en: "Oven-bubbled Egyptian rice meammar with buffalo cream alongside contemporary glazed poultry & beef.",
-      ar: "طواجن أرز معمر بالسمن البلدي والقشطة إلى جانب الأطباق الرئيسية المختارة.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant & CAVO Elite",
-      ar: "المطعم الرئيسي وكافو إيليت",
-    },
-    venueSlug: "elite",
-  },
-  grills: {
-    thumb: "/media/menu/dishes/cavo-mixed-grills.jpg",
-    chefNote: {
-      en: "Prime cuts of kebab, kofta, tarab, lamb chops, and shish tawook grilled to order over live charcoal.",
-      ar: "كباب، كفتة، طرب، ريش ضأن، وشيش طاووق مشوية على الفحم لحظة الطلب.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant, Yacht & Elite",
-      ar: "المطعم، اليخت، وإيليت",
-    },
-    venueSlug: "private-yacht",
-  },
-  "pizza-pasta": {
-    thumb: "/media/menu/dishes/penne-alfredo.jpg",
-    chefNote: {
-      en: "Blistered artisanal crusts, rich Italian ragu, velvety parmesan alfredo, and gourmet sandwiches.",
-      ar: "بيتزا مخبوزة طازجة، باستا بصوصات غنية، وسندوتشات كافو المميزة.",
-    },
-    recommendedVenue: {
-      en: "Main Restaurant & Open-Air Boat",
-      ar: "المطعم الرئيسي والمركب",
-    },
-    venueSlug: "boat",
-  },
-  desserts: {
-    thumb: "/media/menu/dishes/tiramisu.png",
-    chefNote: {
-      en: "Table-poured warm chocolate tsunami cake, authentic mascarpone tiramisu, and golden Belgian waffles.",
-      ar: "تيراميسو إيطالي، تسونامي كيك بالشوكولاتة الدافئة، ووافل بلجيكي مقرمش.",
-    },
-    recommendedVenue: {
-      en: "Open-Air Boat & CAVO Elite",
-      ar: "المركب وكافو إيليت",
-    },
-    venueSlug: "boat",
-  },
-  drinks: {
-    thumb: "/media/menu/dishes/cucumber-kiwi.jpg",
-    chefNote: {
-      en: "170+ specialty coffees, ceremonial matcha, tropical Nile-sunset mocktails, and 100% fresh juices.",
-      ar: "أكثر من 170 مشروباً من القهوة المختصة والماتشا والموكتيلات والعصائر الطازجة.",
-    },
-    recommendedVenue: {
-      en: "Open-Air Boat & Morning Terrace",
-      ar: "المركب وتراس الصباح",
-    },
-    venueSlug: "boat",
-  },
-  shisha: {
-    thumb: "/media/venues/boat/nile-deck-night.jpg",
-    chefNote: {
-      en: "Signature riverside blends with dedicated charcoal service designed for open-air Nile evenings.",
-      ar: "خلطات كافو الخاصة مع متابعة مستمرة للفحم لسهرات الهواء الطلق على النيل.",
-    },
-    recommendedVenue: {
-      en: "Open-Air Boat & Late-Night Lounge",
-      ar: "المركب واللاونج الليلي",
-    },
-    venueSlug: "boat",
-  },
-};
-
-type SortOption = "featured" | "price-asc" | "price-desc";
-type ViewMode = "grid" | "list";
-
-const ITEMS_PER_PAGE = 6;
 
 export function MenuExplorer({ locale }: { locale: Locale }) {
   const isAr = locale === "ar";
-
-  // 4 Times of Day Hero State (Morning, Afternoon, Sunset, Night)
-  const [activeTimeIdx, setActiveTimeIdx] = useState(0);
-  const [heroLightboxOpen, setHeroLightboxOpen] = useState(false);
-
-  // Filter, Search, View & Tax Mode State
-  const [selectedCategory, setSelectedCategory] = useState<MenuCategoryId | "all">("all");
-  const [selectedTag, setSelectedTag] = useState<DietaryTag | "all">("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<SortOption>("featured");
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [showTaxInclusive, setShowTaxInclusive] = useState(false);
-
-  // Pagination State
-  const [currentPage, setCurrentPage] = useState(1);
-  const [showAllPages, setShowAllPages] = useState(false);
-
-  // Bill Estimator Drawer & Split State
-  const [estimateQty, setEstimateQty] = useState<Record<string, number>>({});
-  const [billDrawerOpen, setBillDrawerOpen] = useState(false);
-  const [splitCount, setSplitCount] = useState(2);
-
-  // Dish Quick-View Modal State
-  const [quickViewDish, setQuickViewDish] = useState<MenuItem | null>(null);
-
-  const currentTimeChapter =
-    nileTableTimeChapters[activeTimeIdx % nileTableTimeChapters.length] ??
-    nileTableTimeChapters[0];
-
-  // Reset pagination to page 1 whenever filters/search/category change
-  useEffect(() => {
-    setCurrentPage(1);
-    setShowAllPages(false);
-  }, [selectedCategory, selectedTag, searchQuery, sortBy]);
-
-  // Lock page scroll & allow Escape dismissal while Dish Quick-View or Hero Lightbox is open
-  useEffect(() => {
-    if (!quickViewDish && !heroLightboxOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setQuickViewDish(null);
-        setHeroLightboxOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [quickViewDish, heroLightboxOpen]);
+  const [activeCategory, setActiveCategory] = useState<"all" | MenuCategoryId>("all");
+  const [search, setSearch] = useState("");
+  const [tray, setTray] = useState<Record<string, number>>({});
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [splitBy, setSplitBy] = useState(2);
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const list = menuItems.filter((item) => {
-      if (selectedCategory !== "all" && item.category !== selectedCategory) {
-        return false;
-      }
-      if (selectedTag !== "all" && !item.tags.includes(selectedTag)) {
-        return false;
-      }
-      if (q) {
-        const haystack = [
-          item.name.en,
-          item.name.ar,
-          item.description.en,
-          item.description.ar,
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
+    const q = search.trim().toLowerCase();
+    return menuItems.filter((item) => {
+      if (activeCategory !== "all" && item.category !== activeCategory) return false;
+      if (!q) return true;
+      return (
+        item.name.en.toLowerCase().includes(q) ||
+        item.name.ar.toLowerCase().includes(q) ||
+        item.description.en.toLowerCase().includes(q) ||
+        item.description.ar.toLowerCase().includes(q)
+      );
     });
+  }, [activeCategory, search]);
 
-    if (sortBy === "price-asc") {
-      return [...list].sort((a, b) => a.priceEgp - b.priceEgp);
-    }
-    if (sortBy === "price-desc") {
-      return [...list].sort((a, b) => b.priceEgp - a.priceEgp);
-    }
-    return [...list].sort(
-      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-    );
-  }, [selectedCategory, selectedTag, searchQuery, sortBy]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-
-  const paginatedItems = useMemo(() => {
-    if (showAllPages) return filteredItems;
-    const start = (safePage - 1) * ITEMS_PER_PAGE;
-    return filteredItems.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredItems, safePage, showAllPages]);
-
-  const estimateItems = useMemo(() => {
-    return Object.entries(estimateQty)
+  const trayEntries = useMemo(() => {
+    return Object.entries(tray)
       .filter(([, qty]) => qty > 0)
       .map(([id, qty]) => {
         const item = menuItems.find((m) => m.id === id);
         return item ? { item, qty } : null;
       })
-      .filter((entry): entry is { item: MenuItem; qty: number } => entry !== null);
-  }, [estimateQty]);
+      .filter((x): x is { item: (typeof menuItems)[number]; qty: number } => Boolean(x));
+  }, [tray]);
 
-  const totalCount = estimateItems.reduce((sum, e) => sum + e.qty, 0);
-  const rawSubtotal = estimateItems.reduce(
-    (sum, e) => sum + e.item.priceEgp * e.qty,
-    0
-  );
+  const totalCount = trayEntries.reduce((s, e) => s + e.qty, 0);
+  const rawSubtotal = trayEntries.reduce((s, e) => s + e.item.priceEgp * e.qty, 0);
   const bill = calculateMenuBillEstimate(rawSubtotal);
-  const perPersonEstimate =
-    splitCount > 1
-      ? Math.round(bill.estimatedTotal / splitCount)
-      : bill.estimatedTotal;
+  const perPerson = splitBy > 0 ? Math.round(bill.estimatedTotal / splitBy) : bill.estimatedTotal;
 
   const updateQty = (id: string, delta: number) => {
-    trackCavoEvent("menu_item_interaction", { itemId: id, delta });
-    setEstimateQty((prev) => {
-      const next = Math.max(0, (prev[id] ?? 0) + delta);
-      if (next === 0) {
-        const copy = { ...prev };
-        delete copy[id];
-        return copy;
+    setTray((prev) => {
+      const next = (prev[id] ?? 0) + delta;
+      if (next <= 0) {
+        const clone = { ...prev };
+        delete clone[id];
+        return clone;
       }
-      return { ...prev, [id]: next };
+      return { ...prev, [id]: Math.min(20, next) };
     });
   };
 
-  const resetAllFilters = () => {
-    setSelectedCategory("all");
-    setSelectedTag("all");
-    setSearchQuery("");
-    setSortBy("featured");
-  };
-
-  const goToPage = (page: number) => {
-    const target = Math.max(1, Math.min(totalPages, page));
-    setCurrentPage(target);
-    const el = document.getElementById("cavo-menu-command-bar");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const activeCategoryMeta = categoryEditorialMeta[selectedCategory];
-
-  const getCategoryLabel = (catId: MenuCategoryId) =>
-    menuCategories.find((c) => c.id === catId)?.label[locale] ?? "";
-
-  const formatDisplayPrice = (basePriceEgp: number) => {
-    if (!showTaxInclusive) return basePriceEgp;
-    return calculateMenuBillEstimate(basePriceEgp).estimatedTotal;
-  };
-
-  const whatsappEstimateText = useMemo(() => {
-    if (estimateItems.length === 0) return "";
-    const lines = estimateItems.map(
-      ({ item, qty }) =>
-        `• ${qty}x ${item.name[locale]} (${(
-          item.priceEgp * qty
-        ).toLocaleString()} ${isAr ? "ج.م" : "EGP"})`
+  const buildTrayWhatsAppHref = () => {
+    const lines = trayEntries.map(
+      ({ item, qty }) => `• ${qty}x ${item.name[locale]} (${item.priceEgp * qty} EGP)`
     );
-    return isAr
-      ? `مرحباً كافو آيلاند، أرغب في حجز طاولة وهذه قائمتي المختارة من المنيو:\n${lines.join(
-          "\n"
-        )}\nالإجمالي التقديري (شامل 12% خدمة و14% ضريبة): ${bill.estimatedTotal.toLocaleString()} ج.م`
-      : `Hello CAVO Island, I would like to reserve a table with my pre-selected menu estimate:\n${lines.join(
-          "\n"
-        )}\nEstimated Total (incl. 12% service & 14% VAT): ${bill.estimatedTotal.toLocaleString()} EGP`;
-  }, [estimateItems, bill.estimatedTotal, isAr, locale]);
+    const msg = isAr
+      ? [
+          "مرحباً فريق كافو آيلاند، هذه قائمة اختياراتي المبدئية قبل الزيارة:",
+          ...lines,
+          `الإجمالي التقديري (شامل الخدمة والضريبة): ${bill.estimatedTotal} ج.م`,
+        ].join("\n")
+      : [
+          "Hello CAVO Island Team, here is my pre-visit table selection:",
+          ...lines,
+          `Estimated Total (incl. 12% service & 14% VAT): ${bill.estimatedTotal} EGP`,
+        ].join("\n");
+    return buildWhatsAppUrl("201286666483", msg);
+  };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-[#f5f2ec] via-[#efeae1] to-[#f6f3ee] pt-20 pb-28 text-[var(--cavo-ink)] sm:pt-24 sm:pb-32">
-      {/* Subtle Ambient Sunlit Riviera Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 start-1/3 h-96 w-96 rounded-full opacity-45 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(196,169,132,0.28) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl space-y-6 px-3.5 sm:space-y-10 sm:px-6">
-        {/* SECTION 01 — FOUR TIMES OF DAY AT THE NILE TABLE HERO (ZERO PRICES · BALANCED 12-COL HEADER) */}
-        <section>
-          {/* Balanced 12-Column Editorial Header — Zero Empty Space on Desktop or Mobile */}
-          <div className="mb-4 grid grid-cols-1 items-end gap-4 sm:mb-6 lg:grid-cols-12 lg:gap-6">
-            {/* Left 7 Cols: Compact Breadcrumb + Eyebrow + Headline + Subtitle */}
-            <div className="cavo-rise min-w-0 space-y-2 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2">
-                <Breadcrumbs
-                  locale={locale}
-                  items={[{ label: isAr ? "المنيو التفاعلي" : "Interactive Menu" }]}
-                />
-                <span className="text-[var(--cavo-border)]">·</span>
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cavo-border)] bg-[#f8f6f2] px-3 py-0.5 text-[10px] font-semibold text-[var(--cavo-gold-deep)] shadow-sm sm:text-[11px]">
-                  <Sparkles className="h-3 w-3 shrink-0 text-[var(--cavo-gold)]" />
-                  <span className={isAr ? "" : "editorial-eyebrow-en"}>
-                    {isAr
-                      ? "من الصباح حتى الفجر على النيل"
-                      : "FOUR HOURS AT YOUR NILE TABLE"}
-                  </span>
-                </div>
-              </div>
-
-              <h1 className="font-display text-2xl font-semibold leading-[1.15] text-[var(--cavo-ink)] sm:text-4xl lg:text-[44px]">
-                {isAr ? (
-                  <>
-                    من فطار الصباح حتى عشاء الفجر،{" "}
-                    <span className="cavo-gold-text">
-                      لكل وقت مذاقه الخاص على النيل.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    From Morning Sun to Night Lights,{" "}
-                    <span className="cavo-gold-text italic">
-                      Every Hour Has Its Taste.
-                    </span>
-                  </>
-                )}
-              </h1>
-
-              <p className="max-w-2xl break-words text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
-                {isAr
-                  ? "تعرّف على أجواء طاولتك وأشهر الأطباق في أربعة أوقات مختلفة من اليوم، وتصفح المنيو الكامل بالأسعار بالأسفل."
-                  : "Preview your waterside table across four moments of the day—bright morning sunshine, midday river breeze, golden sunset, and shimmering night lights."}
-              </p>
-            </div>
-
-            {/* Right 5 Cols: Architectural Culinary At-A-Glance Dock (Fills the Right Side with Luxury Balance!) */}
-            <div className="min-w-0 lg:col-span-5">
-              <div className="rounded-[22px] border border-[var(--cavo-gold)]/35 bg-[#f8f6f2] p-3 shadow-[0_14px_34px_-16px_rgba(70,54,36,0.14)] sm:rounded-[26px] sm:p-4">
-                {/* 3 Stat Pillars Side-by-Side */}
-                <div className="grid grid-cols-3 divide-x divide-[var(--cavo-border)] text-center rtl:divide-x-reverse">
-                  <div className="px-2">
-                    <p className="font-display text-xl font-bold text-[var(--cavo-gold-deep)] sm:text-2xl">
-                      378+
-                    </p>
-                    <p className="text-[10px] font-semibold text-[var(--cavo-smoke)] sm:text-[11px]">
-                      {isAr ? "صنف بالمنيو" : "Menu Creations"}
-                    </p>
-                  </div>
-                  <div className="px-2">
-                    <p className="font-display text-xl font-bold text-[var(--cavo-gold-deep)] sm:text-2xl">
-                      09
-                    </p>
-                    <p className="text-[10px] font-semibold text-[var(--cavo-smoke)] sm:text-[11px]">
-                      {isAr ? "أقسام متنوعة" : "Menu Chapters"}
-                    </p>
-                  </div>
-                  <div className="px-2">
-                    <p className="font-display text-xl font-bold text-[var(--cavo-gold-deep)] sm:text-2xl">
-                      8–4
-                    </p>
-                    <p className="text-[10px] font-semibold text-[var(--cavo-smoke)] sm:text-[11px]">
-                      {isAr ? "8 ص – 4 فجراً" : "8 AM – 4 AM"}
-                    </p>
-                  </div>
-                </div>
-
-                {/* 4-Hour Interactive Time Switcher Strip Inside Right Dock (Desktop — mobile uses visual cards directly below photo) */}
-                <div
-                  className="mt-3 hidden grid-cols-4 gap-1 rounded-xl border border-[var(--cavo-border)] bg-[#f1ede6] p-1 lg:grid"
-                  role="tablist"
-                  aria-label={
-                    isAr ? "تبديل وقت اليوم" : "Time of Day Quick Switcher"
-                  }
-                >
-                  {nileTableTimeChapters.map((chapter, idx) => {
-                    const active = idx === activeTimeIdx;
-                    const TabIcon =
-                      chapter.icon === "sunrise"
-                        ? Sunrise
-                        : chapter.icon === "sun"
-                        ? Sun
-                        : chapter.icon === "sunset"
-                        ? Sunset
-                        : Moon;
-
-                    return (
-                      <button
-                        key={chapter.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveTimeIdx(idx)}
-                        className={`relative flex items-center justify-center gap-1 rounded-lg py-1.5 text-[11px] font-semibold transition-all duration-300 ${
-                          active
-                            ? "cavo-gold-gradient text-white shadow-sm"
-                            : "text-[var(--cavo-ink)]/80 hover:text-[var(--cavo-gold-deep)]"
-                        }`}
-                      >
-                        <TabIcon className="relative z-10 h-3 w-3 shrink-0" />
-                        <span className="relative z-10 truncate">
-                          {chapter.periodName[locale]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+    <div className="min-h-screen bg-[#0e0b09] pt-28 pb-28 text-[#f5efe6]">
+      <div className="mx-auto max-w-7xl px-5 md:px-10">
+        {/* Serene Editorial Header */}
+        <header className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
+              {isAr ? "مطبخ كافو آيلاند" : "THE CAVO KITCHEN"}
+            </p>
+            <h1 className="font-display mt-3 text-5xl font-semibold italic text-white sm:text-6xl">
+              {isAr ? "قائمة الطعام والمشروبات." : "Curated Menu."}
+            </h1>
+            <p className="mt-3 text-sm text-white/60">
+              {siteConfig.taxNotice[locale]}
+            </p>
           </div>
 
-          {/* Hero Pavilion: Clean Mobile Photo Frame + 4 Visual Time-of-Day Cards (ZERO PRICES) */}
-          <div className="overflow-hidden rounded-[24px] border border-[var(--cavo-gold)]/45 bg-[#f8f6f2] p-2.5 shadow-[0_26px_70px_-22px_rgba(70,54,36,0.22)] sm:rounded-[36px] sm:p-5">
-            <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
-              {/* Left 7 Cols: Panoramic Nile-Table Stage */}
-              <div className="flex min-w-0 flex-col justify-between lg:col-span-7">
-                {/* Photo Stage — Stacked Crossfade + Ken Burns Drift */}
-                <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden rounded-[18px] bg-[#1e1711] sm:aspect-[16/10] sm:rounded-[26px] lg:h-full lg:min-h-[440px]">
-                  {nileTableTimeChapters.map((chapter, idx) => {
-                    const isActive = idx === activeTimeIdx;
-                    return (
-                      <div
-                        key={chapter.id}
-                        aria-hidden={!isActive}
-                        className={`absolute inset-0 transition-opacity duration-700 ease-out ${
-                          isActive
-                            ? "z-0 opacity-100"
-                            : "pointer-events-none z-0 opacity-0"
-                        }`}
-                      >
-                        <div
-                          key={isActive ? `${chapter.id}-ken` : chapter.id}
-                          className={
-                            isActive
-                              ? "cavo-ken-burns relative h-full w-full"
-                              : "relative h-full w-full"
-                          }
-                        >
-                          <Image
-                            src={chapter.image}
-                            alt={chapter.title[locale]}
-                            fill
-                            priority={idx === 0}
-                            sizes="(max-width: 1024px) 100vw, 58vw"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-
-                  {/* Soft gradient only at top/bottom edges so center Nile view is crystal clear */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f1710]/85 via-transparent to-[#1f1710]/30" />
-
-                  {/* Top Badges on Image */}
-                  <div className="relative z-10 flex items-center justify-between gap-2 p-2.5 sm:p-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-[#f6f3ee]/95 px-2.5 py-1 text-[10px] font-bold text-[var(--cavo-gold-deep)] shadow-sm backdrop-blur-md sm:px-3.5 sm:text-xs">
-                      {currentTimeChapter.icon === "sunrise" && (
-                        <Sunrise className="h-3.5 w-3.5 shrink-0 text-[var(--cavo-gold)]" />
-                      )}
-                      {currentTimeChapter.icon === "sun" && (
-                        <Sun className="h-3.5 w-3.5 shrink-0 text-[var(--cavo-gold)]" />
-                      )}
-                      {currentTimeChapter.icon === "sunset" && (
-                        <Sunset className="h-3.5 w-3.5 shrink-0 text-[var(--cavo-gold)]" />
-                      )}
-                      {currentTimeChapter.icon === "moon" && (
-                        <Moon className="h-3.5 w-3.5 shrink-0 text-[var(--cavo-gold)]" />
-                      )}
-                      <span className="truncate">
-                        {currentTimeChapter.skyStateBadge[locale]}
-                      </span>
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => setHeroLightboxOpen(true)}
-                      aria-label={isAr ? "تكبير المشهد" : "Expand scene"}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/40 bg-[#f6f3ee]/90 px-2.5 py-1 text-[10px] font-semibold text-[var(--cavo-ink)] shadow-sm backdrop-blur-md transition hover:bg-[var(--cavo-gold)] hover:text-white sm:px-3 sm:text-[11px]"
-                    >
-                      <Maximize2 className="h-3 w-3" />
-                      <span className="hidden sm:inline">
-                        {isAr ? "تكبير الصورة" : "Fullscreen"}
-                      </span>
-                    </button>
-                  </div>
-
-                  {/* Prev / Next Arrows */}
-                  <div className="relative z-10 flex items-center justify-between px-2.5 sm:px-3">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveTimeIdx(
-                          (prev) =>
-                            (prev - 1 + nileTableTimeChapters.length) %
-                            nileTableTimeChapters.length
-                        )
-                      }
-                      aria-label={isAr ? "الوقت السابق" : "Previous time"}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-[#261e16]/60 text-white backdrop-blur-md transition hover:scale-105 hover:bg-[var(--cavo-gold)] sm:h-9 sm:w-9"
-                    >
-                      <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveTimeIdx(
-                          (prev) => (prev + 1) % nileTableTimeChapters.length
-                        )
-                      }
-                      aria-label={isAr ? "الوقت التالي" : "Next time"}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40 bg-[#261e16]/60 text-white backdrop-blur-md transition hover:scale-105 hover:bg-[var(--cavo-gold)] sm:h-9 sm:w-9"
-                    >
-                      <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-                    </button>
-                  </div>
-
-                  {/* Bottom Caption Inside Image (Clean & Uncluttered on Mobile) */}
-                  <div className="relative z-10 p-3 sm:p-5">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold text-[#f0e4d3] sm:text-xs">
-                      <span className="rounded-full bg-white/20 px-2.5 py-0.5 backdrop-blur-sm">
-                        {currentTimeChapter.number} ·{" "}
-                        {currentTimeChapter.periodName[locale]}
-                      </span>
-                      <span className="rounded-full bg-[#241c14]/70 px-2.5 py-0.5 font-mono text-[#e8d8c3] backdrop-blur-sm">
-                        {currentTimeChapter.timeWindow[locale]}
-                      </span>
-                    </div>
-
-                    <h2 className="font-display mt-1.5 text-lg font-semibold leading-snug text-white drop-shadow-sm sm:text-3xl">
-                      {currentTimeChapter.title[locale]}
-                    </h2>
-
-                    <p className="mt-1 hidden text-xs leading-relaxed text-[#ece4d8]/90 sm:line-clamp-2 sm:block sm:text-sm">
-                      {currentTimeChapter.subtitle[locale]}
-                    </p>
-
-                    {/* Table Highlights Pills on Desktop */}
-                    <div className="mt-2.5 hidden flex-wrap items-center gap-1.5 sm:flex">
-                      {currentTimeChapter.tableHighlights[locale].map((item) => (
-                        <span
-                          key={item}
-                          className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-[#261e16]/70 px-2.5 py-1 text-[11px] font-medium text-[#f5ece0] backdrop-blur-md"
-                        >
-                          <Sparkles className="h-2.5 w-2.5 text-[var(--cavo-gold-light)]" />
-                          <span>{item}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Mobile-Only Clean Narrative & Highlights Strip Below Photo (Prevents covering the photo on mobile!) */}
-                <div className="mt-2.5 rounded-2xl border border-[var(--cavo-border)] bg-[#f3efe8] p-3 sm:hidden">
-                  <p className="text-[11px] leading-relaxed text-[var(--cavo-smoke)]">
-                    {currentTimeChapter.subtitle[locale]}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-1">
-                    {currentTimeChapter.tableHighlights[locale].map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--cavo-border)] bg-[#f8f6f2] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--cavo-gold-deep)]"
-                      >
-                        <Sparkles className="h-2.5 w-2.5 text-[var(--cavo-gold)]" />
-                        <span>{item}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right 5 Cols: 2x2 Visual Grid of All 4 Times of Day + Quick Action */}
-              <div className="flex min-w-0 flex-col justify-between gap-3.5 lg:col-span-5">
-                <div>
-                  <div className="mb-2.5 flex items-center justify-between px-0.5">
-                    <span className="text-[11px] font-bold text-[var(--cavo-gold-deep)] sm:text-xs">
-                      {isAr
-                        ? "اختر التوقيت لمشاهدة الأجواء على النيل:"
-                        : "Tap Any Hour to Preview Your Nile Table:"}
-                    </span>
-                    <span className="font-mono text-[11px] font-bold text-[var(--cavo-gold-deep)]">
-                      0{activeTimeIdx + 1} / 04
-                    </span>
-                  </div>
-
-                  {/* 2x2 Visual Cards of Morning, Afternoon, Sunset, Night */}
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                    {nileTableTimeChapters.map((chapter, idx) => {
-                      const isCurrent = idx === activeTimeIdx;
-                      return (
-                        <button
-                          key={chapter.id}
-                          type="button"
-                          onClick={() => setActiveTimeIdx(idx)}
-                          className={`group relative flex flex-col overflow-hidden rounded-[16px] border p-1.5 text-start transition-all duration-300 sm:rounded-[22px] sm:p-2 ${
-                            isCurrent
-                              ? "border-[var(--cavo-gold)] bg-[#efe7db] shadow-[0_12px_28px_-10px_rgba(117,93,67,0.35)] ring-1 ring-[var(--cavo-gold)]"
-                              : "border-[var(--cavo-border)] bg-[#f3efe8] opacity-80 hover:-translate-y-0.5 hover:border-[var(--cavo-gold)]/60 hover:opacity-100"
-                          }`}
-                        >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[var(--cavo-stone)] sm:rounded-[15px]">
-                            <Image
-                              src={chapter.image}
-                              alt={chapter.title[locale]}
-                              fill
-                              sizes="(max-width: 1024px) 45vw, 22vw"
-                              className="object-cover transition-transform duration-700 group-hover:scale-110"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#221a12]/80 via-transparent to-transparent" />
-
-                            <span
-                              className={`absolute start-1.5 top-1.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9px] font-bold shadow-sm sm:text-[10px] ${
-                                isCurrent
-                                  ? "bg-[var(--cavo-gold)] text-white"
-                                  : "bg-[#f6f3ee]/95 text-[var(--cavo-gold-deep)]"
-                              }`}
-                            >
-                              {chapter.number} · {chapter.periodName[locale]}
-                            </span>
-
-                            <span className="absolute inset-x-2 bottom-1 truncate font-mono text-[9px] font-medium text-[#f3e9d9] sm:text-[10px]">
-                              {chapter.timeWindow[locale]}
-                            </span>
-                          </div>
-
-                          <div className="mt-1.5 px-1 pb-0.5">
-                            <p className="line-clamp-1 text-[11px] font-bold text-[var(--cavo-ink)] sm:text-xs">
-                              {chapter.venueTag[locale]}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Action Box: Jump to This Hour's Menu or Open Bill Calculator */}
-                <div className="rounded-2xl border border-[var(--cavo-border)] bg-[#f1ede6] p-3 sm:p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[var(--cavo-ink)]">
-                      {isAr
-                        ? `أطباق ${currentTimeChapter.periodName.ar} على النيل`
-                        : `${currentTimeChapter.periodName.en} Nile Menu`}
-                    </span>
-                    <span className="text-[11px] font-medium text-[var(--cavo-gold-deep)]">
-                      {currentTimeChapter.venueTag[locale]}
-                    </span>
-                  </div>
-
-                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedCategory(currentTimeChapter.targetCategory);
-                        const el = document.getElementById(
-                          "cavo-menu-command-bar"
-                        );
-                        if (el) {
-                          el.scrollIntoView({
-                            behavior: "smooth",
-                            block: "start",
-                          });
-                        }
-                      }}
-                      className="cavo-btn-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
-                    >
-                      <UtensilsCrossed className="h-3.5 w-3.5" />
-                      <span>
-                        {isAr
-                          ? `استعرض منيو ${currentTimeChapter.periodName.ar}`
-                          : `Filter ${currentTimeChapter.periodName.en} Menu`}
-                      </span>
-                    </button>
-
-                    <Link
-                      href={localePath(locale, "book")}
-                      className="cavo-btn-pearl inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
-                    >
-                      <span>{isAr ? "احجز طاولتك" : "Book Table"}</span>
-                      <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 02 — STREAMLINED INTERACTIVE COMMAND BAR (VISUAL PHOTO CATEGORY RIBBON + LIVE TAX SWITCH + VIEW TOGGLE) */}
-        <section
-          id="cavo-menu-command-bar"
-          aria-label={isAr ? "أدوات تصفية وبحث المنيو" : "Menu Search and Category Controls"}
-          className="scroll-mt-24 rounded-[24px] border border-[var(--cavo-gold)]/35 bg-[#f8f6f2]/95 p-3.5 shadow-[0_20px_50px_-20px_rgba(70,54,36,0.16)] backdrop-blur-xl sm:rounded-[32px] sm:p-6"
-        >
-          {/* 1. Visual Photo-Thumbnail Category Ribbon (Single Horizontal Swipe Row on Mobile!) */}
-          <div className="mb-4">
-            <div className="mb-2.5 flex items-center justify-between px-1">
-              <span className="text-xs font-bold text-[var(--cavo-gold-deep)]">
-                {isAr
-                  ? "أقسام المنيو (اختر القسم):"
-                  : "9 Culinary Chapters (Select a Category):"}
-              </span>
-
-              {(selectedCategory !== "all" ||
-                selectedTag !== "all" ||
-                searchQuery) && (
-                <button
-                  type="button"
-                  onClick={resetAllFilters}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--cavo-gold-pale)] px-2.5 py-1 text-[11px] font-semibold text-[var(--cavo-gold-deep)] transition hover:bg-[var(--cavo-gold)] hover:text-white"
-                >
-                  <X className="h-3 w-3" />
-                  <span>{isAr ? "عرض الكل" : "Reset"}</span>
-                </button>
-              )}
-            </div>
-
-            <div
-              className="cavo-no-scrollbar flex gap-2 overflow-x-auto pb-2"
-              role="tablist"
-              aria-label={isAr ? "أقسام المنيو" : "Menu Categories"}
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.masterQrMenuUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cavo-btn-ghost inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-bold uppercase tracking-[0.16em]"
             >
-              {/* "All Chapters" Visual Pill */}
+              <span>{isAr ? "المنيو الكامل (378+ صنف)" : "Full 378-Item QR Menu"}</span>
+              <ExternalLink className="h-3.5 w-3.5 text-[#dfbe8d]" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="cavo-btn-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-extrabold uppercase tracking-[0.16em]"
+            >
+              <Receipt className="h-3.5 w-3.5" />
+              <span>{isAr ? "حاسبة الطاولة" : "Table Tray"}</span>
+              {totalCount > 0 && (
+                <span className="rounded-full bg-[#140e0a]/20 px-2 py-0.5 font-mono text-[11px]">
+                  {totalCount}
+                </span>
+              )}
+            </button>
+          </div>
+        </header>
+
+        {/* Clean Sticky Filter & Search Bar (wrapping cleanly on desktop so zero pills ever clip!) */}
+        <div className="sticky top-[62px] z-30 -mx-5 border-b border-white/10 bg-[#0e0b09]/94 px-5 py-4 backdrop-blur-2xl md:-mx-10 md:px-10">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="relative w-full sm:w-80">
+                <Search className="pointer-events-none absolute top-1/2 start-3.5 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={isAr ? "ابحث عن طبق أو مشروب..." : "Search dishes or drinks..."}
+                  className="h-10 w-full rounded-full border border-white/14 bg-white/[0.04] ps-9 pe-4 text-xs text-white placeholder:text-white/40 outline-none transition focus:border-[#dfbe8d]"
+                />
+              </div>
+
+              <span className="hidden text-xs text-white/45 sm:inline">
+                {isAr
+                  ? `عرض ${filteredItems.length} صنف مختار`
+                  : `Showing ${filteredItems.length} curated dishes`}
+              </span>
+            </div>
+
+            <div className="cavo-no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               <button
                 type="button"
-                role="tab"
-                aria-selected={selectedCategory === "all"}
-                onClick={() => setSelectedCategory("all")}
-                className={`group relative flex shrink-0 items-center gap-2.5 rounded-full border p-1.5 pe-4 transition-all duration-300 ${
-                  selectedCategory === "all"
-                    ? "cavo-gold-gradient border-[var(--cavo-gold)] text-white shadow-md"
-                    : "border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
+                onClick={() => setActiveCategory("all")}
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                  activeCategory === "all"
+                    ? "border-transparent bg-[#dfbe8d] text-[#140e0a]"
+                    : "border-white/12 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
                 }`}
               >
-                <span className="relative z-10 h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/50 bg-[var(--cavo-stone)]">
-                  <Image
-                    src={categoryEditorialMeta.all.thumb}
-                    alt="All Categories"
-                    fill
-                    sizes="32px"
-                    className="object-cover"
-                  />
-                </span>
-                <span className="relative z-10 text-xs font-semibold">
-                  {isAr ? "كل المختارات" : "All Highlights"}{" "}
-                  <span className="font-mono text-[10px] opacity-80">
-                    ({menuItems.length})
-                  </span>
-                </span>
+                {isAr ? `الكل (${menuItems.length})` : `All (${menuItems.length})`}
               </button>
 
               {menuCategories.map((cat) => {
-                const active = selectedCategory === cat.id;
-                const meta = categoryEditorialMeta[cat.id];
+                const active = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSelectedCategory(cat.id)}
-                    className={`group relative flex shrink-0 items-center gap-2.5 rounded-full border p-1.5 pe-4 transition-all duration-300 ${
+                    onClick={() => setActiveCategory(cat.id)}
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                       active
-                        ? "cavo-gold-gradient border-[var(--cavo-gold)] text-white shadow-md"
-                        : "border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
+                        ? "border-transparent bg-[#dfbe8d] text-[#140e0a]"
+                        : "border-white/12 bg-white/[0.03] text-white/70 hover:border-white/30 hover:text-white"
                     }`}
                   >
-                    <span className="relative z-10 h-8 w-8 shrink-0 overflow-hidden rounded-full border border-white/50 bg-[var(--cavo-stone)]">
-                      <Image
-                        src={meta.thumb}
-                        alt={cat.label[locale]}
-                        fill
-                        sizes="32px"
-                        className="object-cover"
-                      />
-                    </span>
-                    <span className="relative z-10 text-xs font-semibold">
-                      {cat.label[locale]}{" "}
-                      <span className="font-mono text-[10px] opacity-80">
-                        ({cat.totalItemsInFullMenu})
-                      </span>
-                    </span>
+                    {cat.label[locale]}
                   </button>
                 );
               })}
             </div>
-          </div>
-
-          {/* 2. Search Input + Live Tax-Inclusive Price Switch + View Toggle (Grid / List) + Sort */}
-          <div className="flex flex-col gap-3 border-t border-[var(--cavo-border)]/80 pt-3.5 lg:flex-row lg:items-center lg:justify-between">
-            {/* Search Input */}
-            <div className="relative flex-1 lg:max-w-sm">
-              <Search className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--cavo-gold-deep)]" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label={isAr ? "ابحث في المنيو" : "Search menu dishes"}
-                placeholder={
-                  isAr
-                    ? "ابحث باسم الطبق أو المكون (مشاوي، سلمون، ماتشا)..."
-                    : "Search dish or ingredient (grills, salmon, matcha)..."
-                }
-                className="w-full rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] py-2.5 ps-10 pe-9 text-base font-medium text-[var(--cavo-ink)] placeholder:text-[var(--cavo-smoke)]/75 focus:border-[var(--cavo-gold)] focus:bg-white focus:outline-none sm:text-sm"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label={isAr ? "مسح البحث" : "Clear search"}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full bg-[var(--cavo-stone)] p-1 text-[var(--cavo-ink)] hover:bg-[var(--cavo-gold)] hover:text-white"
-                >
-                  <X className="h-3 w-3" />
-                </button>
-              )}
-            </div>
-
-            {/* Interactive Controls Row: Live Tax Switch + Sort + Grid/List View Toggle */}
-            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
-              {/* Live Tax-Inclusive Price Switch */}
-              <button
-                type="button"
-                onClick={() => setShowTaxInclusive((prev) => !prev)}
-                aria-pressed={showTaxInclusive}
-                className={`inline-flex w-full items-center justify-between gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold transition-all sm:w-auto sm:justify-start sm:px-3 sm:py-1.5 sm:text-xs ${
-                  showTaxInclusive
-                    ? "border-[var(--cavo-gold)] bg-[#282018] text-[#f5ece0] shadow-sm"
-                    : "border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <span
-                    className={`flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
-                      showTaxInclusive
-                        ? "bg-[var(--cavo-gold)] justify-end"
-                        : "bg-[var(--cavo-sand)] justify-start"
-                    }`}
-                  >
-                    <span className="h-3 w-3 rounded-full bg-white shadow-sm" />
-                  </span>
-                  <span>
-                    {isAr
-                      ? "عرض السعر شامل الخدمة والضريبة"
-                      : "Show Net Price (Incl. Tax)"}
-                  </span>
-                </span>
-              </button>
-
-              <div className="flex items-center justify-between gap-1.5 sm:justify-end">
-                {/* Sort Selector */}
-                <div className="inline-flex items-center gap-1 rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] px-2.5 py-1.5 text-[11px] sm:px-3 sm:text-xs">
-                  <ArrowUpDown className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value as SortOption)}
-                    aria-label={isAr ? "ترتيب الأطباق" : "Sort dishes"}
-                    className="bg-transparent font-semibold text-[var(--cavo-ink)] focus:outline-none"
-                  >
-                    <option value="featured">
-                      {isAr ? "الأبرز أولاً" : "Featured"}
-                    </option>
-                    <option value="price-asc">
-                      {isAr ? "الأقل سعراً" : "Price: Low"}
-                    </option>
-                    <option value="price-desc">
-                      {isAr ? "الأعلى سعراً" : "Price: High"}
-                    </option>
-                  </select>
-                </div>
-
-                {/* View Mode Toggle: Boutique Grid vs Classic Menu List */}
-                <div
-                  className="inline-flex rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] p-0.5"
-                  role="group"
-                  aria-label={isAr ? "طريقة عرض المنيو" : "Menu View Mode"}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("grid")}
-                    aria-label={isAr ? "عرض كروت الصور" : "Photo Grid View"}
-                    className={`rounded-full p-1.5 transition ${
-                      viewMode === "grid"
-                        ? "bg-[var(--cavo-gold)] text-white shadow-sm"
-                        : "text-[var(--cavo-smoke)] hover:text-[var(--cavo-ink)]"
-                    }`}
-                  >
-                    <LayoutGrid className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode("list")}
-                    aria-label={isAr ? "عرض قائمة كلاسيكية" : "Editorial List View"}
-                    className={`rounded-full p-1.5 transition ${
-                      viewMode === "list"
-                        ? "bg-[var(--cavo-gold)] text-white shadow-sm"
-                        : "text-[var(--cavo-smoke)] hover:text-[var(--cavo-ink)]"
-                    }`}
-                  >
-                    <List className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* 3. Single-Row Horizontal Swipe Dietary Pills + Active Category Chef Note */}
-          <div className="mt-3 flex flex-col justify-between gap-2.5 border-t border-[var(--cavo-border)]/60 pt-3 sm:flex-row sm:items-center">
-            <div className="cavo-no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-              <button
-                type="button"
-                onClick={() => setSelectedTag("all")}
-                className={`shrink-0 rounded-full border px-3 py-1 text-[11px] font-semibold transition-all ${
-                  selectedTag === "all"
-                    ? "border-[var(--cavo-gold)] bg-[var(--cavo-gold)] text-white shadow-sm"
-                    : "border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
-                }`}
-              >
-                {isAr ? "الكل" : "All"}
-              </button>
-
-              {(Object.keys(dietaryLabels) as DietaryTag[]).map((tag) => {
-                const active = selectedTag === tag;
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setSelectedTag(active ? "all" : tag)}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold transition-all ${
-                      active
-                        ? "border-[var(--cavo-gold)] bg-[var(--cavo-gold)] text-white shadow-sm"
-                        : "border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
-                    }`}
-                  >
-                    {tag === "signature" && (
-                      <Sparkles
-                        className={`h-2.5 w-2.5 ${
-                          active ? "text-white" : "text-[var(--cavo-gold)]"
-                        }`}
-                      />
-                    )}
-                    <span>{dietaryLabels[tag][locale]}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <p className="truncate text-[11px] font-medium text-[var(--cavo-smoke)]">
-              <span className="font-bold text-[var(--cavo-gold-deep)]">
-                {activeCategoryMeta.recommendedVenue[locale]}
-              </span>{" "}
-              ·{" "}
-              {showTaxInclusive
-                ? isAr
-                  ? "الأسعار المعروضة شاملة 12% خدمة و14% ضريبة"
-                  : "Showing net prices incl. 12% service & 14% VAT"
-                : siteConfig.taxBadgeShort[locale]}
-            </p>
-          </div>
-        </section>
-
-        {/* SECTION 03 — PAGINATED GASTRONOMY DISHES (GRID OR EDITORIAL LIST VIEW) */}
-        <section aria-label={isAr ? "قائمة الأطباق" : "Dishes Showcase"}>
-          {filteredItems.length === 0 ? (
-            <div className="rounded-[26px] border border-[var(--cavo-border)] bg-[#f8f6f2] p-10 text-center shadow-sm">
-              <Utensils className="mx-auto h-8 w-8 text-[var(--cavo-gold)]" />
-              <p className="font-display mt-3 text-xl font-semibold text-[var(--cavo-ink)] sm:text-2xl">
-                {isAr
-                  ? "لم نجد طبقاً مطابقاً لهذا البحث في المختارات."
-                  : "No matching dishes in our curated showcase."}
-              </p>
-              <p className="mt-1 text-xs text-[var(--cavo-smoke)] sm:text-sm">
-                {isAr
-                  ? "جرّب كلمة أخرى أو افتح منيو الطاولة الكامل (378 صنف)."
-                  : "Try another term or open our full 378-item digital menu."}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={resetAllFilters}
-                  className="cavo-btn-gold rounded-full px-5 py-2.5 text-xs font-semibold"
-                >
-                  {isAr ? "إعادة عرض كل الأطباق" : "Show All Dishes"}
-                </button>
-                <a
-                  href={siteConfig.masterQrMenuUrl[locale]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cavo-btn-pearl inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold"
-                >
-                  <span>
-                    {isAr ? "منيو الـ 378 صنفاً" : "Full 378-Item Menu"}
-                  </span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          ) : (
-            <>
-              {viewMode === "grid" ? (
-                <div
-                  key={`grid-${selectedCategory}-${selectedTag}-${sortBy}-${safePage}-${showAllPages}`}
-                  className="cavo-swap-in grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 lg:gap-6"
-                >
-                  {paginatedItems.map((item) => {
-                    const qty = estimateQty[item.id] ?? 0;
-                    const displayedPrice = formatDisplayPrice(item.priceEgp);
-                    const isSignature = item.tags.includes("signature");
-
-                    return (
-                      <article
-                        key={item.id}
-                        className={`cavo-sheen-card group relative flex min-w-0 flex-col overflow-hidden rounded-[20px] border bg-[#f8f6f2] p-2 shadow-[0_14px_34px_-18px_rgba(70,54,36,0.14)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[var(--cavo-gold)] hover:shadow-[0_24px_55px_-18px_rgba(90,70,48,0.22)] sm:rounded-[28px] sm:p-3 ${
-                          qty > 0
-                            ? "border-[var(--cavo-gold)] ring-1 ring-[var(--cavo-gold)]/40"
-                            : "border-[var(--cavo-border)]"
-                        }`}
-                      >
-                          {/* Clean Uncluttered Image Frame */}
-                          <div
-                            onClick={() => setQuickViewDish(item)}
-                            className="relative aspect-[4/3.1] w-full cursor-pointer overflow-hidden rounded-[14px] bg-[var(--cavo-stone)] sm:aspect-[16/10.5] sm:rounded-[20px]"
-                          >
-                            <Image
-                              src={item.image}
-                              alt={item.name[locale]}
-                              fill
-                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
-                              className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                            />
-                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#241c14]/60 via-transparent to-transparent opacity-70" />
-
-                            {/* Single Top-Start Badge (No Clutter!) */}
-                            {isSignature && (
-                              <span className="absolute start-2 top-2 inline-flex items-center gap-1 rounded-full border border-white/45 bg-[#f6f3ee]/92 px-2 py-0.5 text-[9px] font-bold text-[var(--cavo-gold-deep)] shadow-sm backdrop-blur-md sm:start-3 sm:top-3 sm:px-2.5 sm:text-[10px]">
-                                <Sparkles className="h-2.5 w-2.5 text-[var(--cavo-gold)]" />
-                                <span>{isAr ? "من اختيار الشيف" : "Signature"}</span>
-                              </span>
-                            )}
-
-                            {/* Top-End Animated Price Medallion */}
-                            <div className="absolute end-2 top-2 sm:end-3 sm:top-3">
-                              <span
-                                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all duration-300 sm:px-3.5 sm:py-1 sm:text-xs ${
-                                  showTaxInclusive
-                                    ? "border-[var(--cavo-gold)] bg-[#282018]/95 text-[#f5ece0]"
-                                    : "border-[var(--cavo-gold)]/45 bg-[#f6f3ee]/95 text-[var(--cavo-gold-deep)] group-hover:bg-[var(--cavo-gold)] group-hover:text-white"
-                                }`}
-                              >
-                                {displayedPrice.toLocaleString()}{" "}
-                                {isAr ? "ج.م" : "EGP"}
-                              </span>
-                            </div>
-
-                            {/* Bottom-End Subtle Quick-View Pill */}
-                            <span className="absolute end-2 bottom-2 flex h-6 w-6 items-center justify-center rounded-full border border-white/35 bg-[#241c14]/65 text-white backdrop-blur-md transition group-hover:bg-[var(--cavo-gold)] sm:h-7 sm:w-7">
-                              <Maximize2 className="h-3 w-3" />
-                            </span>
-                          </div>
-
-                          {/* Card Body — Mobile-Perfected Typography & Full-Width Action Bar */}
-                          <div className="flex min-w-0 flex-1 flex-col justify-between p-1.5 pt-2.5 sm:p-3.5 sm:pt-3.5">
-                            <div className="min-w-0">
-                              <span className="block truncate text-[9px] font-semibold text-[var(--cavo-gold-deep)] sm:text-[11px]">
-                                {getCategoryLabel(item.category)}
-                              </span>
-
-                              <button
-                                type="button"
-                                onClick={() => setQuickViewDish(item)}
-                                className="mt-0.5 text-start"
-                              >
-                                <h3 className="font-display line-clamp-1 break-words text-sm font-semibold leading-snug text-[var(--cavo-ink)] transition-colors group-hover:text-[var(--cavo-gold-deep)] sm:line-clamp-none sm:text-2xl">
-                                  {item.name[locale]}
-                                </h3>
-                              </button>
-
-                              <p className="mt-1 line-clamp-2 break-words text-[10px] leading-relaxed text-[var(--cavo-smoke)] sm:text-xs">
-                                {item.description[locale]}
-                              </p>
-                            </div>
-
-                            {/* Mobile-Perfected Bottom Action Bar (Never Collides!) */}
-                            <div className="mt-2.5 border-t border-[var(--cavo-border)]/80 pt-2 sm:mt-4 sm:pt-3">
-                              {qty === 0 ? (
-                                <button
-                                  type="button"
-                                  onClick={() => updateQty(item.id, 1)}
-                                  className="cavo-btn-pearl flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-[11px] font-semibold sm:py-2 sm:text-xs"
-                                >
-                                  <Plus className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
-                                  <span>
-                                    {isAr
-                                      ? "أضف لحساب الفاتورة"
-                                      : "Add to Bill Estimator"}
-                                  </span>
-                                </button>
-                              ) : (
-                                <div className="cavo-gold-gradient flex w-full items-center justify-between rounded-full px-2.5 py-1 text-xs text-white shadow-sm sm:px-3.5 sm:py-1.5">
-                                  <button
-                                    type="button"
-                                    onClick={() => updateQty(item.id, -1)}
-                                    aria-label={isAr ? "إنقاص" : "Decrease"}
-                                    className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 transition hover:bg-white/35 sm:h-6 sm:w-6"
-                                  >
-                                    <Minus className="h-3 w-3" />
-                                  </button>
-                                  <span className="font-mono text-xs font-bold">
-                                    {qty} {isAr ? "في الحاسبة" : "in bill"}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => updateQty(item.id, 1)}
-                                    aria-label={isAr ? "زيادة" : "Increase"}
-                                    className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 transition hover:bg-white/35 sm:h-6 sm:w-6"
-                                  >
-                                    <Plus className="h-3 w-3" />
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                </div>
-              ) : (
-                /* Luxury Editorial Fine-Dining List View (With Dotted Gold Leaders!) */
-                <div
-                  key={`list-${selectedCategory}-${selectedTag}-${sortBy}-${safePage}-${showAllPages}`}
-                  className="cavo-swap-in grid grid-cols-1 gap-3 lg:grid-cols-2"
-                >
-                    {paginatedItems.map((item) => {
-                      const qty = estimateQty[item.id] ?? 0;
-                      const displayedPrice = formatDisplayPrice(item.priceEgp);
-
-                      return (
-                        <article
-                          key={item.id}
-                          className={`group flex items-center gap-3.5 rounded-[22px] border bg-[#f8f6f2] p-3 shadow-sm transition-all hover:border-[var(--cavo-gold)] sm:p-4 ${
-                            qty > 0
-                              ? "border-[var(--cavo-gold)] ring-1 ring-[var(--cavo-gold)]/35"
-                              : "border-[var(--cavo-border)]"
-                          }`}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setQuickViewDish(item)}
-                            className="relative h-20 w-22 shrink-0 overflow-hidden rounded-2xl bg-[var(--cavo-stone)] sm:h-24 sm:w-28"
-                          >
-                            <Image
-                              src={item.image}
-                              alt={item.name[locale]}
-                              fill
-                              sizes="112px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-110"
-                            />
-                          </button>
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline gap-2">
-                              <button
-                                type="button"
-                                onClick={() => setQuickViewDish(item)}
-                                className="text-start"
-                              >
-                                <h3 className="font-display text-base font-semibold text-[var(--cavo-ink)] group-hover:text-[var(--cavo-gold-deep)] sm:text-xl">
-                                  {item.name[locale]}
-                                </h3>
-                              </button>
-                              <span className="flex-1 border-b border-dotted border-[var(--cavo-gold)]/50" />
-                              <span className="shrink-0 font-mono text-xs font-bold text-[var(--cavo-gold-deep)] sm:text-sm">
-                                {displayedPrice.toLocaleString()}{" "}
-                                {isAr ? "ج.م" : "EGP"}
-                              </span>
-                            </div>
-
-                            <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[var(--cavo-smoke)] sm:text-xs">
-                              {item.description[locale]}
-                            </p>
-
-                            <div className="mt-2.5 flex items-center justify-between gap-2">
-                              <span className="text-[10px] font-semibold text-[var(--cavo-gold-deep)]">
-                                {getCategoryLabel(item.category)}
-                              </span>
-
-                              {qty === 0 ? (
-                                <button
-                                  type="button"
-                                  onClick={() => updateQty(item.id, 1)}
-                                  className="cavo-btn-pearl inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold"
-                                >
-                                  <Plus className="h-3 w-3 text-[var(--cavo-gold-deep)]" />
-                                  <span>{isAr ? "أضف للحساب" : "Estimate"}</span>
-                                </button>
-                              ) : (
-                                <div className="cavo-gold-gradient inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-xs text-white">
-                                  <button
-                                    type="button"
-                                    onClick={() => updateQty(item.id, -1)}
-                                  >
-                                    <Minus className="h-3 w-3" />
-                                  </button>
-                                  <span className="font-mono font-bold">{qty}</span>
-                                  <button
-                                    type="button"
-                                    onClick={() => updateQty(item.id, 1)}
-                                  >
-                                    <Plus className="h-3 w-3" />
-                                  </button>
-                                </div>
-                              )}
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
-                </div>
-              )}
-
-              {/* LUXURY EDITORIAL PAGINATION BAR */}
-              {filteredItems.length > ITEMS_PER_PAGE && (
-                <div className="mt-7 flex flex-col items-center justify-between gap-3.5 rounded-[22px] border border-[var(--cavo-border)] bg-[#f8f6f2] px-4 py-3.5 shadow-sm sm:mt-9 sm:flex-row sm:rounded-full sm:px-6">
-                  <div className="flex items-center gap-2 text-xs text-[var(--cavo-smoke)]">
-                    <span>
-                      {showAllPages
-                        ? isAr
-                          ? `عرض جميع الـ ${filteredItems.length} طبقاً`
-                          : `Showing all ${filteredItems.length} dishes`
-                        : isAr
-                        ? `صفحة ${safePage} من ${totalPages} · (${filteredItems.length} طبق مختار)`
-                        : `Page ${safePage} of ${totalPages} · (${filteredItems.length} curated dishes)`}
-                    </span>
-                  </div>
-
-                  {!showAllPages && (
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        disabled={safePage <= 1}
-                        onClick={() => goToPage(safePage - 1)}
-                        aria-label={isAr ? "الصفحة السابقة" : "Previous page"}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] transition hover:border-[var(--cavo-gold)] disabled:opacity-35 sm:h-9 sm:w-9"
-                      >
-                        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
-                      </button>
-
-                      {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-                        (page) => {
-                          const active = page === safePage;
-                          return (
-                            <button
-                              key={page}
-                              type="button"
-                              onClick={() => goToPage(page)}
-                              className={`h-8 w-8 rounded-full font-mono text-xs font-bold transition-all sm:h-9 sm:w-9 ${
-                                active
-                                  ? "cavo-gold-gradient text-white shadow-sm"
-                                  : "border border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] hover:border-[var(--cavo-gold)]"
-                              }`}
-                            >
-                              {page}
-                            </button>
-                          );
-                        }
-                      )}
-
-                      <button
-                        type="button"
-                        disabled={safePage >= totalPages}
-                        onClick={() => goToPage(safePage + 1)}
-                        aria-label={isAr ? "الصفحة التالية" : "Next page"}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)] transition hover:border-[var(--cavo-gold)] disabled:opacity-35 sm:h-9 sm:w-9"
-                      >
-                        <ChevronRight className="h-4 w-4 rtl:rotate-180" />
-                      </button>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setShowAllPages((prev) => !prev)}
-                    className="rounded-full border border-[var(--cavo-gold)]/45 bg-[#f1ede6] px-4 py-1.5 text-xs font-semibold text-[var(--cavo-gold-deep)] transition hover:bg-[var(--cavo-gold)] hover:text-white"
-                  >
-                    {showAllPages
-                      ? isAr
-                        ? "تفعيل تقسيم الصفحات (6 أطباق)"
-                        : "Show Paginated (6 per page)"
-                      : isAr
-                      ? `عرض كل الأطباق (${filteredItems.length})`
-                      : `View All (${filteredItems.length})`}
-                  </button>
-                </div>
-              )}
-            </>
-          )}
-        </section>
-
-        {/* SECTION 04 — ESPRESSO-CHAMPAGNE FULL 378-ITEM TABLE QR MENU & BILL CALCULATOR PAVILION */}
-        <section className="relative overflow-hidden rounded-[26px] border border-[#d6bc96]/45 bg-gradient-to-br from-[#231a13] via-[#1b140e] to-[#2a1f16] p-6 text-[#f7f0e6] shadow-[0_28px_70px_-22px_rgba(30,20,12,0.48)] sm:rounded-[34px] sm:p-9">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#d6bc96]/18 sm:inset-4 sm:rounded-[26px]"
-          />
-
-          <div className="relative z-10 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
-            <div className="max-w-xl space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6bc96]/35 bg-white/10 px-3 py-1 text-[10px] font-semibold text-[#efdcb9] backdrop-blur-sm sm:text-[11px]">
-                <Coffee className="h-3 w-3 text-[#e5caa4]" />
-                <span>
-                  {isAr
-                    ? "منيو الطاولة الرقمي الكامل · 378 صنفاً"
-                    : "COMPLETE TABLE QR ARCHIVE · 378 ITEMS"}
-                </span>
-              </span>
-              <h2 className="font-display text-xl font-semibold text-white sm:text-3xl">
-                {isAr
-                  ? "تصفح منيو الطاولة الكامل (378 صنف) أو احسب فاتورتك."
-                  : "Open the Complete 378-Item Table Menu or Estimate Your Bill."}
-              </h2>
-              <p className="text-xs leading-relaxed text-[#ded2c0]">
-                {siteConfig.taxNotice[locale]}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setBillDrawerOpen(true)}
-                className="cavo-btn-gold inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-semibold"
-              >
-                <Calculator className="h-3.5 w-3.5" />
-                <span>
-                  {isAr
-                    ? `حاسبة الفاتورة وتقسيم الحساب (${totalCount})`
-                    : `Bill & Split Calculator (${totalCount})`}
-                </span>
-              </button>
-
-              <a
-                href={siteConfig.masterQrMenuUrl[locale]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#d6bc96]/45 bg-white/10 px-5 py-3 text-xs font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
-                <span>
-                  {isAr ? "منيو الـ 378 صنفاً (QR)" : "Full 378-Item QR Menu"}
-                </span>
-                <ExternalLink className="h-3.5 w-3.5 text-[#e5caa4]" />
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* FLOATING LIVE BILL ESTIMATOR DOCK (Appears when totalCount > 0) */}
-      {totalCount > 0 && (
-        <div
-          id="cavo-live-bill-dock"
-          className="cavo-swap-in fixed inset-x-3 bottom-4 z-30 mx-auto max-w-2xl sm:bottom-5"
-        >
-          <div className="flex items-center justify-between gap-2.5 rounded-full border border-[var(--cavo-gold)] bg-[#282018]/96 px-3.5 py-2 text-[#f6f3ee] shadow-[0_22px_50px_-12px_rgba(30,22,14,0.58)] backdrop-blur-xl sm:px-5 sm:py-2.5">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="cavo-gold-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold text-white shadow-sm sm:h-9 sm:w-9">
-                {totalCount}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-[10px] font-medium text-[#e6dac8] sm:text-xs">
-                  {isAr
-                    ? "الإجمالي شامل الخدمة والضريبة"
-                    : "Estimated Total (incl. Service & VAT)"}
-                </p>
-                <p className="font-mono text-xs font-bold text-white sm:text-base">
-                  {bill.estimatedTotal.toLocaleString()} {isAr ? "ج.م" : "EGP"}
-                  {splitCount > 1 && (
-                    <span className="ms-1.5 text-[10px] font-normal text-[#d8c7b0] sm:text-[11px]">
-                      (~{perPersonEstimate.toLocaleString()}{" "}
-                      {isAr ? "للفرد" : "/ guest"})
-                    </span>
-                  )}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setBillDrawerOpen(true)}
-              className="cavo-btn-gold shrink-0 rounded-full px-3.5 py-2 text-[11px] font-semibold sm:px-5 sm:text-xs"
-            >
-              {isAr ? "عرض الفاتورة والتقسيم" : "Open Bill & Split"}
-            </button>
           </div>
         </div>
-      )}
 
-      {/* SLIDE-UP SMART BILL ESTIMATOR & TABLE-SPLIT DRAWER MODAL */}
-      {billDrawerOpen && (
-        <div
-          onClick={() => setBillDrawerOpen(false)}
-          className="cavo-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[#221a12]/80 p-0 backdrop-blur-md sm:items-center sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={
-            isAr ? "حاسبة الفاتورة وتقسيم الحساب" : "Bill & Table Split Estimator"
-          }
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="cavo-swap-in max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-[28px] border border-[var(--cavo-gold)]/50 bg-[#f8f6f2] p-5 text-[var(--cavo-ink)] shadow-2xl sm:rounded-[32px] sm:p-7"
-          >
-              <div className="mb-4 flex items-center justify-between border-b border-[var(--cavo-border)] pb-3.5">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--cavo-gold-deep)]">
-                    <Calculator className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
-                    <span>
-                      {isAr
-                        ? "حاسبة الفاتورة وتقسيم الحساب"
-                        : "TRANSPARENT BILL & SPLIT CALCULATOR"}
-                    </span>
-                  </span>
-                  <h3 className="font-display text-2xl font-semibold text-[var(--cavo-ink)]">
-                    {isAr
-                      ? "احسب فاتورتك قبل الزيارة"
-                      : "Your Pre-Visit Bill Estimate"}
-                  </h3>
-                </div>
+        {/* Dish Grid */}
+        {filteredItems.length === 0 ? (
+          <div className="py-24 text-center">
+            <p className="font-display text-3xl italic text-white/80">
+              {isAr ? "لم نجد أطباقاً مطابقة." : "No matching dishes found."}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory("all");
+                setSearch("");
+              }}
+              className="mt-4 rounded-full border border-white/20 px-5 py-2 text-xs font-semibold text-[#dfbe8d] hover:bg-white/5"
+            >
+              {isAr ? "عرض كل الأطباق" : "Reset filters"}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredItems.map((item) => {
+              const qty = tray[item.id] ?? 0;
+              return (
+                <article
+                  key={item.id}
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#15100c] transition-colors duration-400 hover:border-[#dfbe8d]/35"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1e1712]">
+                    <Image
+                      src={item.image}
+                      alt={item.name[locale]}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#15100c]/75 via-transparent to-transparent" />
+                    {item.tags[0] && (
+                      <span className="absolute top-3.5 start-3.5 rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[10px] font-semibold text-[#dfbe8d] backdrop-blur-md">
+                        {dietaryLabels[item.tags[0]][locale]}
+                      </span>
+                    )}
+                  </div>
 
-                <div className="flex items-center gap-2">
-                  {estimateItems.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setEstimateQty({})}
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] px-3 py-1.5 text-xs font-semibold text-[var(--cavo-terracotta)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      <span>{isAr ? "مسح" : "Clear"}</span>
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setBillDrawerOpen(false)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)]"
-                    aria-label={isAr ? "إغلاق" : "Close"}
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h2 className="font-display text-2xl font-semibold italic leading-snug text-white">
+                          {item.name[locale]}
+                        </h2>
+                        <span className="shrink-0 font-mono text-sm font-bold text-[#dfbe8d]">
+                          {item.priceEgp} {isAr ? "ج.م" : "EGP"}
+                        </span>
+                      </div>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-white/60">
+                        {item.description[locale]}
+                      </p>
+                    </div>
 
-              {estimateItems.length === 0 ? (
-                <div className="py-8 text-center">
-                  <Calculator className="mx-auto h-8 w-8 text-[var(--cavo-gold)]" />
-                  <p className="font-display mt-2 text-xl font-semibold text-[var(--cavo-ink)]">
-                    {isAr
-                      ? "لم تختر أطباقاً في الحاسبة بعد"
-                      : "No Dishes Added Yet"}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--cavo-smoke)]">
-                    {isAr
-                      ? "اضغط على (+ أضف لحاسبة الفاتورة) تحت أي طبق لحساب الإجمالي شامل 12% خدمة و14% ضريبة."
-                      : "Tap (+ Add to Bill Estimator) on any dish card to calculate your total with 12% service & 14% VAT."}
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-5">
-                  {/* Selected Items List */}
-                  <div className="max-h-56 space-y-2 overflow-y-auto pe-1">
-                    {estimateItems.map(({ item, qty }) => (
-                      <div
-                        key={item.id}
-                        className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--cavo-border)] bg-[#f1ede6] p-2.5"
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <div className="relative h-11 w-13 shrink-0 overflow-hidden rounded-xl bg-[var(--cavo-stone)]">
-                            <Image
-                              src={item.image}
-                              alt={item.name[locale]}
-                              fill
-                              sizes="52px"
-                              className="object-cover"
-                            />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="truncate text-xs font-bold text-[var(--cavo-ink)] sm:text-sm">
-                              {item.name[locale]}
-                            </p>
-                            <p className="font-mono text-[11px] text-[var(--cavo-smoke)]">
-                              {item.priceEgp} × {qty} ={" "}
-                              <strong className="text-[var(--cavo-gold-deep)]">
-                                {(item.priceEgp * qty).toLocaleString()}{" "}
-                                {isAr ? "ج.م" : "EGP"}
-                              </strong>
-                            </p>
-                          </div>
-                        </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                      <span className="text-[11px] text-white/40">
+                        {menuCategories.find((c) => c.id === item.category)?.label[locale]}
+                      </span>
 
-                        <div className="flex shrink-0 items-center gap-1.5">
+                      {qty > 0 ? (
+                        <div className="flex items-center gap-2.5 rounded-full border border-[#dfbe8d]/45 bg-[#dfbe8d]/12 px-2.5 py-1">
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, -1)}
-                            className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--cavo-border)] bg-white"
+                            aria-label="Remove one"
+                            className="text-white/80 hover:text-white"
                           >
-                            <Minus className="h-3 w-3" />
+                            <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="w-5 text-center font-mono text-xs font-bold">
+                          <span className="min-w-[18px] text-center font-mono text-xs font-bold text-[#dfbe8d]">
                             {qty}
                           </span>
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, 1)}
-                            className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--cavo-border)] bg-white"
+                            aria-label="Add one"
+                            className="text-white/80 hover:text-white"
                           >
-                            <Plus className="h-3 w-3" />
+                            <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Subtotal + 12% Service + 14% VAT Breakdown */}
-                  <div className="rounded-2xl border border-[var(--cavo-gold)]/40 bg-[#f1ede6] p-4">
-                    <div className="space-y-1.5 border-b border-[var(--cavo-border)] pb-3 text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-[var(--cavo-smoke)]">
-                          {isAr
-                            ? `المجموع الفرعي (${totalCount} أصناف)`
-                            : `Subtotal (${totalCount} items)`}
-                        </span>
-                        <span className="font-mono font-semibold">
-                          {bill.subtotal.toLocaleString()} {isAr ? "ج.م" : "EGP"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-[var(--cavo-smoke)]">
-                          {isAr ? "رسوم الخدمة (12%)" : "Service Charge (12%)"}
-                        </span>
-                        <span className="font-mono">
-                          +{bill.serviceCharge.toLocaleString()}{" "}
-                          {isAr ? "ج.م" : "EGP"}
-                        </span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-[var(--cavo-smoke)]">
-                          {isAr ? "ضريبة القيمة المضافة (14%)" : "VAT (14%)"}
-                        </span>
-                        <span className="font-mono">
-                          +{bill.vat.toLocaleString()} {isAr ? "ج.م" : "EGP"}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="mt-3 flex items-baseline justify-between">
-                      <span className="text-sm font-bold text-[var(--cavo-ink)]">
-                        {isAr ? "الإجمالي النهائي التقديري" : "Estimated Net Total"}
-                      </span>
-                      <span className="font-display text-2xl font-bold text-[var(--cavo-gold-deep)] sm:text-3xl">
-                        {bill.estimatedTotal.toLocaleString()}{" "}
-                        <span className="text-sm">{isAr ? "ج.م" : "EGP"}</span>
-                      </span>
-                    </div>
-
-                    {/* Split Bill Across Guests */}
-                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--cavo-border)] pt-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-ink)]">
-                        <Users className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
-                        {isAr ? "تقسيم الفاتورة على:" : "Split Across Guests:"}
-                      </span>
-                      <div className="flex items-center gap-1">
-                        {[1, 2, 4, 6, 8].map((n) => (
-                          <button
-                            key={n}
-                            type="button"
-                            onClick={() => setSplitCount(n)}
-                            className={`h-7 w-7 rounded-full font-mono text-xs font-bold transition ${
-                              splitCount === n
-                                ? "bg-[var(--cavo-gold)] text-white"
-                                : "border border-[var(--cavo-border)] bg-white text-[var(--cavo-ink)]"
-                            }`}
-                          >
-                            {n}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {splitCount > 1 && (
-                      <div className="mt-2 flex items-center justify-between rounded-xl bg-[#f8f6f2] px-3 py-2 text-xs">
-                        <span className="text-[var(--cavo-smoke)]">
-                          {isAr
-                            ? `نصيب الفرد الواحد (${splitCount} أفراد):`
-                            : `Estimated Per Person (${splitCount} guests):`}
-                        </span>
-                        <span className="font-mono text-sm font-bold text-[var(--cavo-gold-deep)]">
-                          ~{perPersonEstimate.toLocaleString()}{" "}
-                          {isAr ? "ج.م" : "EGP"}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Drawer Actions */}
-                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    <Link
-                      href={localePath(locale, "book")}
-                      className="cavo-btn-gold inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-xs font-semibold"
-                    >
-                      <CalendarCheck className="h-3.5 w-3.5" />
-                      <span>{isAr ? "احجز طاولتك الآن" : "Reserve a Table"}</span>
-                    </Link>
-
-                    <a
-                      href={buildWhatsAppUrl("201286666483", whatsappEstimateText)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cavo-btn-pearl inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-3 text-xs font-semibold"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5 text-[var(--cavo-gold-deep)]" />
-                      <span>
-                        {isAr ? "شارك القائمة عبر واتساب" : "Share via WhatsApp"}
-                      </span>
-                    </a>
-                  </div>
-                </div>
-              )}
-          </div>
-        </div>
-      )}
-
-      {/* DISH QUICK-VIEW & TRANSPARENT TAX BREAKDOWN MODAL */}
-      {quickViewDish && (
-        <div
-          onClick={() => setQuickViewDish(null)}
-          className="cavo-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#261e16]/85 p-3.5 backdrop-blur-xl"
-          role="dialog"
-          aria-modal="true"
-          aria-label={quickViewDish.name[locale]}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="cavo-zoom-in relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-[var(--cavo-gold)]/50 bg-[#f8f6f2] p-4 text-[var(--cavo-ink)] shadow-2xl sm:p-6"
-          >
-              <button
-                type="button"
-                onClick={() => setQuickViewDish(null)}
-                aria-label={isAr ? "إغلاق" : "Close"}
-                className="absolute end-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--cavo-gold)]/40 bg-[#f6f3ee]/95 text-[var(--cavo-ink)] shadow-md transition hover:bg-[var(--cavo-gold)] hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[var(--cavo-stone)]">
-                <Image
-                  src={quickViewDish.image}
-                  alt={quickViewDish.name[locale]}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 600px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#241c14]/75 via-transparent to-transparent" />
-                <div className="absolute start-3 bottom-3 flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-[#f6f3ee]/95 px-2.5 py-0.5 text-[11px] font-bold text-[var(--cavo-gold-deep)]">
-                    {getCategoryLabel(quickViewDish.category)}
-                  </span>
-                  {quickViewDish.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/40 bg-[#261e16]/75 px-2.5 py-0.5 text-[11px] font-medium text-[#f3e9d9] backdrop-blur-md"
-                    >
-                      {dietaryLabels[tag][locale]}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-4 space-y-3.5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-2xl font-semibold text-[var(--cavo-ink)]">
-                      {quickViewDish.name[locale]}
-                    </h3>
-                    <p className="text-xs font-medium text-[var(--cavo-smoke)]">
-                      {quickViewDish.name[isAr ? "en" : "ar"]}
-                    </p>
-                  </div>
-                  <div className="text-end">
-                    <span className="font-display text-2xl font-bold text-[var(--cavo-gold-deep)]">
-                      {quickViewDish.priceEgp} {isAr ? "ج.م" : "EGP"}
-                    </span>
-                    <span className="block text-[10px] text-[var(--cavo-smoke)]">
-                      {siteConfig.taxBadgeShort[locale]}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs leading-relaxed text-[var(--cavo-smoke)] sm:text-sm">
-                  {quickViewDish.description[locale]}
-                </p>
-
-                {/* Single-Dish Transparent Tax Breakdown */}
-                {(() => {
-                  const singleBill = calculateMenuBillEstimate(
-                    quickViewDish.priceEgp
-                  );
-                  const catInfo = categoryEditorialMeta[quickViewDish.category];
-                  return (
-                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                      <div className="rounded-2xl border border-[var(--cavo-border)] bg-[#f1ede6] p-3 text-xs">
-                        <p className="font-bold text-[var(--cavo-gold-deep)]">
-                          {isAr
-                            ? "تفاصيل السعر:"
-                            : "Transparent Price Breakdown:"}
-                        </p>
-                        <div className="mt-1.5 space-y-1 text-[var(--cavo-smoke)]">
-                          <div className="flex justify-between">
-                            <span>{isAr ? "سعر المنيو:" : "Menu Price:"}</span>
-                            <span className="font-mono font-semibold text-[var(--cavo-ink)]">
-                              {singleBill.subtotal} {isAr ? "ج.م" : "EGP"}
-                            </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>{isAr ? "خدمة 12%:" : "12% Service:"}</span>
-                            <span className="font-mono">
-                              +{singleBill.serviceCharge} {isAr ? "ج.م" : "EGP"}
-                            </span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>{isAr ? "ضريبة 14%:" : "14% VAT:"}</span>
-                            <span className="font-mono">
-                              +{singleBill.vat} {isAr ? "ج.م" : "EGP"}
-                            </span>
-                          </div>
-                          <div className="flex justify-between border-t border-[var(--cavo-border)] pt-1 font-bold text-[var(--cavo-ink)]">
-                            <span>{isAr ? "الصافي الشامل:" : "Net Total:"}</span>
-                            <span className="font-mono text-[var(--cavo-gold-deep)]">
-                              {singleBill.estimatedTotal} {isAr ? "ج.م" : "EGP"}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col justify-between rounded-2xl border border-[var(--cavo-border)] bg-[#f1ede6] p-3 text-xs">
-                        <div>
-                          <p className="font-bold text-[var(--cavo-gold-deep)]">
-                            {isAr ? "الوجهة المقترحة:" : "Recommended Venue:"}
-                          </p>
-                          <p className="mt-1 font-semibold text-[var(--cavo-ink)]">
-                            {catInfo.recommendedVenue[locale]}
-                          </p>
-                        </div>
-                        <Link
-                          href={localePath(
-                            locale,
-                            `book?venue=${catInfo.venueSlug}`
-                          )}
-                          className="mt-2 inline-flex items-center gap-1 font-bold text-[var(--cavo-gold-deep)] hover:underline"
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => updateQty(item.id, 1)}
+                          className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white/85 transition hover:border-[#dfbe8d] hover:bg-[#dfbe8d] hover:text-[#140e0a]"
                         >
-                          <span>
-                            {isAr ? "احجز طاولة لهذه الوجهة" : "Book This Venue"}
-                          </span>
-                          <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" />
-                        </Link>
-                      </div>
+                          <Plus className="h-3.5 w-3.5" />
+                          <span>{isAr ? "أضف للحاسبة" : "Add to Tray"}</span>
+                        </button>
+                      )}
                     </div>
-                  );
-                })()}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
 
-                <div className="flex items-center gap-2.5 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      updateQty(quickViewDish.id, 1);
-                      setQuickViewDish(null);
-                    }}
-                    className="cavo-btn-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                    <span>
-                      {isAr ? "أضف لحساب الفاتورة" : "Add to Bill Estimator"}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setQuickViewDish(null)}
-                    className="cavo-btn-pearl rounded-full px-4 py-2.5 text-xs font-semibold"
-                  >
-                    {isAr ? "إغلاق" : "Close"}
-                  </button>
-                </div>
-              </div>
+        {/* Official Complete QR Menu Banner */}
+        <div className="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#dfbe8d]/25 bg-[#15100c] p-8 sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-[#dfbe8d]">
+              {isAr ? "القائمة الكاملة بالمطعم" : "COMPLETE DIGITAL TABLE MENU"}
+            </p>
+            <h2 className="font-display mt-2 text-3xl italic text-white">
+              {isAr
+                ? "استكشف أكثر من 378 صنفاً ومشروباً."
+                : "Browse All 378+ Kitchen & Bar Creations."}
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={siteConfig.masterQrMenuUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cavo-btn-primary inline-flex h-12 items-center gap-2 rounded-full px-7 text-xs font-extrabold uppercase tracking-[0.18em]"
+            >
+              <span>{isAr ? "فتح المنيو الكامل" : "Open Official QR Menu"}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <Link
+              href={localePath(locale, "book")}
+              className="cavo-btn-ghost inline-flex h-12 items-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-[0.16em]"
+            >
+              <span>{isAr ? "احجز طاولة" : "Reserve Table"}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+            </Link>
           </div>
         </div>
+      </div>
+
+      {/* FLOATING TABLE TRAY PILL WHEN ITEMS SELECTED */}
+      {totalCount > 0 && !drawerOpen && (
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          className="cavo-btn-primary fixed end-5 bottom-6 z-40 inline-flex items-center gap-3 rounded-full px-5 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+        >
+          <Receipt className="h-4 w-4" />
+          <span>
+            {totalCount} {isAr ? "أصناف" : totalCount === 1 ? "Item" : "Items"}
+          </span>
+          <span className="font-mono">· {bill.estimatedTotal} EGP</span>
+        </button>
       )}
 
-      {/* FULLSCREEN HERO 4-TIMES-OF-DAY NILE TABLE LIGHTBOX MODAL (ZERO PRICES) — Portaled */}
-      {heroLightboxOpen &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            onClick={() => setHeroLightboxOpen(false)}
-            className="cavo-fade-in fixed inset-0 z-[120] flex items-center justify-center bg-[#221a12]/92 p-3.5 backdrop-blur-md"
-            role="dialog"
-            aria-modal="true"
-            aria-label={currentTimeChapter.title[locale]}
+      {/* SLIDE-OUT TABLE BILL ESTIMATOR DRAWER */}
+      <div
+        onClick={() => setDrawerOpen(false)}
+        className={`fixed inset-0 z-50 bg-black/70 backdrop-blur-sm transition-opacity ${
+          drawerOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <aside
+        className={`fixed top-0 end-0 z-50 flex h-full w-full max-w-md flex-col border-s border-white/12 bg-[#120e0b]/98 text-[#f5efe6] shadow-2xl backdrop-blur-2xl transition-transform duration-300 ${
+          drawerOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#dfbe8d]">
+              {isAr ? "حاسبة الفاتورة التقديرية" : "PRE-VISIT BILL ESTIMATOR"}
+            </p>
+            <h2 className="font-display mt-0.5 text-2xl italic text-white">
+              {isAr ? "اختيارات الطاولة" : "Your Table Tray"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(false)}
+            aria-label="Close tray"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 hover:bg-white/15"
           >
-            <button
-              type="button"
-              onClick={() => setHeroLightboxOpen(false)}
-              className="absolute end-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--cavo-gold)]/45 bg-[#f6f3ee] text-[var(--cavo-ink)] shadow-lg"
-              aria-label={isAr ? "إغلاق" : "Close"}
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <X className="h-4 w-4" />
+          </button>
+        </div>
 
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="cavo-zoom-in max-h-[92svh] w-full max-w-4xl overflow-y-auto rounded-[24px] border border-[var(--cavo-gold)]/45 bg-[#f8f6f2] p-2.5 text-[var(--cavo-ink)] shadow-2xl sm:rounded-[30px] sm:p-4"
-            >
-              <div className="relative h-[48svh] w-full overflow-hidden rounded-[18px] bg-[var(--cavo-stone)] sm:h-[56svh] sm:rounded-[22px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  key={currentTimeChapter.image}
-                  src={currentTimeChapter.image}
-                  alt={currentTimeChapter.title[locale]}
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#221a12]/70 via-transparent to-transparent" />
-                <span className="absolute start-3 top-3 rounded-full bg-[#f6f3ee]/95 px-3 py-1 text-[11px] font-bold text-[var(--cavo-gold-deep)] shadow-sm">
-                  {currentTimeChapter.number} ·{" "}
-                  {currentTimeChapter.periodName[locale]} ·{" "}
-                  {currentTimeChapter.skyStateBadge[locale]}
-                </span>
-              </div>
+        <div className="flex-1 overflow-y-auto px-6 py-5">
+          {trayEntries.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <Receipt className="mb-3 h-8 w-8 text-white/30" />
+              <p className="font-display text-2xl italic text-white/80">
+                {isAr ? "الحاسبة فارغة" : "Your tray is empty"}
+              </p>
+              <p className="mt-1.5 max-w-xs text-xs text-white/50">
+                {isAr
+                  ? "أضف أطباقاً من المنيو لمعرفة الإجمالي شامل 12% خدمة و14% ضريبة قبل الزيارة."
+                  : "Add dishes from the menu to estimate your total including 12% service and 14% VAT."}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {trayEntries.map(({ item, qty }) => (
+                <div
+                  key={item.id}
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+                      <Image src={item.image} alt={item.name[locale]} fill sizes="48px" className="object-cover" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-lg italic text-white">
+                        {item.name[locale]}
+                      </p>
+                      <p className="font-mono text-xs text-[#dfbe8d]">
+                        {item.priceEgp * qty} EGP
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="flex flex-col justify-between gap-3 p-3 sm:flex-row sm:items-center sm:p-4">
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[var(--cavo-gold-deep)]">
-                    {currentTimeChapter.venueTag[locale]} ·{" "}
-                    {currentTimeChapter.timeWindow[locale]}
-                  </p>
-                  <h3 className="font-display mt-0.5 text-xl font-semibold text-[var(--cavo-ink)] sm:text-2xl">
-                    {currentTimeChapter.title[locale]}
-                  </h3>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {nileTableTimeChapters.map((c, cIdx) => (
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/30 px-2 py-1">
+                      <button type="button" onClick={() => updateQty(item.id, -1)} className="text-white/75 hover:text-white">
+                        <Minus className="h-3 w-3" />
+                      </button>
+                      <span className="font-mono text-xs font-bold">{qty}</span>
+                      <button type="button" onClick={() => updateQty(item.id, 1)} className="text-white/75 hover:text-white">
+                        <Plus className="h-3 w-3" />
+                      </button>
+                    </div>
                     <button
-                      key={c.id}
                       type="button"
-                      onClick={() => setActiveTimeIdx(cIdx)}
-                      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                        cIdx === activeTimeIdx
-                          ? "bg-[var(--cavo-gold)] text-white"
-                          : "border border-[var(--cavo-border)] bg-[#f1ede6] text-[var(--cavo-ink)]"
-                      }`}
+                      onClick={() => updateQty(item.id, -qty)}
+                      aria-label="Remove item"
+                      className="text-white/35 hover:text-rose-400"
                     >
-                      {c.periodName[locale]}
+                      <Trash2 className="h-4 w-4" />
                     </button>
-                  ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {trayEntries.length > 0 && (
+          <div className="space-y-3 border-t border-white/10 bg-black/30 px-6 py-5 text-xs">
+            <div className="flex justify-between text-white/60">
+              <span>{isAr ? "المجموع الفرعي" : "Subtotal"}</span>
+              <span className="font-mono">{bill.subtotal} EGP</span>
+            </div>
+            <div className="flex justify-between text-white/60">
+              <span>{isAr ? "الخدمة (12%)" : "Service Charge (12%)"}</span>
+              <span className="font-mono">{bill.serviceCharge} EGP</span>
+            </div>
+            <div className="flex justify-between text-white/60">
+              <span>{isAr ? "ضريبة القيمة المضافة (14%)" : "VAT (14%)"}</span>
+              <span className="font-mono">{bill.vat} EGP</span>
+            </div>
+
+            <div className="flex items-baseline justify-between border-t border-white/10 pt-3">
+              <span className="font-semibold uppercase tracking-widest text-white/80">
+                {isAr ? "الإجمالي التقديري" : "Estimated Total"}
+              </span>
+              <span className="font-mono text-xl font-bold text-[#dfbe8d]">
+                {bill.estimatedTotal} EGP
+              </span>
+            </div>
+
+            {/* Split Between Guests */}
+            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+              <span className="text-white/65">
+                {isAr ? "تقسيم على" : "Split between"}{" "}
+                <strong className="text-white">{splitBy}</strong>
+              </span>
+              <div className="flex items-center gap-3">
+                <span className="font-mono font-bold text-[#dfbe8d]">
+                  {perPerson} EGP / {isAr ? "فرد" : "guest"}
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setSplitBy((n) => Math.max(1, n - 1))}
+                    className="rounded-md border border-white/15 px-1.5 py-0.5 hover:bg-white/10"
+                  >
+                    -
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSplitBy((n) => Math.min(12, n + 1))}
+                    className="rounded-md border border-white/15 px-1.5 py-0.5 hover:bg-white/10"
+                  >
+                    +
+                  </button>
                 </div>
               </div>
             </div>
-          </div>,
-          document.body
+
+            <a
+              href={buildTrayWhatsAppHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cavo-btn-primary mt-2 flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-xs font-extrabold uppercase tracking-[0.18em]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>{isAr ? "شارك الاختيارات عبر واتساب" : "Share Selection on WhatsApp"}</span>
+            </a>
+          </div>
         )}
+      </aside>
     </div>
   );
 }

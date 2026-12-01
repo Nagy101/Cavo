@@ -1,41 +1,21 @@
 import Link from "next/link";
-import "./globals.css";
 
 export default function RootNotFound() {
   return (
-    <html lang="en" dir="ltr" translate="no" className="notranslate">
-      <head>
-        <meta name="google" content="notranslate" />
-        <title>404 | CAVO Island</title>
-      </head>
-      <body className="bg-[var(--cavo-pearl)] text-[var(--cavo-ink)] antialiased">
-        <main className="flex min-h-screen items-center justify-center px-4 py-16 text-center">
-          <div className="max-w-lg rounded-[28px] border border-[var(--cavo-gold)]/45 bg-[#f8f6f2] p-8 shadow-xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--cavo-gold-deep)]">
-              404 · CAVO ISLAND
-            </p>
-            <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">
-              Page not found
-            </h1>
-            <p className="mt-2 text-sm text-[var(--cavo-smoke)]" dir="rtl">
-              الصفحة غير موجودة. يمكنك العودة إلى الصفحة الرئيسية.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/en"
-                className="cavo-btn-gold rounded-full px-6 py-2.5 text-xs font-semibold"
-              >
-                English Home
-              </Link>
-              <Link
-                href="/ar"
-                className="cavo-btn-pearl rounded-full px-6 py-2.5 text-xs font-semibold"
-              >
-                الصفحة الرئيسية
-              </Link>
-            </div>
-          </div>
-        </main>
+    <html lang="en" className="dark">
+      <body className="flex min-h-screen flex-col items-center justify-center bg-[#0e0b09] px-6 text-center text-[#f5efe6]">
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#dfbe8d]">
+          404 · CAVO ISLAND
+        </p>
+        <h1 className="mt-3 font-serif text-5xl italic text-white">
+          Page Not Found.
+        </h1>
+        <Link
+          href="/en"
+          className="mt-8 inline-flex h-11 items-center rounded-full bg-[#dfbe8d] px-7 text-xs font-extrabold uppercase tracking-[0.18em] text-[#140e0a]"
+        >
+          Return to CAVO
+        </Link>
       </body>
     </html>
   );

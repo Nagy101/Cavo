@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock, Mail, MapPin, Phone, Sparkles } from "lucide-react";
-import { BrandMark } from "@/components/BrandMark";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { FooterLocaleSwitch } from "@/components/FooterLocaleSwitch";
 import { navCopy } from "@/data/copy";
 import { siteConfig } from "@/data/site";
@@ -12,26 +11,34 @@ export function Footer({ locale }: { locale: Locale }) {
   const nav = navCopy[locale];
 
   return (
-    <footer className="relative overflow-hidden border-t border-[var(--cavo-border)] bg-gradient-to-b from-[#ebe5dc] via-[#e4ddd2] to-[#dcd3c6] text-[var(--cavo-ink)]">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-24 sm:px-6 sm:pt-16 lg:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand & Heritage */}
-          <div className="space-y-5 lg:col-span-4">
-            <Link href={localePath(locale)} className="inline-block">
-              <BrandMark locale={locale} tone="dark" />
-            </Link>
-            <p className="text-sm font-medium leading-relaxed text-[var(--cavo-ink)]">
-              {siteConfig.tagline[locale]}
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0806] text-[#f5efe6]">
+      <div className="mx-auto max-w-7xl px-6 pt-20 pb-8 md:px-10">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 md:grid-cols-12">
+          {/* Column 1: Flagship Location */}
+          <div className="space-y-4 md:col-span-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
+              {isAr ? "الموقع والمواعيد" : "Flagship Destination"}
             </p>
-            <p className="text-xs leading-relaxed text-[var(--cavo-smoke)]">
-              {siteConfig.landmarkNote[locale]}
+            <p className="font-display text-2xl italic leading-snug text-white sm:text-3xl">
+              {siteConfig.address[locale]}
             </p>
-            <div className="flex flex-wrap gap-2 pt-2">
+            <p className="text-sm text-white/55">{siteConfig.hours[locale]}</p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={siteConfig.mapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#dfbe8d] transition hover:text-white"
+              >
+                <span>{isAr ? "خرائط جوجل" : "Google Maps"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <span className="text-white/20">·</span>
               <a
                 href={siteConfig.socials.instagramMain}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[var(--cavo-border)] bg-[#f6f3ee] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--cavo-gold-deep)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--cavo-gold)] hover:bg-[var(--cavo-gold)] hover:text-white"
+                className="text-xs text-white/60 transition hover:text-[#dfbe8d]"
               >
                 @cavoisland
               </a>
@@ -39,7 +46,7 @@ export function Footer({ locale }: { locale: Locale }) {
                 href={siteConfig.socials.instagramYachts}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[var(--cavo-border)] bg-[#f6f3ee] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--cavo-gold-deep)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--cavo-gold)] hover:bg-[var(--cavo-gold)] hover:text-white"
+                className="text-xs text-white/60 transition hover:text-[#dfbe8d]"
               >
                 @yachtsbycavo
               </a>
@@ -47,78 +54,47 @@ export function Footer({ locale }: { locale: Locale }) {
                 href={siteConfig.socials.instagramElite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[var(--cavo-border)] bg-[#f6f3ee] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--cavo-gold-deep)] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--cavo-gold)] hover:bg-[var(--cavo-gold)] hover:text-white"
+                className="text-xs text-white/60 transition hover:text-[#dfbe8d]"
               >
                 @cavoelite
               </a>
             </div>
           </div>
 
-          {/* Navigation & Venues */}
-          <div className="grid grid-cols-2 gap-6 lg:col-span-4">
+          {/* Column 2: Explore & Venues */}
+          <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <div>
-              <h3
-                className={`mb-4 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-gold-deep)] ${
-                  isAr ? "" : "uppercase tracking-[0.22em]"
-                }`}
-              >
-                <Sparkles className="h-3 w-3 text-[var(--cavo-gold)]" />
-                <span>{isAr ? "روابط سريعة" : "Explore"}</span>
-              </h3>
-              <ul className="space-y-2.5 text-sm text-[var(--cavo-smoke)]">
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
+                {isAr ? "استكشف" : "Explore"}
+              </p>
+              <ul className="space-y-2.5 text-sm text-white/65">
                 <li>
-                  <Link
-                    href={localePath(locale)}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
-                    {nav.home}
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={localePath(locale, "experiences")}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
+                  <Link href={localePath(locale, "experiences")} className="transition hover:text-white">
                     {nav.experiences}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href={localePath(locale, "menu")}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
+                  <Link href={localePath(locale, "menu")} className="transition hover:text-white">
                     {nav.menu}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href={localePath(locale, "private-events")}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
+                  <Link href={localePath(locale, "private-events")} className="transition hover:text-white">
                     {nav.privateEvents}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href={localePath(locale, "gallery")}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
+                  <Link href={localePath(locale, "gallery")} className="transition hover:text-white">
                     {nav.gallery}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href={localePath(locale, "contact")}
-                    className="transition hover:text-[var(--cavo-gold-deep)]"
-                  >
+                  <Link href={localePath(locale, "contact")} className="transition hover:text-white">
                     {nav.contact}
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href={localePath(locale, "book")}
-                    className="font-semibold text-[var(--cavo-gold-deep)] hover:underline"
-                  >
+                  <Link href={localePath(locale, "book")} className="font-semibold text-[#dfbe8d] hover:underline">
                     {nav.reserve}
                   </Link>
                 </li>
@@ -126,112 +102,74 @@ export function Footer({ locale }: { locale: Locale }) {
             </div>
 
             <div>
-              <h3
-                className={`mb-4 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-gold-deep)] ${
-                  isAr ? "" : "uppercase tracking-[0.22em]"
-                }`}
-              >
-                <Sparkles className="h-3 w-3 text-[var(--cavo-gold)]" />
-                <span>{isAr ? "التجارب الأربع" : "Four Experiences"}</span>
-              </h3>
-              <ul className="space-y-2.5 text-sm text-[var(--cavo-smoke)]">
-                {venues.map((venue) => (
-                  <li key={venue.slug}>
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
+                {isAr ? "الوجهات" : "Four Venues"}
+              </p>
+              <ul className="space-y-2.5 text-sm text-white/65">
+                {venues.map((v) => (
+                  <li key={v.slug}>
                     <Link
-                      href={localePath(locale, `experiences/${venue.slug}`)}
-                      className="group inline-flex items-center gap-2 transition hover:text-[var(--cavo-gold-deep)]"
+                      href={localePath(locale, `experiences/${v.slug}`)}
+                      className="transition hover:text-white"
                     >
-                      <span className="rounded-full bg-[#f6f3ee] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--cavo-gold-deep)] transition group-hover:bg-[var(--cavo-gold)] group-hover:text-white">
-                        {venue.number}
-                      </span>
-                      <span>{venue.name[locale]}</span>
+                      {v.name[locale]}
                     </Link>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-6 border-t border-[var(--cavo-border)] pt-4">
+              <div className="mt-5">
                 <FooterLocaleSwitch locale={locale} label={nav.switchLabel} />
               </div>
             </div>
           </div>
 
-          {/* Direct Contact */}
-          <div className="space-y-4 lg:col-span-4">
-            <h3
-              className={`mb-4 inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-gold-deep)] ${
-                isAr ? "" : "uppercase tracking-[0.22em]"
-              }`}
-            >
-              <Sparkles className="h-3 w-3 text-[var(--cavo-gold)]" />
-              <span>{isAr ? "الموقع والتواصل المباشر" : "Arrival & Contact"}</span>
-            </h3>
-
-            <div className="space-y-3 text-sm text-[var(--cavo-smoke)]">
-              <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cavo-gold-deep)]" />
-                <span className="font-medium text-[var(--cavo-ink)]">
-                  {siteConfig.address[locale]}
-                </span>
-              </p>
-              <p className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--cavo-gold-deep)]" />
-                <span>{siteConfig.hours[locale]}</span>
-              </p>
-              <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[var(--cavo-gold-deep)]" />
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="hover:text-[var(--cavo-gold-deep)] hover:underline"
-                >
-                  {siteConfig.email}
-                </a>
-              </p>
-            </div>
-
-            <div className="space-y-2 rounded-2xl border border-[var(--cavo-border)] bg-[#f6f3ee] p-4 text-xs shadow-sm">
+          {/* Column 3: Direct Concierge Lines */}
+          <div className="space-y-3 md:col-span-4">
+            <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
+              {isAr ? "الاستقبال المباشر" : "Direct Concierge"}
+            </p>
+            <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-1">
               {siteConfig.contactLines.map((line) => (
                 <div
                   key={line.id}
-                  className="flex items-center justify-between gap-2 border-b border-[var(--cavo-border)]/60 pb-2 last:border-b-0 last:pb-0"
+                  className="flex items-center justify-between gap-3 py-3 text-xs"
                 >
-                  <span className="font-medium text-[var(--cavo-smoke)]">
-                    {line.label[locale]}
-                  </span>
+                  <span className="text-white/65">{line.label[locale]}</span>
                   <a
                     href={line.telHref}
                     dir="ltr"
-                    className="inline-flex items-center gap-1 font-mono font-bold text-[var(--cavo-gold-deep)] transition hover:text-[var(--cavo-terracotta)] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#dfbe8d] transition hover:text-white"
                   >
-                    <Phone className="h-3 w-3 text-[var(--cavo-gold)]" />
+                    <Phone className="h-3 w-3" />
                     {line.phoneDisplay}
                   </a>
                 </div>
               ))}
             </div>
-
-            <a
-              href={siteConfig.mapsDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 text-xs font-bold text-[var(--cavo-gold-deep)] hover:underline"
-            >
-              <span>
-                {isAr
-                  ? "افتح الموقع على خرائط جوجل"
-                  : "Open in Google Maps"}
-              </span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            <p className="pt-1 text-[11px] text-white/40">
+              {siteConfig.taxNotice[locale]}
+            </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-[var(--cavo-border)] pt-8 text-xs text-[var(--cavo-smoke)] md:flex-row md:items-center md:justify-between">
-          <p>{siteConfig.taxNotice[locale]}</p>
-          <p className="font-medium text-[var(--cavo-ink)]">
+        {/* Bottom Copyright & Giant Architectural Wordmark */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-white/40">
+          <span>
             © {new Date().getFullYear()} {siteConfig.brandName[locale]}.{" "}
             {isAr ? "جميع الحقوق محفوظة." : "All rights reserved."}
-          </p>
+          </span>
+          <a href={`mailto:${siteConfig.email}`} className="transition hover:text-white/80">
+            {siteConfig.email}
+          </a>
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="mt-6 select-none overflow-hidden text-center leading-none"
+        >
+          <span className="font-watermark block text-[26vw] leading-[0.8] tracking-[-0.02em] text-[#dfbe8d]/[0.08]">
+            CAVO
+          </span>
         </div>
       </div>
     </footer>

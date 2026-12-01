@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Amiri,
+  Anton,
   Cairo,
   Cormorant_Garamond,
   Plus_Jakarta_Sans,
@@ -8,21 +9,25 @@ import {
 import { notFound } from "next/navigation";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { CavoWelcomeIntro } from "@/components/CavoWelcomeIntro";
-import { FloatingReserveButton } from "@/components/FloatingReserveButton";
 import { Footer } from "@/components/Footer";
 import { LocaleDocumentSync } from "@/components/LocaleDocumentSync";
 import { Navbar } from "@/components/Navbar";
-import { PageMotion } from "@/components/PageMotion";
 import { getSiteBaseUrl, siteConfig } from "@/data/site";
 import { getDirection, isValidLocale, locales, type Locale } from "@/lib/i18n";
-import { WELCOME_PHOTO, WELCOME_SEEN_KEY } from "@/lib/intro";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-anton",
   display: "swap",
 });
 
@@ -49,10 +54,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f3ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#1c150f" },
-  ],
+  themeColor: "#0e0b09",
   width: "device-width",
   initialScale: 1,
 };
@@ -63,14 +65,14 @@ export function generateStaticParams() {
 
 const metaCopy: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: "CAVO Island | Cairo, From a Different Point of View",
+    title: "CAVO Island | Four Nile Venues in Zamalek, Cairo",
     description:
-      "Four Nile venues aboard Nile City Boat, Zamalek: Main Restaurant, Boat, Private Yacht (Yachts by Cavo), and CAVO Elite. Daily 8 AM – 4 AM.",
+      "Four Nile venues aboard Nile City Boat, Zamalek: Main Restaurant, The Boat, Yachts by Cavo, and CAVO Elite. Open daily 8:00 AM – 4:00 AM.",
   },
   ar: {
-    title: "كافو آيلاند | مطعم ولاونج ويخوت على النيل في الزمالك",
+    title: "كافو آيلاند | أربع تجارب على النيل في الزمالك",
     description:
-      "أربع تجارب على مركب نايل سيتي بالزمالك: المطعم الرئيسي، المركب المفتوح، اليخت الخاص، وكافو إيليت. نستقبلكم يومياً من 8 صباحاً حتى 4 فجراً.",
+      "أربع تجارب على مركب نايل سيتي بالزمالك: المطعم الرئيسي، المركب المفتوح، اليخت الخاص، وكافو إيليت. يومياً من 8 صباحاً حتى 4 فجراً.",
   },
 };
 
@@ -80,11 +82,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-
-  if (!isValidLocale(locale)) {
-    return {};
-  }
-
+  if (!isValidLocale(locale)) return {};
   const copy = metaCopy[locale];
 
   return {
@@ -94,15 +92,10 @@ export async function generateMetadata({
       template: locale === "ar" ? "%s | كافو آيلاند" : "%s | CAVO Island",
     },
     description: copy.description,
-    other: {
-      google: "notranslate",
-    },
+    other: { google: "notranslate" },
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        en: "/en",
-        ar: "/ar",
-      },
+      languages: { en: "/en", ar: "/ar" },
     },
     openGraph: {
       type: "website",
@@ -115,10 +108,7 @@ export async function generateMetadata({
           url: "/media/brand/og-cavo-island.jpg",
           width: 1200,
           height: 630,
-          alt:
-            locale === "ar"
-              ? "كافو آيلاند — مركب نايل سيتي، الزمالك، القاهرة"
-              : "CAVO Island — Nile City Boat, Zamalek, Cairo",
+          alt: "CAVO Island — Nile City Boat, Zamalek, Cairo",
         },
       ],
     },
@@ -139,22 +129,18 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }>) {
   const { locale } = await params;
-
-  if (!isValidLocale(locale)) {
-    notFound();
-  }
+  if (!isValidLocale(locale)) notFound();
 
   const dir = getDirection(locale);
   const baseUrl = getSiteBaseUrl();
 
   const fontVars = [
     cormorant.variable,
+    anton.variable,
     jakarta.variable,
     amiri.variable,
     cairo.variable,
   ].join(" ");
-
-  const introBootScript = `(function(){try{var p=location.pathname.replace(/\\/+$/,"");if((p==="/ar"||p==="/en")&&!sessionStorage.getItem(${JSON.stringify(WELCOME_SEEN_KEY)})){document.documentElement.dataset.cavoIntro="pending";setTimeout(function(){if(document.documentElement.dataset.cavoIntro==="pending"){delete document.documentElement.dataset.cavoIntro;}},2600);}}catch(e){}})();`;
 
   const structuredGraph = {
     "@context": "https://schema.org",
@@ -216,21 +202,14 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       translate="no"
-      className={`${fontVars} notranslate`}
+      className={`${fontVars} notranslate dark`}
       suppressHydrationWarning
     >
       <head>
         <meta name="google" content="notranslate" />
-        <link
-          rel="preload"
-          as="image"
-          href={WELCOME_PHOTO}
-          fetchPriority="high"
-        />
-        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
       <body
-        className={`bg-[var(--cavo-pearl)] text-[var(--cavo-ink)] antialiased ${
+        className={`bg-[#0e0b09] text-[#f5efe6] antialiased selection:bg-[#dfbe8d]/30 selection:text-white ${
           locale === "ar" ? "font-ar" : "font-en"
         }`}
       >
@@ -241,16 +220,13 @@ export default async function LocaleLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredGraph) }}
           />
-          <CavoWelcomeIntro locale={locale} />
-          <Navbar locale={locale} />
           <a href="#main-content" className="cavo-skip-link">
             {locale === "ar" ? "الانتقال إلى المحتوى" : "Skip to content"}
           </a>
-          <main id="main-content">
-            <PageMotion>{children}</PageMotion>
-          </main>
+          <Navbar locale={locale} />
+          <CavoWelcomeIntro locale={locale} />
+          <main id="main-content">{children}</main>
           <Footer locale={locale} />
-          <FloatingReserveButton locale={locale} />
         </div>
       </body>
     </html>

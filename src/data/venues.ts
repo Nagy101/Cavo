@@ -279,7 +279,7 @@ export const venues: VenueData[] = [
       en: "Yachts by Cavo brings CAVO's hospitality out onto the water aboard a dedicated Nile cruiser featuring curved leather lounge booths, full onboard table service, and panoramic skyline views toward Cairo Tower. Because guest counts, sailing durations, and menu spreads vary by celebration, every charter is arranged directly with our dedicated Yachts by Cavo reservations line (+20 128 666 6482).",
       ar: "مع يخوت كافو تعيش ضيافة كافو بالكامل أثناء الإبحار في النيل، بجلسات جلدية مريحة، سفرة طعام ومشروبات كاملة على اليخت، وإطلالة مباشرة على برج القاهرة. وبما أن كل رحلة لها عدد ضيوف ومدة وتجهيزات مختلفة، ننسّق معك كل التفاصيل مباشرة عبر خط يخوت كافو (+20 128 666 6482).",
     },
-    heroImage: "/media/venues/private-yacht/yacht-night-dinner.jpg",
+    heroImage: "/media/venues/private-yacht/yacht-exterior.jpg",
     cardImage: "/media/venues/private-yacht/yacht-exterior.jpg",
     gallery: [
       {

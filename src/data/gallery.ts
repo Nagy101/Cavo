@@ -128,9 +128,9 @@ export const galleryItems: GalleryItem[] = [
     category: "moments",
     mediaType: "image",
     src: "/media/venues/private-yacht/yacht-night-dinner.jpg",
-    venueTag: { en: "Private Yacht", ar: "اليخت الخاص" },
+    venueTag: { en: "Private Yacht · Night", ar: "اليخت الخاص · ليلاً" },
     title: {
-      en: "Yachts by Cavo Facing Cairo Tower",
+      en: "Evening Dinner Aboard Yachts by Cavo",
       ar: "عشاء مسائي على اليخت",
     },
     caption: {
@@ -143,10 +143,10 @@ export const galleryItems: GalleryItem[] = [
     category: "place",
     mediaType: "video",
     src: "/media/video/cavo-intro-sunset.mp4",
-    poster: "/media/hero/boat-nile-sunset.jpg",
-    venueTag: { en: "Nile City Boat · Sunset Video", ar: "مركب نايل سيتي · فيديو الغروب" },
+    poster: "/media/hero/boat-nile-day.jpg",
+    venueTag: { en: "Nile City Boat · Sunset Film", ar: "مركب نايل سيتي · فيديو الغروب" },
     title: {
-      en: "Golden Hour Facing Cairo Tower",
+      en: "Sunset Reflections Along the Nile",
       ar: "النيل وقت الغروب من كافو",
     },
     caption: {

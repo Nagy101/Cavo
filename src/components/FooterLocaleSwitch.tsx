@@ -1,6 +1,3 @@
-"use client";
-
-import { Globe } from "lucide-react";
 import { LocaleSwitchButton } from "@/components/LocaleSwitchButton";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,12 +12,13 @@ export function FooterLocaleSwitch({
     <LocaleSwitchButton
       locale={locale}
       ariaLabel={
-        locale === "ar" ? "Switch website language to English" : "التبديل إلى اللغة العربية"
+        locale === "ar"
+          ? "Switch website language to English"
+          : "التبديل إلى اللغة العربية"
       }
-      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--cavo-border)] bg-[#f6f3ee] px-4 py-1.5 text-xs font-semibold text-[var(--cavo-gold-deep)] transition hover:border-[var(--cavo-gold)]"
+      className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white/80 transition hover:border-[#dfbe8d]/50 hover:text-white"
     >
-      <Globe className="h-3.5 w-3.5 text-[var(--cavo-gold)]" />
-      <span>{label}</span>
+      {label}
     </LocaleSwitchButton>
   );
 }
