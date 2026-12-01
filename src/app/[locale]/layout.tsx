@@ -12,6 +12,7 @@ import { CavoWelcomeIntro } from "@/components/CavoWelcomeIntro";
 import { Footer } from "@/components/Footer";
 import { LocaleDocumentSync } from "@/components/LocaleDocumentSync";
 import { Navbar } from "@/components/Navbar";
+import { ReservationOverlay } from "@/components/ReservationOverlay";
 import { getSiteBaseUrl, siteConfig } from "@/data/site";
 import { getDirection, isValidLocale, locales, type Locale } from "@/lib/i18n";
 import "../globals.css";
@@ -54,7 +55,7 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export const viewport: Viewport = {
-  themeColor: "#0e0b09",
+  themeColor: "#F5F1E8",
   width: "device-width",
   initialScale: 1,
 };
@@ -105,18 +106,12 @@ export async function generateMetadata({
       siteName: locale === "ar" ? "كافو آيلاند" : "CAVO Island",
       images: [
         {
-          url: "/media/brand/og-cavo-island.jpg",
-          width: 1200,
-          height: 630,
+          url: "/media/real/nile-panorama-hd.jpg",
+          width: 1600,
+          height: 900,
           alt: "CAVO Island — Nile City Boat, Zamalek, Cairo",
         },
       ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: copy.title,
-      description: copy.description,
-      images: ["/media/brand/og-cavo-island.jpg"],
     },
   };
 }
@@ -166,7 +161,7 @@ export default async function LocaleLayout({
         name: "CAVO Island",
         parentOrganization: { "@id": `${baseUrl}/#organization` },
         url: `${baseUrl}/${locale}`,
-        image: `${baseUrl}/media/brand/og-cavo-island.jpg`,
+        image: `${baseUrl}/media/real/nile-panorama-hd.jpg`,
         telephone: "+201286666483",
         email: siteConfig.email,
         servesCuisine: ["Egyptian", "Mediterranean", "International", "Grill"],
@@ -202,14 +197,14 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       translate="no"
-      className={`${fontVars} notranslate dark`}
+      className={`${fontVars} notranslate`}
       suppressHydrationWarning
     >
       <head>
         <meta name="google" content="notranslate" />
       </head>
       <body
-        className={`bg-[#0e0b09] text-[#f5efe6] antialiased selection:bg-[#dfbe8d]/30 selection:text-white ${
+        className={`bg-[#F5F1E8] text-[#151920] antialiased selection:bg-[#6B4E34]/20 selection:text-[#151920] ${
           locale === "ar" ? "font-ar" : "font-en"
         }`}
       >
@@ -224,6 +219,7 @@ export default async function LocaleLayout({
             {locale === "ar" ? "الانتقال إلى المحتوى" : "Skip to content"}
           </a>
           <Navbar locale={locale} />
+          <ReservationOverlay locale={locale} />
           <CavoWelcomeIntro locale={locale} />
           <main id="main-content">{children}</main>
           <Footer locale={locale} />

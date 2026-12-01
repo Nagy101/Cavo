@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 
-const MOBILE_VIDEO_SRC = "/media/video/cavo-official-intro-mobile.mp4";
-const DESKTOP_VIDEO_SRC = "/media/video/cavo-official-intro.mp4";
-const MOBILE_POSTER_SRC = "/media/video/cavo-official-poster-mobile.jpg";
-const DESKTOP_POSTER_SRC = "/media/video/cavo-official-poster.jpg";
+// Single seamless unsplit real CAVO Island film for the on-demand Film Lightbox
+const OFFICIAL_FILM_SRC = "/media/video/cavo-official-intro-mobile.mp4";
+const OFFICIAL_FILM_POSTER = "/media/video/cavo-official-poster-mobile.jpg";
 
 export function triggerCavoIntroReplay() {
   if (typeof window !== "undefined") {
@@ -31,7 +30,7 @@ export function WatchIntroFilmButton({
         "cavo-btn-ghost inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em]"
       }
     >
-      <Play className="h-3.5 w-3.5 fill-current text-[#dfbe8d]" />
+      <Play className="h-3.5 w-3.5 fill-current text-[#C7A480]" />
       <span>{locale === "ar" ? "شاهد الفيلم" : "Watch Film"}</span>
     </button>
   );
@@ -62,9 +61,8 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
 
     const video = videoRef.current;
     if (video) {
-      const isMobile = window.matchMedia("(max-width: 767px)").matches;
-      video.src = isMobile ? MOBILE_VIDEO_SRC : DESKTOP_VIDEO_SRC;
-      video.poster = isMobile ? MOBILE_POSTER_SRC : DESKTOP_POSTER_SRC;
+      video.src = OFFICIAL_FILM_SRC;
+      video.poster = OFFICIAL_FILM_POSTER;
       video.load();
       video.play().catch(() => {});
     }
@@ -90,15 +88,15 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#151920]/94 p-4 backdrop-blur-xl sm:p-8"
     >
-      <div className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#120d0a] p-3 shadow-2xl sm:p-5">
-        <div className="mb-3 flex items-center justify-between px-2">
+      <div className="cavo-wave-dark relative w-full max-w-md border border-[#F5F1E8]/15 p-4 shadow-2xl sm:p-5">
+        <div className="mb-4 flex items-center justify-between px-1">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#dfbe8d]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#C7A480]">
               CAVO ISLAND · ZAMALEK
             </p>
-            <h2 className="font-display text-xl italic text-white sm:text-2xl">
+            <h2 className="font-display text-2xl font-normal italic text-[#F5F1E8]">
               {isAr ? "جولة داخل كافو على النيل" : "A Moment on the Nile"}
             </h2>
           </div>
@@ -106,20 +104,20 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label={isAr ? "إغلاق" : "Close film"}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:bg-white/15 hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F1E8]/20 text-[#F5F1E8]/80 transition hover:border-[#C7A480] hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mx-auto aspect-[9/16] max-h-[76svh] w-full max-w-[380px] overflow-hidden rounded-2xl bg-black sm:aspect-video sm:max-h-[74vh] sm:max-w-none">
+        <div className="mx-auto aspect-[9/16] max-h-[75svh] w-full overflow-hidden bg-black">
           <video
             ref={videoRef}
             autoPlay
             muted
             playsInline
             controls
-            className="h-full w-full object-contain"
+            className="h-full w-full object-cover"
           />
         </div>
       </div>

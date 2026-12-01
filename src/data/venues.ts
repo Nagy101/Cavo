@@ -30,7 +30,7 @@ export const venues: VenueData[] = [
       ar: "القاعة الرئيسية لكافو آيلاند على مركب نايل سيتي بالزمالك. ديكور دافئ يجمع بين الأخشاب الطبيعية والزرع والجلسات المريحة المطلة على النيل، لنستقبلك من فطار الثامنة صباحاً مروراً بالغداء والقهوة وحتى سهرات الموسيقى الحية ومشاهدة المباريات الكبرى.",
     },
     heroImage: "/media/hero/main-evening.jpg",
-    cardImage: "/media/hero/main-day.jpg",
+    cardImage: "/media/real/nile-panorama-hd.jpg",
     gallery: [
       {
         src: "/media/hero/main-day.jpg",
@@ -161,42 +161,35 @@ export const venues: VenueData[] = [
       en: "CAVO's Boat experience seats guests right along the open-air riverside deck in Zamalek. By afternoon, sunlight reflects off passing Nile boats alongside cold mocktails and coffees; after sunset, timber deck lanterns glow against Cairo's night skyline for an unhurried outdoor gathering directly on the water.",
       ar: "تجربة المركب في كافو تمنحك جلسة مفتوحة على النيل مباشرة في الزمالك. وقت العصر والغروب تستمتع بالهواء الطلق والقهوة والمشروبات الباردة أمام المراكب المارة، وبعد الليل تتحول الجلسة إلى سهرة رايقة وسط أضواء القاهرة على المياه.",
     },
-    heroImage: "/media/hero/boat-nile-sunset.jpg",
-    cardImage: "/media/hero/boat-nile-night.jpg",
+    heroImage: "/media/real/boat-terrace-hd.jpg",
+    cardImage: "/media/real/boat-terrace-hd.jpg",
     gallery: [
       {
-        src: "/media/hero/boat-nile-sunset.jpg",
+        src: "/media/real/boat-terrace-hd.jpg",
         alt: {
-          en: "Nile City Boat illuminated at golden hour facing Cairo Tower",
-          ar: "مركب نايل سيتي وقت الغروب أمام برج القاهرة",
+          en: "Open-air riverside dining terrace at CAVO Boat overlooking the Nile",
+          ar: "تراس مركب كافو المفتوح مباشرة على النيل في الزمالك",
         },
       },
       {
-        src: "/media/hero/boat-nile-night.jpg",
+        src: "/media/real/boat-arch-hd.jpg",
         alt: {
-          en: "CAVO Boat glowing along the Zamalek Nile waterfront at night",
-          ar: "أجواء مركب كافو ليلاً على نيل الزمالك",
+          en: "Iconic floral CAVO butterfly archway overlooking the Zamalek Nile",
+          ar: "مدخل كافو المزين بالزهور وإطلالة النيل في الزمالك",
         },
       },
       {
-        src: "/media/hero/boat-nile-day.jpg",
+        src: "/media/real/boat-lounge-hd.jpg",
         alt: {
-          en: "Sunlit open-air Nile City Boat deck with passing feluccas",
-          ar: "سطح المركب المفتوح بالنهار على النيل",
+          en: "Glass-roof timber lounge and curved seating inside CAVO Boat",
+          ar: "القاعة الزجاجية وجلسات المركب على النيل",
         },
       },
       {
-        src: "/media/venues/boat/nile-terrace-day.jpg",
+        src: "/media/real/live-night-pergola-hd.jpg",
         alt: {
-          en: "Daytime open-air Nile terrace at Zamalek",
-          ar: "تراس المركب المفتوح بالنهار في الزمالك",
-        },
-      },
-      {
-        src: "/media/venues/boat/boat-lounge-sofas.jpg",
-        alt: {
-          en: "Sofa seating along the riverboat deck",
-          ar: "جلسات الكنب المريحة على سطح المركب",
+          en: "Warm evening gathering under the rattan pergola on the Nile",
+          ar: "أجواء السهر المسائية تحت برجولة كافو على النيل",
         },
       },
     ],
@@ -279,42 +272,28 @@ export const venues: VenueData[] = [
       en: "Yachts by Cavo brings CAVO's hospitality out onto the water aboard a dedicated Nile cruiser featuring curved leather lounge booths, full onboard table service, and panoramic skyline views toward Cairo Tower. Because guest counts, sailing durations, and menu spreads vary by celebration, every charter is arranged directly with our dedicated Yachts by Cavo reservations line (+20 128 666 6482).",
       ar: "مع يخوت كافو تعيش ضيافة كافو بالكامل أثناء الإبحار في النيل، بجلسات جلدية مريحة، سفرة طعام ومشروبات كاملة على اليخت، وإطلالة مباشرة على برج القاهرة. وبما أن كل رحلة لها عدد ضيوف ومدة وتجهيزات مختلفة، ننسّق معك كل التفاصيل مباشرة عبر خط يخوت كافو (+20 128 666 6482).",
     },
-    heroImage: "/media/venues/private-yacht/yacht-exterior.jpg",
-    cardImage: "/media/venues/private-yacht/yacht-exterior.jpg",
+    heroImage: "/media/real/yacht-day-hd.jpg",
+    cardImage: "/media/real/yacht-day-hd.jpg",
     gallery: [
       {
-        src: "/media/venues/private-yacht/yacht-exterior.jpg",
+        src: "/media/real/yacht-day-hd.jpg",
         alt: {
-          en: "Yachts by Cavo cruiser on the Nile in Cairo",
-          ar: "يخت كافو الخاص على النيل في القاهرة",
+          en: "Yachts by Cavo private cruiser deck on the Nile in Zamalek",
+          ar: "سطح يخت كافو الخاص أثناء الإبحار في النيل",
         },
       },
       {
-        src: "/media/venues/private-yacht/yacht-night-dinner.jpg",
+        src: "/media/real/yacht-night-hd.jpg",
         alt: {
-          en: "Night dining table aboard Yachts by Cavo facing Cairo Tower",
-          ar: "عشاء ليلي على متن اليخت الخاص أمام برج القاهرة",
+          en: "Yachts by Cavo illuminated open deck beside Nile City Boat at night",
+          ar: "يخت كافو الخاص ليلاً بجانب مركب نايل سيتي",
         },
       },
       {
-        src: "/media/venues/private-yacht/yacht-deck-day.jpg",
+        src: "/media/real/nile-breakfast-hd.jpg",
         alt: {
-          en: "Curved tan leather booth & daytime lunch spread on board",
-          ar: "الجلسة الجلدية وسفرة الغداء على اليخت نهاراً",
-        },
-      },
-      {
-        src: "/media/venues/private-yacht/yacht-dining-table.jpg",
-        alt: {
-          en: "Wood-fired pizza, starters, and drinks served aboard Yachts by Cavo",
-          ar: "بيتزا ومقبلات ومشروبات طازجة على متن اليخت",
-        },
-      },
-      {
-        src: "/media/venues/private-yacht/yacht-nile-cruise.jpg",
-        alt: {
-          en: "Daytime cruise view past Cairo Opera & Zamalek waterfront",
-          ar: "جولة نهارية باليخت أمام دار الأوبرا والزمالك",
+          en: "Fresh Egyptian dining spread beside the Nile",
+          ar: "سفرة فطار وغداء طازجة أمام النيل",
         },
       },
     ],
@@ -405,49 +384,35 @@ export const venues: VenueData[] = [
       en: "Designed for guests seeking a quieter, more elevated setting within the CAVO collection at Nile City Boat. From sunlit riverside lunches to dimly lit late-night tables accented with matte-black lamps, cloth napkins, steaks, seafood spreads, and refined music, CAVO Elite operates with its own dedicated guest desk (+20 121 201 1201).",
       ar: "كافو إيليت مخصص لمن يبحث عن هدوء وخصوصية أعلى داخل مركب نايل سيتي. من غداء راقٍ أمام النيل إلى عشاء على أضواء الطاولات الخافتة مع أطباق الستيك والمأكولات البحرية والموسيقى المختارة، وله فريق استقبال وخط حجز مخصص (+20 121 201 1201).",
     },
-    heroImage: "/media/hero/main-evening.jpg",
-    cardImage: "/media/hero/main-evening.jpg",
+    heroImage: "/media/real/elite-service-hd.jpg",
+    cardImage: "/media/real/elite-service-hd.jpg",
     gallery: [
       {
-        src: "/media/venues/elite/elite-night-dinner.jpg",
+        src: "/media/real/elite-service-hd.jpg",
         alt: {
-          en: "CAVO Elite evening dinner table with black lamps overlooking the Nile",
+          en: "CAVO Elite evening candlelit Nile booth with table lamps",
           ar: "عشاء ليلي في كافو إيليت بإضاءة هادئة على النيل",
         },
       },
       {
-        src: "/media/venues/elite/elite-window-feast.jpg",
+        src: "/media/real/elite-lobster-hd.jpg",
         alt: {
-          en: "Upholstered Nile window booth with full CAVO Elite spread",
-          ar: "جلسة بوث مطلة على النيل مع سفرة كافو إيليت",
+          en: "CAVO Elite roasted lobster fine dining table setting",
+          ar: "أطباق العشاء الفاخرة في كافو إيليت",
         },
       },
       {
-        src: "/media/venues/elite/elite-day-lounge.jpg",
+        src: "/media/real/elite-entrance-hd.jpg",
         alt: {
-          en: "From lunch to dinner riverside view inside CAVO Elite",
-          ar: "إطلالة النيل النهارية داخل كافو إيليت",
-        },
-      },
-      {
-        src: "/media/venues/elite/elite-skyline-night.jpg",
-        alt: {
-          en: "Late-night Zamalek skyline from CAVO Elite",
-          ar: "إطلالة الزمالك الليلية من كافو إيليت",
+          en: "Sculpted CAVO relief entrance and backlit wall sign",
+          ar: "مدخل كافو المعماري وشعار كافو المضيء",
         },
       },
       {
         src: "/media/venues/elite/cavo-sign-glow.jpg",
         alt: {
-          en: "Warm backlit CAVO emblem beside signature table service",
-          ar: "شعار كافو المضيء بجانب طاولات العشاء",
-        },
-      },
-      {
-        src: "/media/venues/elite/lounge-bar.webp",
-        alt: {
-          en: "After-dark lounge atmosphere at CAVO",
-          ar: "أجواء اللاونج المسائية في كافو إيليت",
+          en: "Warm backlit CAVO emblem beside tableside charcoal grill",
+          ar: "شعار كافو المضيء بجانب طاولات العشاء والمشويات",
         },
       },
     ],

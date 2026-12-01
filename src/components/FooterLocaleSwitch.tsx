@@ -16,7 +16,7 @@ export function FooterLocaleSwitch({
           ? "Switch website language to English"
           : "التبديل إلى اللغة العربية"
       }
-      className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-white/80 transition hover:border-[#dfbe8d]/50 hover:text-white"
+      className="inline-flex items-center rounded-full border border-[#151920]/20 px-3.5 py-1 text-[11px] font-semibold text-[#151920] transition hover:border-[#6B4E34] hover:text-[#6B4E34]"
     >
       {label}
     </LocaleSwitchButton>

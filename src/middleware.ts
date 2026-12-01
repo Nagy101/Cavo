@@ -23,7 +23,7 @@ function resolveTargetLocale(request: NextRequest): Locale {
 }
 
 export function middleware(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname } = request.nextUrl;
 
   if (
     pathname.startsWith("/_next") ||
@@ -40,7 +40,8 @@ export function middleware(request: NextRequest) {
     const rest = localeMatch[2] || "";
 
     if (rest === "/visit" || rest === "/visit/") {
-      const targetUrl = new URL(`/${routeLocale}/contact${search}`, request.url);
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.pathname = `/${routeLocale}/contact`;
       return NextResponse.redirect(targetUrl, 308);
     }
 
@@ -56,8 +57,9 @@ export function middleware(request: NextRequest) {
       ? UNPREFIXED_LEGACY_MAP[normalizedPath]
       : normalizedPath;
 
-  const destination = `/${locale}${mappedSubPath}${search}`;
-  const response = NextResponse.redirect(new URL(destination, request.url), 307);
+  const redirectUrl = request.nextUrl.clone();
+  redirectUrl.pathname = `/${locale}${mappedSubPath}`;
+  const response = NextResponse.redirect(redirectUrl, 307);
 
   response.headers.set("Vary", "Cookie");
   response.headers.set(
