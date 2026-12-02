@@ -64,7 +64,6 @@ export function Navbar({ locale }: NavbarProps) {
 
   const drawerLinks = [
     { href: localePath(locale), label: copy.home },
-    { href: localePath(locale, "experiences"), label: copy.experiences },
     { href: localePath(locale, "menu"), label: copy.menu },
     { href: localePath(locale, "private-events"), label: copy.privateEvents },
     { href: localePath(locale, "gallery"), label: copy.gallery },

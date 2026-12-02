@@ -9,15 +9,42 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Maximize2,
   MessageCircle,
   Phone,
   X,
 } from "lucide-react";
+import { openCavoReserve } from "@/components/ReservationOverlay";
 import { buildWhatsAppUrl } from "@/data/site";
-import { venues } from "@/data/venues";
+import { privateYachtInquiryFormats, venues, type VenueSlug } from "@/data/venues";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { VenueData } from "@/types/cavo";
 
+const LANDSCAPE_PHOTOS = new Set([
+  "/media/real/nile-panorama-hd.jpg",
+  "/media/hero/main-evening.jpg",
+  "/media/hero/main-day.jpg",
+  "/media/real/boat-arch-hd.jpg",
+  "/media/real/cavo-kofta-hd.jpg",
+]);
+
+function isLandscapePhoto(src: string): boolean {
+  return LANDSCAPE_PHOTOS.has(src);
+}
+
+const OTHER_THUMB: Record<VenueSlug, string> = {
+  "main-restaurant": "/media/real/nile-panorama-hd.jpg",
+  boat: "/media/real/boat-arch-hd.jpg",
+  "private-yacht": "/media/real/yacht-day-hd.jpg",
+  elite: "/media/real/elite-service-hd.jpg",
+};
+
+/**
+ * PAGE 2B — SERENE SUNLIT ALABASTER VENUE EXPERIENCE (/[locale]/experiences/[slug])
+ * - Zero heavy dark-blue header block: breathes cleanly on Sunlit Alabaster (#F5F1E8) with
+ *   6-column White Desert architectural hairlines, Warm Linen (#EFE9DE) museum-matted photo stage,
+ *   interactive seating/charter selector, 1-click 4-venue switcher, and compact architectural dossier.
+ */
 export function VenueDetailClient({
   venue,
   locale,
@@ -26,280 +53,579 @@ export function VenueDetailClient({
   locale: Locale;
 }) {
   const isAr = locale === "ar";
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [photoIdx, setPhotoIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedSeatingId, setSelectedSeatingId] = useState(
+    venue.seatingOptions[0]?.id ?? ""
+  );
+  const [charterIdx, setCharterIdx] = useState(0);
 
+  const photos = venue.gallery;
+  const activePhoto = photos[photoIdx % photos.length] ?? photos[0];
+  const selectedSeating =
+    venue.seatingOptions.find((s) => s.id === selectedSeatingId) ??
+    venue.seatingOptions[0];
   const otherVenues = venues.filter((v) => v.slug !== venue.slug);
+
+  const seatingNote = selectedSeating
+    ? selectedSeating.label[locale]
+    : undefined;
 
   const waHref = buildWhatsAppUrl(
     venue.whatsappDigits,
     isAr
-      ? `مرحباً فريق ${venue.name.ar}، أرغب في حجز طاولة.`
-      : `Hello ${venue.name.en} team, I would like to reserve an experience.`
+      ? `مرحباً فريق ${venue.name.ar}، أرغب في الحجز${seatingNote ? ` (${seatingNote})` : ""}.`
+      : `Hello ${venue.name.en} team, I would like to reserve${seatingNote ? ` — Preference: ${seatingNote}` : ""}.`
   );
 
   useEffect(() => {
-    if (lightboxIdx === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowRight") {
-        setLightboxIdx((i) =>
-          i === null ? null : (i + 1) % venue.gallery.length
-        );
+      if (
+        document.activeElement?.tagName === "INPUT" ||
+        document.activeElement?.tagName === "TEXTAREA"
+      ) {
+        return;
       }
-      if (e.key === "ArrowLeft") {
-        setLightboxIdx((i) =>
-          i === null
-            ? null
-            : (i - 1 + venue.gallery.length) % venue.gallery.length
-        );
+      if (e.key === "Escape" && lightboxOpen) {
+        setLightboxOpen(false);
+      } else if (e.key === "ArrowRight") {
+        setPhotoIdx((i) => (i + 1) % photos.length);
+      } else if (e.key === "ArrowLeft") {
+        setPhotoIdx((i) => (i - 1 + photos.length) % photos.length);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [lightboxIdx, venue.gallery.length]);
+  }, [lightboxOpen, photos.length]);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [lightboxOpen]);
+
+  const activeCharter =
+    privateYachtInquiryFormats[charterIdx] ?? privateYachtInquiryFormats[0];
 
   return (
-    <div className="min-h-screen bg-[#0e0b09] text-[#f5efe6]">
-      {/* Full-Bleed Venue Hero */}
-      <section className="relative flex min-h-[76svh] items-end overflow-hidden px-5 pt-28 pb-14 md:px-10 md:pb-20">
-        <Image
-          src={venue.heroImage}
-          alt={venue.name[locale]}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e0b09] via-[#0e0b09]/55 to-[#0e0b09]/40" />
+    <div className="relative bg-[#F5F1E8] text-[#151920]">
+      {/* Subtle Continuous 6-Column White Desert Hairline Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1680px] grid-cols-6 px-6 md:grid md:px-10 lg:px-14"
+      >
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-full border-s border-[#151920]/[0.055] last:border-e"
+          />
+        ))}
+      </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <Link
-            href={localePath(locale, "experiences")}
-            className="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/70 transition hover:text-[#dfbe8d]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
-            <span>{isAr ? "كل التجارب" : "All Experiences"}</span>
-          </Link>
-
-          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-            {venue.number} · {venue.role[locale]}
-          </p>
-          <h1 className="font-display mt-3 text-5xl font-semibold italic text-white sm:text-7xl">
-            {venue.name[locale]}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            {venue.tagline[locale]}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+      {/* PART 1 — SERENE SUNLIT ALABASTER INTERACTIVE STAGE (ZERO DARK-BLUE HERO!) */}
+      <section className="relative z-10 border-b border-[#151920]/10 pt-24 pb-12 md:pt-28 md:pb-14">
+        <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
+          {/* Top Quiet Navigation & 1-Click 4-Venue Switcher */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#151920]/12 pb-5">
             <Link
-              href={localePath(locale, `book?venue=${venue.slug}`)}
-              className="cavo-btn-primary inline-flex h-12 items-center gap-2 rounded-full px-7 text-xs font-extrabold uppercase tracking-[0.18em]"
+              href={localePath(locale)}
+              className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#6B4E34] transition hover:text-[#151920]"
             >
-              <span>{isAr ? "احجز الآن" : "Reserve This Venue"}</span>
-              <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" />
+              <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
+              <span>{isAr ? "الرئيسية" : "Back to Home"}</span>
             </Link>
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cavo-btn-ghost inline-flex h-12 items-center gap-2 rounded-full px-6 text-xs font-bold uppercase tracking-[0.16em]"
+
+            <nav
+              aria-label={isAr ? "التنقل السريع بين الوجهات" : "Quick switch venue"}
+              className="flex flex-wrap items-center gap-5"
             >
-              <MessageCircle className="h-4 w-4 text-[#dfbe8d]" />
-              <span>{isAr ? "واتساب الاستقبال" : "WhatsApp Desk"}</span>
-            </a>
-            <a
-              href={`tel:${venue.phoneDisplay.replace(/\s+/g, "")}`}
-              dir="ltr"
-              className="cavo-btn-ghost inline-flex h-12 items-center gap-2 rounded-full px-5 font-mono text-xs font-semibold text-[#dfbe8d]"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              <span>{venue.phoneDisplay}</span>
-            </a>
+              {venues.map((v) => {
+                const current = v.slug === venue.slug;
+                return (
+                  <Link
+                    key={v.slug}
+                    href={localePath(locale, `experiences/${v.slug}`)}
+                    className={`relative pb-1 text-xs font-semibold transition ${
+                      current
+                        ? "text-[#151920]"
+                        : "text-[#5A616D] hover:text-[#6B4E34]"
+                    }`}
+                  >
+                    <span className="me-1.5 font-mono text-[10px] text-[#6B4E34]">
+                      {v.number}
+                    </span>
+                    <span className="font-display text-base italic">
+                      {v.name[locale]}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-0 h-[1.5px] bg-[#6B4E34] transition-transform duration-300 ${
+                        current ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Main 12-Col Sunlit Editorial Stage */}
+          <div className="mt-9 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            {/* LEFT 5 COLS: CALM ALABASTER TYPOGRAPHY + SEATING PICKER + BOOKING */}
+            <div className="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <div className="flex items-baseline gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-5xl font-normal leading-none text-[#6B4E34]/22"
+                  >
+                    {venue.number}
+                  </span>
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
+                    {venue.role[locale]}
+                  </p>
+                </div>
+
+                <h1 className="font-display mt-2.5 text-5xl font-normal italic leading-[1.04] text-[#151920] sm:text-6xl">
+                  {venue.name[locale]}
+                </h1>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#5A616D] sm:text-base">
+                  {venue.shortDesc[locale]}
+                </p>
+
+                {/* INTERACTIVE SEATING / CRUISE PREFERENCE SELECTOR */}
+                <div className="mt-7 border-t border-[#151920]/12 pt-5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
+                    {isAr
+                      ? "اختر نوع الجلسة أو الرحلة المفضلة"
+                      : "Choose Your Preferred Setting"}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {venue.seatingOptions.map((option) => {
+                      const active = option.id === selectedSeatingId;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          onClick={() => setSelectedSeatingId(option.id)}
+                          aria-pressed={active}
+                          className={`border px-3.5 py-2 text-xs font-medium transition ${
+                            active
+                              ? "border-[#6B4E34] bg-[#6B4E34] text-[#F5F1E8]"
+                              : "border-[#151920]/16 bg-[#EFE9DE]/70 text-[#151920]/80 hover:border-[#6B4E34] hover:text-[#6B4E34]"
+                          }`}
+                        >
+                          {option.label[locale]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Instant Booking & Concierge Row */}
+              <div className="mt-7 space-y-4 border-t border-[#151920]/12 pt-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A616D]">
+                  <span>{venue.hours[locale]}</span>
+                  <a
+                    href={`tel:${venue.phoneDisplay.replace(/\s+/g, "")}`}
+                    dir="ltr"
+                    className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#6B4E34] hover:text-[#151920]"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    <span>{venue.phoneDisplay}</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => openCavoReserve(venue.slug, seatingNote)}
+                    className="cavo-btn-bronze inline-flex h-12 items-center gap-2 rounded-full px-8 text-[11px] font-bold uppercase tracking-[0.22em]"
+                  >
+                    <span>
+                      {isAr ? "احجز بهذا الاختيار" : "Reserve This Setting"}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                  </button>
+
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cavo-btn-ink-outline inline-flex h-12 items-center gap-2 rounded-full px-6 text-[11px] font-bold uppercase tracking-[0.18em]"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[#6B4E34]" />
+                    <span>{isAr ? "واتساب مباشر" : "WhatsApp"}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT 7 COLS: MUSEUM-MATTED WARM LINEN INTERACTIVE GALLERY STAGE (ZERO BLACK/BLUE BOX!) */}
+            <div className="flex flex-col border border-[#151920]/10 bg-[#EFE9DE] p-3.5 shadow-[0_28px_70px_-34px_rgba(21,25,32,0.2)] sm:p-4 lg:col-span-7">
+              <div className="relative aspect-[16/10] w-full flex-1 overflow-hidden bg-[#DDD5C7] sm:min-h-[430px]">
+                {isLandscapePhoto(activePhoto.src) ? (
+                  <Image
+                    key={activePhoto.src}
+                    src={activePhoto.src}
+                    alt={activePhoto.alt[locale]}
+                    fill
+                    priority
+                    quality={90}
+                    sizes="(max-width: 1024px) 100vw, 56vw"
+                    className="cavo-dish-reveal object-cover object-center"
+                  />
+                ) : (
+                  (() => {
+                    const companion =
+                      photos.find(
+                        (p, i) =>
+                          i !== photoIdx % photos.length &&
+                          !isLandscapePhoto(p.src)
+                      ) ?? photos[(photoIdx + 1) % photos.length];
+                    return (
+                      <div
+                        key={activePhoto.src}
+                        className="cavo-dish-reveal grid h-full w-full grid-cols-2 gap-2 bg-[#EFE9DE]"
+                      >
+                        <div className="relative h-full w-full overflow-hidden bg-[#DDD5C7]">
+                          <Image
+                            src={activePhoto.src}
+                            alt={activePhoto.alt[locale]}
+                            fill
+                            priority
+                            quality={90}
+                            sizes="(max-width: 1024px) 50vw, 28vw"
+                            className="object-cover object-center"
+                          />
+                        </div>
+                        <div className="relative h-full w-full overflow-hidden bg-[#DDD5C7]">
+                          <Image
+                            src={companion.src}
+                            alt={companion.alt[locale]}
+                            fill
+                            quality={88}
+                            sizes="(max-width: 1024px) 50vw, 28vw"
+                            className="object-cover object-center"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })()
+                )}
+
+                {/* Crisp Alabaster Counter & Fullscreen Expand */}
+                <span className="absolute top-3 start-3 bg-[#F5F1E8]/94 px-2.5 py-1 font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#151920]">
+                  {String((photoIdx % photos.length) + 1).padStart(2, "0")} /{" "}
+                  {String(photos.length).padStart(2, "0")}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  aria-label={isAr ? "عرض بملء الشاشة" : "Expand fullscreen"}
+                  className="absolute top-3 end-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F1E8]/92 text-[#151920] shadow-sm transition hover:bg-white hover:text-[#6B4E34]"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                </button>
+
+                {/* Prev / Next Controls */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setPhotoIdx((i) => (i - 1 + photos.length) % photos.length)
+                  }
+                  aria-label={isAr ? "الصورة السابقة" : "Previous photo"}
+                  className="absolute start-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#F5F1E8]/90 text-[#151920] shadow-md transition hover:bg-white hover:text-[#6B4E34]"
+                >
+                  <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhotoIdx((i) => (i + 1) % photos.length)}
+                  aria-label={isAr ? "الصورة التالية" : "Next photo"}
+                  className="absolute end-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#F5F1E8]/90 text-[#151920] shadow-md transition hover:bg-white hover:text-[#6B4E34]"
+                >
+                  <ChevronRight className="h-4 w-4 rtl:rotate-180" />
+                </button>
+              </div>
+
+              {/* Interactive Thumbnail Strip + Active Caption */}
+              <div className="mt-3.5 flex flex-col justify-between gap-3 border-t border-[#151920]/10 pt-3.5 sm:flex-row sm:items-center">
+                <p className="line-clamp-1 text-xs text-[#5A616D]">
+                  {activePhoto.alt[locale]}
+                </p>
+
+                <div className="flex shrink-0 items-center gap-2 overflow-x-auto">
+                  {photos.map((photo, idx) => {
+                    const isThumb = idx === photoIdx % photos.length;
+                    return (
+                      <button
+                        key={photo.src}
+                        type="button"
+                        onClick={() => setPhotoIdx(idx)}
+                        aria-label={`View photo ${idx + 1}`}
+                        className={`relative h-12 w-16 shrink-0 overflow-hidden border transition ${
+                          isThumb
+                            ? "border-[#6B4E34] opacity-100 ring-1 ring-[#6B4E34]"
+                            : "border-[#151920]/14 opacity-60 hover:opacity-100"
+                        }`}
+                      >
+                        <Image
+                          src={photo.src}
+                          alt=""
+                          fill
+                          sizes="64px"
+                          className="object-cover object-center"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Story, Seating & Highlights */}
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-10">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-              {isAr ? "الأجواء والتفاصيل" : "THE ATMOSPHERE"}
-            </p>
-            <p className="font-display text-3xl italic leading-snug text-white sm:text-4xl">
-              {venue.fullStory[locale]}
-            </p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              {venue.bestFor[locale].map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs text-white/75"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-6 rounded-3xl border border-white/10 bg-[#15100c] p-7 lg:col-span-5">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#dfbe8d]">
-                {isAr ? "أبرز المزايا" : "Highlights"}
+      {/* PART 2 — COMPACT SUNLIT ALABASTER ARCHITECTURAL DOSSIER */}
+      <section className="relative z-10 border-b border-[#151920]/10 py-12 md:py-14">
+        <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
+                {isAr ? "01 / قصة المكان" : "01 / THE ATMOSPHERE"}
               </p>
-              <ul className="mt-4 space-y-3 text-sm text-white/80">
+              <p className="font-display mt-2.5 text-2xl font-normal italic leading-snug text-[#151920] sm:text-[1.75rem]">
+                {venue.tagline[locale]}
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#5A616D]">
+                {venue.fullStory[locale]}
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {venue.bestFor[locale].map((tag) => (
+                  <span
+                    key={tag}
+                    className="border border-[#151920]/12 bg-[#EFE9DE] px-3 py-1 text-[11px] font-medium text-[#151920]/85"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 lg:border-s lg:border-[#151920]/12 lg:ps-8">
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
+                {isAr ? "02 / أبرز المزايا" : "02 / HIGHLIGHTS"}
+              </p>
+              <ul className="mt-4 space-y-3 text-sm text-[#151920]/85">
                 {venue.highlights[locale].map((h) => (
                   <li key={h} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#dfbe8d]" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#6B4E34]" />
                     <span>{h}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border-t border-white/10 pt-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#dfbe8d]">
-                {isAr ? "خيارات الجلوس" : "Seating Preferences"}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {venue.seatingOptions.map((s) => (
-                  <span
-                    key={s.id}
-                    className="rounded-full border border-white/12 bg-black/30 px-3 py-1.5 text-xs text-white/75"
+            <div className="border border-[#151920]/12 bg-[#EFE9DE]/80 p-6 lg:col-span-3">
+              {venue.slug === "private-yacht" ? (
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
+                    {isAr ? "03 / باقات الرحلات" : "03 / CHARTER FORMATS"}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {privateYachtInquiryFormats.map((fmt, i) => (
+                      <button
+                        key={fmt.id}
+                        type="button"
+                        onClick={() => setCharterIdx(i)}
+                        className={`px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider transition ${
+                          i === charterIdx
+                            ? "bg-[#6B4E34] text-[#F5F1E8]"
+                            : "border border-[#151920]/15 bg-[#F5F1E8] text-[#151920]/75 hover:border-[#6B4E34]"
+                        }`}
+                      >
+                        0{i + 1}
+                      </button>
+                    ))}
+                  </div>
+                  <h3 className="font-display mt-3 text-xl font-normal italic text-[#151920]">
+                    {activeCharter.name[locale]}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#5A616D]">
+                    {activeCharter.subtitle[locale]}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openCavoReserve("private-yacht", activeCharter.name[locale])
+                    }
+                    className="cavo-btn-bronze mt-4 inline-flex h-10 w-full items-center justify-center rounded-full text-[10.5px] font-bold uppercase tracking-[0.2em]"
                   >
-                    {s.label[locale]}
-                  </span>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-white/50">{venue.hours[locale]}</p>
+                    {isAr ? "اطلب هذه الرحلة" : "Inquire This Charter"}
+                  </button>
+                </div>
+              ) : (
+                <div className="flex h-full flex-col justify-between">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
+                      {isAr ? "03 / الاستقبال المباشر" : "03 / DIRECT DESK"}
+                    </p>
+                    <p
+                      className="mt-3 font-mono text-sm font-semibold text-[#151920]"
+                      dir="ltr"
+                    >
+                      {venue.phoneDisplay}
+                    </p>
+                    {venue.secondaryPhoneDisplay && (
+                      <p
+                        className="mt-1 font-mono text-xs text-[#5A616D]"
+                        dir="ltr"
+                      >
+                        {venue.secondaryPhoneDisplay}
+                      </p>
+                    )}
+                    <p className="mt-2.5 text-xs text-[#5A616D]">
+                      {venue.hours[locale]}
+                    </p>
+                    <a
+                      href={venue.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-block font-mono text-xs text-[#6B4E34] hover:underline"
+                    >
+                      {venue.instagramHandle}
+                    </a>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openCavoReserve(venue.slug, seatingNote)}
+                    className="cavo-btn-bronze mt-5 inline-flex h-10 w-full items-center justify-center rounded-full text-[10.5px] font-bold uppercase tracking-[0.2em]"
+                  >
+                    {isAr ? "احجز طاولتك" : "Book a Table"}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Venue Photo Gallery */}
-      <section className="border-y border-white/10 bg-[#120e0b] px-5 py-20 md:px-10">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-            {isAr ? "صور المكان" : "GALLERY"}
-          </p>
-          <h2 className="font-display mt-2 text-4xl italic text-white">
-            {isAr ? `داخل ${venue.name.ar}.` : `Inside ${venue.name.en}.`}
-          </h2>
+      {/* PART 3 — ULTRA-COMPACT HORIZONTAL STRIP FOR OTHER THREE WORLDS */}
+      <section className="relative z-10 py-10">
+        <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
+          <div className="mb-5 flex items-center justify-between">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
+              {isAr ? "انتقل لتجربة أخرى" : "EXPLORE OTHER WORLDS"}
+            </p>
+            <Link
+              href={localePath(locale, "menu")}
+              className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#151920] hover:text-[#6B4E34]"
+            >
+              {isAr ? "تصفح المنيو ↗" : "Explore Menu ↗"}
+            </Link>
+          </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {venue.gallery.map((photo, idx) => (
-              <button
-                key={photo.src}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-[#1b140f] text-start"
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {otherVenues.map((other) => (
+              <Link
+                key={other.slug}
+                href={localePath(locale, `experiences/${other.slug}`)}
+                className="group flex items-center gap-4 border border-[#151920]/10 bg-[#EFE9DE]/75 p-2.5 transition-all hover:border-[#6B4E34]/45 hover:bg-[#EFE9DE]"
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt[locale]}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-106"
-                />
-              </button>
+                <div className="relative h-20 w-24 shrink-0 overflow-hidden bg-[#DDD5C7]">
+                  <Image
+                    src={OTHER_THUMB[other.slug]}
+                    alt={other.name[locale]}
+                    fill
+                    sizes="96px"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <span className="font-mono text-[10px] text-[#6B4E34]">
+                    {other.number} · {other.role[locale]}
+                  </span>
+                  <h3 className="font-display truncate text-2xl font-normal italic text-[#151920] transition group-hover:text-[#6B4E34]">
+                    {other.name[locale]}
+                  </h3>
+                </div>
+                <ArrowUpRight className="me-2 h-4 w-4 shrink-0 text-[#6B4E34] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Other CAVO Experiences */}
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-10">
-        <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-          {isAr ? "اكتشف أيضاً" : "CONTINUE EXPLORING"}
-        </p>
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {otherVenues.map((other) => (
-            <Link
-              key={other.slug}
-              href={localePath(locale, `experiences/${other.slug}`)}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-[#15100c] transition hover:border-[#dfbe8d]/40"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={other.cardImage}
-                  alt={other.name[locale]}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-106"
-                />
-              </div>
-              <div className="flex items-center justify-between p-5">
-                <div>
-                  <span className="font-mono text-[11px] text-[#dfbe8d]">
-                    {other.number}
-                  </span>
-                  <h3 className="font-display text-2xl italic text-white">
-                    {other.name[locale]}
-                  </h3>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-white/50 transition group-hover:text-[#dfbe8d] rtl:-scale-x-100" />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Fullscreen Photo Lightbox */}
-      {lightboxIdx !== null && (
+      {/* WARM ESPRESSO CHARCOAL FULLSCREEN LIGHTBOX */}
+      {lightboxOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl"
+          aria-label={activePhoto.alt[locale]}
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-[110] flex flex-col items-center justify-center bg-[#1A1612] p-4 text-[#F5F1E8] sm:p-8"
         >
-          <button
-            type="button"
-            onClick={() => setLightboxIdx(null)}
-            aria-label="Close"
-            className="absolute top-6 end-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxIdx(
-                (lightboxIdx - 1 + venue.gallery.length) % venue.gallery.length
-              );
-            }}
-            aria-label="Previous"
-            className="absolute start-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white sm:start-8"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
+          <div className="mb-4 flex w-full max-w-5xl items-center justify-between">
+            <span className="font-mono text-xs tracking-[0.24em] text-[#C7A480]">
+              {String((photoIdx % photos.length) + 1).padStart(2, "0")} /{" "}
+              {String(photos.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label={isAr ? "إغلاق" : "Close"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F1E8]/20 text-[#F5F1E8] transition hover:border-[#C7A480]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative h-[78vh] w-full max-w-5xl"
+            className="relative flex h-[74vh] w-full max-w-5xl items-center justify-center"
           >
-            <Image
-              src={venue.gallery[lightboxIdx].src}
-              alt={venue.gallery[lightboxIdx].alt[locale]}
-              fill
-              sizes="95vw"
-              className="object-contain"
-            />
+            <button
+              type="button"
+              onClick={() =>
+                setPhotoIdx((i) => (i - 1 + photos.length) % photos.length)
+              }
+              aria-label={isAr ? "السابق" : "Previous"}
+              className="absolute start-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#1A1612]/80 text-[#F5F1E8] transition hover:border-[#C7A480]"
+            >
+              <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+            </button>
+
+            <div className="relative h-full w-full px-14">
+              <Image
+                src={activePhoto.src}
+                alt={activePhoto.alt[locale]}
+                fill
+                sizes="90vw"
+                className="object-contain"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setPhotoIdx((i) => (i + 1) % photos.length)}
+              aria-label={isAr ? "التالي" : "Next"}
+              className="absolute end-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#1A1612]/80 text-[#F5F1E8] transition hover:border-[#C7A480]"
+            >
+              <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightboxIdx((lightboxIdx + 1) % venue.gallery.length);
-            }}
-            aria-label="Next"
-            className="absolute end-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white sm:end-8"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+          <p className="mt-4 max-w-2xl text-center text-xs text-[#F5F1E8]/75 sm:text-sm">
+            {activePhoto.alt[locale]}
+          </p>
         </div>
       )}
     </div>

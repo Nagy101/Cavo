@@ -11,6 +11,9 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
 
+  const labelTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.22em]";
+  const btnTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.18em]";
+
   const desk =
     siteConfig.contactLines.find((l) => l.id === deskId) ??
     siteConfig.contactLines[0];
@@ -33,24 +36,33 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
           .filter(Boolean)
           .join("\n");
 
-    window.open(buildWhatsAppUrl(desk.whatsappDigits, text), "_blank", "noopener,noreferrer");
+    window.open(
+      buildWhatsAppUrl(desk.whatsappDigits, text),
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-3xl border border-white/10 bg-[#15100c] p-6 sm:p-8"
+      className="space-y-4 border border-[#151920]/12 bg-[#EFE9DE] p-6 sm:p-8"
     >
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#dfbe8d]">
+        <p className={`text-[10.5px] font-bold text-[#6B4E34] ${labelTrack}`}>
           {isAr ? "رسالة سريعة" : "DIRECT MESSAGE"}
         </p>
-        <h2 className="font-display mt-1 text-3xl italic text-white">
+        <h2 className="font-display mt-1 text-3xl font-normal italic text-[#151920]">
           {isAr ? "تواصل مع الاستقبال." : "Write to Our Hosts."}
         </h2>
+        <p className="mt-1.5 text-xs leading-relaxed text-[#5A616D]">
+          {isAr
+            ? "اختر مكتب الاستقبال المناسب وسنفتح لك محادثة واتساب مباشرة برسالتك."
+            : "Choose the right host desk and launch a direct WhatsApp message in one click."}
+        </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 pt-1">
         {siteConfig.contactLines.map((line) => {
           const active = deskId === line.id;
           return (
@@ -60,8 +72,8 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
               onClick={() => setDeskId(line.id)}
               className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                 active
-                  ? "border-transparent bg-[#dfbe8d] text-[#140e0a]"
-                  : "border-white/14 bg-white/[0.03] text-white/75 hover:border-white/30"
+                  ? "border-[#6B4E34] bg-[#6B4E34] text-[#F5F1E8]"
+                  : "border-[#151920]/16 bg-[#F5F1E8] text-[#151920]/80 hover:border-[#6B4E34]/50"
               }`}
             >
               {line.label[locale]}
@@ -75,20 +87,22 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         placeholder={isAr ? "اسمك" : "Your name"}
-        className="h-11 w-full rounded-xl border border-white/14 bg-black/35 px-3.5 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#dfbe8d]"
+        className="h-11 w-full border border-[#151920]/16 bg-[#F5F1E8] px-3.5 text-sm text-[#151920] placeholder:text-[#5A616D]/60 outline-none transition focus:border-[#6B4E34]"
       />
 
       <textarea
-        rows={3}
+        rows={4}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        placeholder={isAr ? "كيف يمكننا مساعدتك؟" : "How can our hosts help you?"}
-        className="w-full rounded-xl border border-white/14 bg-black/35 p-3.5 text-sm text-white placeholder:text-white/35 outline-none focus:border-[#dfbe8d]"
+        placeholder={
+          isAr ? "كيف يمكننا مساعدتك؟" : "How can our hosts help you?"
+        }
+        className="w-full border border-[#151920]/16 bg-[#F5F1E8] p-3.5 text-sm text-[#151920] placeholder:text-[#5A616D]/60 outline-none transition focus:border-[#6B4E34]"
       />
 
       <button
         type="submit"
-        className="cavo-btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-full text-xs font-extrabold uppercase tracking-[0.18em]"
+        className={`cavo-btn-bronze flex h-12 w-full items-center justify-center gap-2 rounded-full text-[11px] font-bold ${btnTrack}`}
       >
         <MessageCircle className="h-4 w-4" />
         <span>{isAr ? "فتح واتساب الاستقبال" : "Send on WhatsApp"}</span>

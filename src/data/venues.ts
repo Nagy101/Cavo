@@ -33,45 +33,45 @@ export const venues: VenueData[] = [
     cardImage: "/media/real/nile-panorama-hd.jpg",
     gallery: [
       {
+        src: "/media/real/nile-panorama-hd.jpg",
+        alt: {
+          en: "Sunlit Main Restaurant interior with timber pergola and ivory Nile booths",
+          ar: "القاعة الرئيسية في كافو بضوء النهار وجلساتها المطلة على النيل",
+        },
+      },
+      {
+        src: "/media/hero/main-evening.jpg",
+        alt: {
+          en: "Warm backlit CAVO architecture and evening Nile dining ambiance",
+          ar: "أجواء المساء والإضاءة الدافئة داخل المطعم الرئيسي بالزمالك",
+        },
+      },
+      {
+        src: "/media/real/nile-breakfast-hd.jpg",
+        alt: {
+          en: "Nile-edge Egyptian feteer and morning breakfast spread",
+          ar: "فطار مصري متكامل وفطير طازج على طاولة مطلة على النيل",
+        },
+      },
+      {
+        src: "/media/real/live-night-pergola-hd.jpg",
+        alt: {
+          en: "Golden-lit live music evening gathering beneath CAVO's timber pergola",
+          ar: "أجواء السهر والموسيقى الحية تحت برجولة كافو الخشبية ليلاً",
+        },
+      },
+      {
+        src: "/media/real/cavo-kofta-hd.jpg",
+        alt: {
+          en: "Charcoal-grilled kofta platter served on signature CAVO linens",
+          ar: "مشويات كافو على الفحم تُقدّم ساخنة على النيل",
+        },
+      },
+      {
         src: "/media/hero/main-day.jpg",
         alt: {
-          en: "Sunlit Main Restaurant interior with timber pergola and ivory booths",
-          ar: "القاعة الرئيسية في كافو بضوء النهار وجلساتها المريحة",
-        },
-      },
-      {
-        src: "/media/hero/main-terrace.jpg",
-        alt: {
-          en: "Nile-edge Egyptian breakfast spread on CAVO placemats",
-          ar: "فطار مصري متكامل على طاولة مطلة على النيل",
-        },
-      },
-      {
-        src: "/media/venues/main-restaurant/night-dining-hall.jpg",
-        alt: {
-          en: "Evening dining service inside CAVO Island Zamalek",
-          ar: "أجواء العشاء المسائية في المطعم الرئيسي بالزمالك",
-        },
-      },
-      {
-        src: "/media/venues/main-restaurant/interior-blossom.webp",
-        alt: {
-          en: "Curved seating around the red blossom centerpiece",
-          ar: "الجلسات الدائرية حول ديكور الزهور المميز داخل كافو",
-        },
-      },
-      {
-        src: "/media/gallery/takhtista-live.jpg",
-        alt: {
-          en: "TAKHTISTA live acoustic oriental music performance at CAVO",
-          ar: "حفلة طرب وموسيقى حية مع تختيستا في كافو",
-        },
-      },
-      {
-        src: "/media/gallery/interior-wave-wall.jpg",
-        alt: {
-          en: "Sculpted CAVO backlit feature wall and dining tables",
-          ar: "شعار كافو المضيء وجلسات القاعة الداخلية",
+          en: "Morning sunlight across CAVO Island's sculpted dining hall",
+          ar: "شمس الصباح وسط الأخشاب والزرع في القاعة الرئيسية لكافو",
         },
       },
     ],
@@ -161,8 +161,8 @@ export const venues: VenueData[] = [
       en: "CAVO's Boat experience seats guests right along the open-air riverside deck in Zamalek. By afternoon, sunlight reflects off passing Nile boats alongside cold mocktails and coffees; after sunset, timber deck lanterns glow against Cairo's night skyline for an unhurried outdoor gathering directly on the water.",
       ar: "تجربة المركب في كافو تمنحك جلسة مفتوحة على النيل مباشرة في الزمالك. وقت العصر والغروب تستمتع بالهواء الطلق والقهوة والمشروبات الباردة أمام المراكب المارة، وبعد الليل تتحول الجلسة إلى سهرة رايقة وسط أضواء القاهرة على المياه.",
     },
-    heroImage: "/media/real/boat-terrace-hd.jpg",
-    cardImage: "/media/real/boat-terrace-hd.jpg",
+    heroImage: "/media/real/boat-arch-hd.jpg",
+    cardImage: "/media/real/boat-arch-hd.jpg",
     gallery: [
       {
         src: "/media/real/boat-terrace-hd.jpg",
@@ -294,6 +294,13 @@ export const venues: VenueData[] = [
         alt: {
           en: "Fresh Egyptian dining spread beside the Nile",
           ar: "سفرة فطار وغداء طازجة أمام النيل",
+        },
+      },
+      {
+        src: "/media/real/nile-steak-hd.jpg",
+        alt: {
+          en: "Signature plated grill and main course overlooking the Nile",
+          ar: "أطباق الستيك والمشويات المقدّمة على النيل",
         },
       },
     ],

@@ -9,10 +9,10 @@ import { trackCavoEvent } from "@/lib/analytics";
 import { localePath, type Locale } from "@/lib/i18n";
 import { getTodayCairoDateString } from "@/lib/validations/booking";
 
-export function openCavoReserve(venue?: VenueSlug) {
+export function openCavoReserve(venue?: VenueSlug, note?: string) {
   if (typeof window !== "undefined") {
     window.dispatchEvent(
-      new CustomEvent("cavo:open-reserve", { detail: { venue } })
+      new CustomEvent("cavo:open-reserve", { detail: { venue, note } })
     );
   }
 }
@@ -41,8 +41,11 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const handler = (e: Event) => {
-      const detail = (e as CustomEvent<{ venue?: VenueSlug }>).detail;
+      const detail = (
+        e as CustomEvent<{ venue?: VenueSlug; note?: string }>
+      ).detail;
       if (detail?.venue) setVenueSlug(detail.venue);
+      if (typeof detail?.note === "string") setNotes(detail.note);
       setOpen(true);
     };
     window.addEventListener("cavo:open-reserve", handler);

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MessageCircle, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MessageCircle, Phone } from "lucide-react";
 import { EventPlannerForm } from "@/components/EventPlannerForm";
 import { buildWhatsAppUrl } from "@/data/site";
 import { privateYachtInquiryFormats } from "@/data/venues";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -39,6 +40,11 @@ export default async function PrivateEventsPage({
   if (!isValidLocale(locale)) notFound();
   const isAr = locale === "ar";
 
+  const eyebrowTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.26em]";
+  const btnTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.18em]";
+  const containerPad =
+    "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+
   const yachtWa = buildWhatsAppUrl(
     "201286666482",
     isAr
@@ -47,38 +53,97 @@ export default async function PrivateEventsPage({
   );
 
   return (
-    <div className="min-h-screen bg-[#0e0b09] pt-28 pb-28 text-[#f5efe6]">
-      <div className="mx-auto max-w-7xl space-y-16 px-5 md:px-10">
-        {/* Cinematic Split Header */}
-        <header className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-              {isAr ? "يخوت كافو · مناسبات خاصة" : "YACHTS BY CAVO · PRIVATE EVENTS"}
-            </p>
-            <h1 className="font-display text-5xl font-semibold italic leading-[1.06] text-white sm:text-6xl">
+    <div className="relative min-h-screen bg-[#F5F1E8] text-[#151920]">
+      {/* Subtle 6-Column White Desert Architectural Hairlines */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 hidden grid-cols-6 md:grid ${containerPad}`}
+      >
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-full border-s border-[#151920]/[0.055] last:border-e"
+          />
+        ))}
+      </div>
+
+      {/* CHAPTER 1 — SUNLIT EDITORIAL SPLIT OPENING */}
+      <header className={`relative z-10 pt-[82px] pb-12 md:pt-[92px] md:pb-16 ${containerPad}`}>
+        <div
+          className={`flex items-center justify-between border-b border-[#151920]/12 pb-2.5 text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}
+        >
+          <span>
+            {isAr
+              ? "يخوت كافو · مناسبات خاصة وحجوزات VIP"
+              : "YACHTS BY CAVO · PRIVATE EVENTS & CHARTERS"}
+          </span>
+          <span className="hidden text-[#5A616D] sm:inline">
+            {isAr ? "مرسى نايل سيتي · الزمالك" : "NILE CITY MOORING · ZAMALEK"}
+          </span>
+        </div>
+
+        <div className="mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-5 lg:col-span-6">
+            <h1 className="font-display text-[2.55rem] font-normal italic leading-[1.06] text-[#151920] sm:text-5xl lg:text-[3.85rem]">
               {isAr
-                ? "احتفل بمناسبتك الخاصة على النيل."
+                ? "احتفل بمناسبتك الخاصة على صفحة النيل."
                 : "Private Celebrations, Afloat on the Nile."}
             </h1>
-            <p className="max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
               {isAr
-                ? "سواء عيد ميلاد، خطوبة، أو عشاء عمل خاص — شاركنا رؤيتك وسينسّق معك فريق يخوت كافو كل تفصيلة."
-                : "From sunset proposals and milestone birthdays to private executive cruises — share your vision for tailored coordination."}
+                ? "سواء عيد ميلاد، خطوبة وقت الغروب، أو عشاء عمل خاص — شاركنا رؤيتك وسينسّق معك فريق يخوت كافو كل تفصيلة من الديكور حتى السفرة والإبحار."
+                : "From golden-hour proposals and milestone birthdays to private executive cruises — share your vision and our Yachts by Cavo hosts will choreograph every detail."}
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+
+            {/* Architectural Spec Strip */}
+            <div className="grid grid-cols-3 gap-4 border-y border-[#151920]/12 py-4">
+              <div>
+                <p className={`text-[10px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "الضيوف" : "CAPACITY"}
+                </p>
+                <p className="mt-1 font-mono text-sm font-bold tabular-nums text-[#151920]">
+                  {isAr ? "من 2 إلى 250" : "2 – 250"}
+                </p>
+              </div>
+              <div className="border-s border-[#151920]/12 ps-4">
+                <p className={`text-[10px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "الإعداد" : "CURATION"}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-[#151920]">
+                  {isAr ? "ديكور وسفرة كاملة" : "Tailored Decor & Dining"}
+                </p>
+              </div>
+              <div className="border-s border-[#151920]/12 ps-4">
+                <p className={`text-[10px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "مكتب اليخوت" : "YACHTS DESK"}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-[#151920]">
+                  {isAr ? "تنسيق مباشر يومياً" : "Direct Daily Concierge"}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#charter-planner"
+                className={`cavo-btn-bronze inline-flex h-11 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
+              >
+                <span>{isAr ? "صمّم مناسبتك الآن" : "Plan Your Event"}</span>
+                <ArrowDown className="h-3.5 w-3.5" />
+              </a>
               <a
                 href={yachtWa}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cavo-btn-primary inline-flex h-12 items-center gap-2 rounded-full px-7 text-xs font-extrabold uppercase tracking-[0.18em]"
+                className={`cavo-btn-ink-outline inline-flex h-11 items-center gap-2 rounded-full px-5 text-[11px] font-bold ${btnTrack}`}
               >
-                <MessageCircle className="h-4 w-4" />
-                <span>{isAr ? "واتساب فريق اليخوت" : "WhatsApp Yachts Desk"}</span>
+                <MessageCircle className="h-3.5 w-3.5 text-[#6B4E34]" />
+                <span>{isAr ? "واتساب اليخوت" : "WhatsApp Desk"}</span>
               </a>
               <a
                 href="tel:+201286666482"
                 dir="ltr"
-                className="cavo-btn-ghost inline-flex h-12 items-center gap-2 rounded-full px-5 font-mono text-xs font-semibold text-[#dfbe8d]"
+                className="inline-flex h-11 items-center gap-1.5 px-2 font-mono text-xs font-semibold tabular-nums text-[#6B4E34] transition hover:text-[#151920]"
               >
                 <Phone className="h-3.5 w-3.5" />
                 <span>+20 128 666 6482</span>
@@ -86,51 +151,124 @@ export default async function PrivateEventsPage({
             </div>
           </div>
 
-          <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 lg:col-span-5">
-            <Image
-              src="/media/venues/private-yacht/yacht-exterior.jpg"
-              alt="Yachts by Cavo"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              className="object-cover"
-            />
+          {/* Right 6 Cols: Museum-Matted Dual Real HD Yacht Showcase */}
+          <div className="lg:col-span-6">
+            <div className="border border-[#151920]/12 bg-[#EFE9DE] p-3 shadow-[0_32px_80px_-40px_rgba(21,25,32,0.28)] sm:p-4">
+              <div className="grid grid-cols-12 gap-3">
+                <div className="relative col-span-12 aspect-[16/10] overflow-hidden bg-[#DDD5C7] sm:col-span-8 sm:aspect-[4/3]">
+                  <Image
+                    src="/media/real/yacht-day-hd.jpg"
+                    alt="Yachts by Cavo Daytime Nile Charter"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 35vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="relative col-span-12 aspect-[16/9] overflow-hidden bg-[#DDD5C7] sm:col-span-4 sm:aspect-auto">
+                  <Image
+                    src="/media/real/yacht-night-hd.jpg"
+                    alt="Yachts by Cavo Evening Cruise"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 20vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between px-1 text-[11px] text-[#5A616D]">
+                <span className="font-display text-base italic text-[#151920]">
+                  {isAr ? "يخوت كافو · إبحار خاص من الزمالك" : "Yachts by Cavo · Private Zamalek Sailings"}
+                </span>
+                <Link
+                  href={localePath(locale, "experiences/private-yacht")}
+                  className="inline-flex items-center gap-1 font-semibold text-[#6B4E34] transition hover:text-[#151920]"
+                >
+                  <span>{isAr ? "تفاصيل اليخت" : "Explore Yacht"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                </Link>
+              </div>
+            </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Clean Charter Planner Form */}
-        <EventPlannerForm locale={locale} />
+      {/* CHAPTER 2 — THREE CURATED CHARTER FORMATS */}
+      <section className="relative z-10 border-y border-[#151920]/10 bg-[#EFE9DE]/75 py-12 md:py-16">
+        <div className={containerPad}>
+          <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div>
+              <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                {isAr ? "تنسيقات مقترحة للمناسبات" : "CURATED CHARTER FORMATS"}
+              </p>
+              <h2 className="font-display mt-1.5 text-3xl font-normal italic text-[#151920] sm:text-4xl">
+                {isAr ? "ثلاث تجارب مُصمَّمة لاحتفالك." : "Three Signature Ways to Celebrate."}
+              </h2>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-[#5A616D]">
+              {isAr
+                ? "كل تنسيق قابل للتخصيص بالكامل من حيث عدد الضيوف، قائمة الطعام، والتوقيت."
+                : "Every format is fully bespoke — tailored around your guest list, culinary spread, and sailing hour."}
+            </p>
+          </div>
 
-        {/* Three Minimal Charter Formats */}
-        <section>
-          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-            {isAr ? "تنسيقات مقترحة" : "CURATED FORMATS"}
-          </p>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {privateYachtInquiryFormats.map((fmt) => (
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+            {privateYachtInquiryFormats.map((fmt, idx) => (
               <div
                 key={fmt.id}
-                className="rounded-3xl border border-white/10 bg-[#15100c] p-6"
+                className="flex flex-col justify-between border border-[#151920]/10 bg-[#F5F1E8] p-6 transition-all duration-300 hover:border-[#6B4E34]/45 hover:shadow-[0_24px_55px_-34px_rgba(21,25,32,0.2)]"
               >
-                <h2 className="font-display text-2xl italic text-white">
-                  {fmt.name[locale]}
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-white/60">
-                  {fmt.subtitle[locale]}
-                </p>
-                <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs text-white/75">
-                  {fmt.suggestedFocus[locale].map((line) => (
-                    <li key={line} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#dfbe8d]" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <span className="font-mono text-[11px] font-bold tabular-nums text-[#6B4E34]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display mt-2 text-2xl font-normal italic text-[#151920] sm:text-[1.7rem]">
+                    {fmt.name[locale]}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#5A616D]">
+                    {fmt.subtitle[locale]}
+                  </p>
+                  <ul className="mt-5 space-y-2.5 border-t border-[#151920]/10 pt-4 text-xs text-[#151920]/85">
+                    {fmt.suggestedFocus[locale].map((line) => (
+                      <li key={line} className="flex items-start gap-2.5">
+                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6B4E34]" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href="#charter-planner"
+                  className={`mt-6 inline-flex items-center gap-1.5 border-t border-[#151920]/10 pt-4 text-[11px] font-bold text-[#6B4E34] transition hover:text-[#151920] ${btnTrack}`}
+                >
+                  <span>{isAr ? "اطلب هذا التنسيق" : "Inquire About Format"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                </a>
               </div>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* CHAPTER 3 — INTERACTIVE CHARTER & EVENT PLANNER */}
+      <section
+        id="charter-planner"
+        className={`relative z-10 scroll-mt-24 py-12 md:py-16 ${containerPad}`}
+      >
+        <div className="mb-8 max-w-2xl">
+          <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+            {isAr ? "خطّط مناسبتك في دقيقتين" : "TAILORED EVENT BRIEF"}
+          </p>
+          <h2 className="font-display mt-1.5 text-3xl font-normal italic text-[#151920] sm:text-4xl">
+            {isAr
+              ? "شاركنا تفاصيل احتفالك وسيتواصل معك فريق التنسيق فوراً."
+              : "Share Your Vision with Our Private Events Desk."}
+          </h2>
+        </div>
+
+        <EventPlannerForm locale={locale} />
+      </section>
     </div>
   );
 }

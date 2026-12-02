@@ -53,11 +53,18 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151920]/95 via-[#151920]/50 to-[#151920]/30" />
 
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.26em] text-[#C7A480]">
+            <span
+              className={`inline-flex items-center gap-2 text-[10.5px] font-bold text-[#C7A480] ${
+                isAr ? "tracking-normal" : "uppercase tracking-[0.26em]"
+              }`}
+            >
               <MapPin className="h-3.5 w-3.5" />
               <span>{isAr ? "الزمالك · كورنيش النيل" : "ZAMALEK · NILE CORNICHE"}</span>
             </span>
-            <span className="hidden font-mono text-[11px] text-[#F5F1E8]/65 sm:inline">
+            <span
+              dir="ltr"
+              className="hidden font-mono text-[11px] text-[#F5F1E8]/65 sm:inline"
+            >
               [ 30° 04&apos; 08&quot; N, 31° 13&apos; 29&quot; E ]
             </span>
           </div>
@@ -80,7 +87,9 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
                 onClick={() =>
                   trackCavoEvent("directions_click", { source: "map_card" })
                 }
-                className="cavo-btn-alabaster inline-flex h-11 items-center gap-2 rounded-full px-6 text-[11px] font-bold uppercase tracking-[0.2em]"
+                className={`cavo-btn-alabaster inline-flex h-11 items-center gap-2 rounded-full px-6 text-[11px] font-bold ${
+                  isAr ? "tracking-normal" : "uppercase tracking-[0.2em]"
+                }`}
               >
                 <Compass className="h-3.5 w-3.5 text-[#6B4E34]" />
                 <span>{isAr ? "افتح خرائط جوجل" : "Open Directions"}</span>
@@ -90,7 +99,9 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
               <button
                 type="button"
                 onClick={() => setShowLiveEmbed(true)}
-                className="cavo-btn-ghost inline-flex h-11 items-center rounded-full px-5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                className={`cavo-btn-ghost inline-flex h-11 items-center rounded-full px-5 text-[11px] font-semibold ${
+                  isAr ? "tracking-normal" : "uppercase tracking-[0.18em]"
+                }`}
               >
                 {isAr ? "عرض الخريطة هنا" : "Load Live Map"}
               </button>

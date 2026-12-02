@@ -204,6 +204,7 @@ export default async function LocaleLayout({
         <meta name="google" content="notranslate" />
       </head>
       <body
+        suppressHydrationWarning
         className={`bg-[#F5F1E8] text-[#151920] antialiased selection:bg-[#6B4E34]/20 selection:text-[#151920] ${
           locale === "ar" ? "font-ar" : "font-en"
         }`}

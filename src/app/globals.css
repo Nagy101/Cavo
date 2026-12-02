@@ -180,12 +180,98 @@ html[lang="ar"] .font-display {
   animation: cavoRise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes cavoCardCascade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cavo-card-in {
+  animation: cavoCardCascade 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cavoDishReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.cavo-dish-reveal {
+  animation: cavoDishReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cavoMenuRow {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cavo-menu-row {
+  animation: cavoMenuRow 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cavoTraySpring {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cavo-tray-pop {
+  animation: cavoTraySpring 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cavoSheetEnter {
+  0% {
+    opacity: 0.94;
+    transform: translateY(18px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cavo-sheet-in {
+  animation: cavoSheetEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .cavo-no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .cavo-no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.cavo-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-inline-end: 2.5rem;
 }
 
 ::-webkit-scrollbar {
@@ -204,7 +290,12 @@ html[lang="ar"] .font-display {
 
 @media (prefers-reduced-motion: reduce) {
   .cavo-sensory-marquee,
-  .cavo-content-in {
+  .cavo-content-in,
+  .cavo-card-in,
+  .cavo-dish-reveal,
+  .cavo-menu-row,
+  .cavo-tray-pop,
+  .cavo-sheet-in {
     animation: none !important;
   }
 }

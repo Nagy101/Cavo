@@ -58,10 +58,10 @@ export default async function HomePage({
             </div>
 
             <Link
-              href={localePath(locale, "experiences")}
+              href={localePath(locale, "menu")}
               className="group inline-flex shrink-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#6B4E34] transition hover:text-[#151920]"
             >
-              <span>{isAr ? "مقارنة الوجهات الأربع" : "Compare All Four"}</span>
+              <span>{isAr ? "تصفح المنيو الكامل" : "Explore Full Menu"}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
             </Link>
           </div>

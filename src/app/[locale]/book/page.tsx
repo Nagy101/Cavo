@@ -36,27 +36,77 @@ export default async function BookPage({
   if (!isValidLocale(locale)) notFound();
   const isAr = locale === "ar";
 
+  const eyebrowTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.26em]";
+  const containerPad =
+    "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+
   return (
-    <div className="min-h-screen bg-[#0e0b09] pt-28 pb-28 text-[#f5efe6]">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <header className="mb-12 max-w-2xl border-b border-white/10 pb-10">
-          <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#dfbe8d]">
-            {isAr ? "الحجز المباشر · مركب نايل سيتي" : "RESERVATIONS · NILE CITY BOAT"}
-          </p>
-          <h1 className="font-display mt-3 text-5xl font-semibold italic text-white sm:text-6xl">
-            {isAr ? "احجز مكانك على النيل." : "Reserve Your Table."}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-white/60 sm:text-base">
-            {isAr
-              ? "اختر الوجهة والوقت المناسبين ليصل طلبك مباشرة إلى مكتب الاستقبال المختص."
-              : "Choose your setting and hour — your brief goes straight to that venue's host desk."}
-          </p>
+    <div className="relative min-h-screen bg-[#F5F1E8] pb-24 text-[#151920]">
+      {/* Subtle 6-Column White Desert Architectural Hairlines */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 hidden grid-cols-6 md:grid ${containerPad}`}
+      >
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-full border-s border-[#151920]/[0.055] last:border-e"
+          />
+        ))}
+      </div>
+
+      <div className={`relative z-10 pt-[82px] md:pt-[92px] ${containerPad}`}>
+        <header className="mb-10 border-b border-[#151920]/12 pb-8">
+          <div
+            className={`flex items-center justify-between border-b border-[#151920]/10 pb-2.5 text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}
+          >
+            <span>
+              {isAr
+                ? "الحجز المباشر · مركب نايل سيتي، الزمالك"
+                : "DIRECT RESERVATIONS · NILE CITY BOAT, ZAMALEK"}
+            </span>
+            <span className="hidden text-[#5A616D] sm:inline">
+              {isAr ? "يومياً من 8 ص حتى 4 فجراً" : "DAILY · 8:00 AM – 4:00 AM"}
+            </span>
+          </div>
+
+          <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <h1 className="font-display text-[2.5rem] font-normal italic leading-[1.05] text-[#151920] sm:text-5xl lg:text-[3.75rem]">
+                {isAr ? "احجز مكانك على النيل." : "Reserve Your Table."}
+              </h1>
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
+                {isAr
+                  ? "اختر الوجهة والوقت وتفضيل الجلسة ليصل طلبك مباشرة إلى مكتب الاستقبال المختص في دقائق."
+                  : "Select your riverfront setting, preferred hour, and seating mood — your brief goes straight to that venue's dedicated host desk."}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-6 text-xs text-[#5A616D]">
+              <div>
+                <p className={`text-[10px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "تأكيد فوري" : "DIRECT DESK"}
+                </p>
+                <p className="mt-0.5 font-medium text-[#151920]">
+                  {isAr ? "مباشرة مع استقبال كل تجربة" : "Routed to each venue's host"}
+                </p>
+              </div>
+              <div className="border-s border-[#151920]/12 ps-6">
+                <p className={`text-[10px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "الخدمة" : "ARRIVAL"}
+                </p>
+                <p className="mt-0.5 font-medium text-[#151920]">
+                  {isAr ? "مرسى نايل سيتي · الزمالك" : "Valet at Nile City Boat"}
+                </p>
+              </div>
+            </div>
+          </div>
         </header>
 
         <Suspense
           fallback={
-            <div className="rounded-3xl border border-white/10 bg-[#15100c] p-12 text-center text-sm text-white/50">
-              {isAr ? "جاري التحميل..." : "Loading reservations..."}
+            <div className="border border-[#151920]/12 bg-[#EFE9DE] p-12 text-center text-sm text-[#5A616D]">
+              {isAr ? "جاري تحميل نموذج الحجز..." : "Loading reservations studio..."}
             </div>
           }
         >

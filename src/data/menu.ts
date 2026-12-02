@@ -117,7 +117,7 @@ export const menuItems: MenuItem[] = [
       ar: "فطير مشلتت سخن ومورّق يُقدم مع عسل أبيض وعسل أسود وقشطة فلاحي.",
     },
     priceEgp: 550,
-    image: "/media/hero/main-terrace.jpg",
+    image: "/media/real/nile-breakfast-hd.jpg",
     tags: ["vegetarian", "signature"],
   },
   {
@@ -279,7 +279,7 @@ export const menuItems: MenuItem[] = [
       ar: "قطع دجاج مشوية طرية بصوص الميسو الغني والمتوازن.",
     },
     priceEgp: 600,
-    image: "/media/venues/elite/elite-night-dinner.jpg",
+    image: "/media/real/nile-steak-hd.jpg",
     tags: ["chicken"],
   },
   {
@@ -332,7 +332,7 @@ export const menuItems: MenuItem[] = [
       ar: "عجينة مخبوزة طازجة مع صوص طماطم إيطالي، جبن موزاريلا، وشرائح بيبروني بقري مدخن.",
     },
     priceEgp: 450,
-    image: "/media/venues/private-yacht/yacht-dining-table.jpg",
+    image: "/media/menu/main-kitchen.jpg",
     tags: ["meat", "signature"],
     featured: true,
   },
@@ -381,7 +381,7 @@ export const menuItems: MenuItem[] = [
       ar: "شرائح لحم مشوية مع بصل مكرمل وجبن ذائب في خبز محمص ويُقدم مع بطاطس مقلية.",
     },
     priceEgp: 600,
-    image: "/media/venues/elite/elite-window-feast.jpg",
+    image: "/media/real/cavo-kofta-hd.jpg",
     tags: ["meat"],
   },
   {
@@ -521,7 +521,7 @@ export const menuItems: MenuItem[] = [
       ar: "خلطة كافو الخاصة الأكثر طلباً مع متابعة مستمرة للفحم.",
     },
     priceEgp: 650,
-    image: "/media/venues/boat/nile-deck-night.jpg",
+    image: "/media/real/live-night-pergola-hd.jpg",
     tags: ["signature"],
   },
   {
