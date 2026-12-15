@@ -11,6 +11,8 @@ import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { CavoWelcomeIntro } from "@/components/CavoWelcomeIntro";
 import { Footer } from "@/components/Footer";
 import { LocaleDocumentSync } from "@/components/LocaleDocumentSync";
+import { EditorialCursor } from "@/components/motion/EditorialCursor";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { Navbar } from "@/components/Navbar";
 import { ReservationOverlay } from "@/components/ReservationOverlay";
 import { getSiteBaseUrl, siteConfig } from "@/data/site";
@@ -209,22 +211,29 @@ export default async function LocaleLayout({
           locale === "ar" ? "font-ar" : "font-en"
         }`}
       >
-        <div className="min-h-screen">
-          <AnalyticsScripts />
-          <LocaleDocumentSync locale={locale} dir={dir} />
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredGraph) }}
-          />
-          <a href="#main-content" className="cavo-skip-link">
-            {locale === "ar" ? "الانتقال إلى المحتوى" : "Skip to content"}
-          </a>
-          <Navbar locale={locale} />
-          <ReservationOverlay locale={locale} />
-          <CavoWelcomeIntro locale={locale} />
-          <main id="main-content">{children}</main>
-          <Footer locale={locale} />
-        </div>
+        <SmoothScrollProvider>
+          <div className="relative min-h-screen">
+            <div
+              aria-hidden="true"
+              className="cavo-grain pointer-events-none fixed inset-0 z-[1] opacity-[0.024]"
+            />
+            <AnalyticsScripts />
+            <LocaleDocumentSync locale={locale} dir={dir} />
+            <EditorialCursor locale={locale} />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredGraph) }}
+            />
+            <a href="#main-content" className="cavo-skip-link">
+              {locale === "ar" ? "الانتقال إلى المحتوى" : "Skip to content"}
+            </a>
+            <Navbar locale={locale} />
+            <ReservationOverlay locale={locale} />
+            <CavoWelcomeIntro locale={locale} />
+            <main id="main-content">{children}</main>
+            <Footer locale={locale} />
+          </div>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

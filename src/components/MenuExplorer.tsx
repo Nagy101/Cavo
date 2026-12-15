@@ -18,6 +18,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { motion } from "motion/react";
 import { openCavoReserve } from "@/components/ReservationOverlay";
 import {
   dietaryLabels,
@@ -357,7 +358,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
       : categoryTabs.find((t) => t.id === activeTab)?.fullLabel[locale] ?? "";
 
   // Shared outer container padding — leaves generous breathing room on desktop inline-end for the pinned RESERVE + tab
-  const containerPad = "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+  const containerPad = "mx-auto max-w-[1680px] px-5 md:px-10 lg:px-14";
 
   return (
     <div className="relative bg-[#F5F1E8] text-[#151920]">
@@ -515,7 +516,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
       {/* CHAPTER 2 — STICKY EDITORIAL CATEGORY RAIL WITH SCROLL FADE INDICATOR */}
       <nav
         aria-label={isAr ? "أقسام المنيو" : "Menu chapters"}
-        className="sticky top-[62px] z-30 border-y border-[#151920]/10 bg-[#F5F1E8]/96 backdrop-blur-md"
+        className="sticky top-[68px] z-30 border-y border-[#151920]/10 bg-[#F5F1E8]/96 backdrop-blur-md"
       >
         <div className="relative mx-auto max-w-[1680px]">
           <div className="cavo-no-scrollbar flex items-center gap-5 overflow-x-auto scroll-ps-5 px-5 md:px-10 lg:gap-6 lg:ps-14 lg:pe-16 xl:gap-7 xl:pe-20">
@@ -540,12 +541,14 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       {tab.count}
                     </span>
                   )}
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#6B4E34] transition-transform duration-300 origin-left rtl:origin-right ${
-                      active ? "scale-x-100" : "scale-x-0"
-                    }`}
-                  />
+                  {active && (
+                    <motion.span
+                      layoutId="menu-cat-bar"
+                      transition={{ type: "spring", duration: 0.35, bounce: 0.14 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#6B4E34]"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -1086,20 +1089,6 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                         <span>{isAr ? "أضف لحاسبة الطاولة" : "Add to Table Tray"}</span>
                       </button>
                     )}
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openCavoReserve(
-                          "main-restaurant",
-                          previewDish.name[locale]
-                        )
-                      }
-                      className={`inline-flex items-center gap-1.5 text-[11px] font-bold text-[#151920] transition hover:text-[#6B4E34] ${btnTrack}`}
-                    >
-                      <span>{isAr ? "احجز طاولة" : "Reserve"}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
-                    </button>
                   </div>
                 </div>
               </div>
@@ -1124,26 +1113,15 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={siteConfig.masterQrMenuUrl[locale]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`cavo-btn-bronze inline-flex h-11 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
-            >
-              <span>{isAr ? "فتح المنيو الكامل" : "Open Official QR Menu"}</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => openCavoReserve("main-restaurant")}
-              className={`cavo-btn-ink-outline inline-flex h-11 items-center gap-2 rounded-full px-6 text-[11px] font-bold ${btnTrack}`}
-            >
-              <span>{isAr ? "احجز طاولة" : "Reserve Table"}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
-            </button>
-          </div>
+          <a
+            href={siteConfig.masterQrMenuUrl[locale]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`cavo-btn-bronze inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
+          >
+            <span>{isAr ? "فتح المنيو الكامل" : "Open Official QR Menu"}</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </section>
 
@@ -1305,7 +1283,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div data-lenis-prevent className="flex-1 overflow-y-auto px-6 py-5">
           {trayEntries.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <Receipt className="mb-3 h-8 w-8 text-[#6B4E34]/45" />

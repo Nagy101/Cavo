@@ -4,6 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowUpRight, Check, MessageCircle, Phone } from "lucide-react";
 import { EventPlannerForm } from "@/components/EventPlannerForm";
+import { Magnetic } from "@/components/motion/Magnetic";
+import {
+  CurtainMediaFrame,
+  EditorialReveal,
+} from "@/components/motion/RevealStage";
+import { WebGLPhotoCurtain } from "@/components/motion/WebGLPhotoCurtain";
 import { buildWhatsAppUrl } from "@/data/site";
 import { privateYachtInquiryFormats } from "@/data/venues";
 import { isValidLocale, localePath } from "@/lib/i18n";
@@ -18,7 +24,7 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "المناسبات الخاصة واليخت | كافو آيلاند"
+        ? "المناسبات الخاصة واليخت"
         : "Private Events & Yachts by Cavo",
     description:
       locale === "ar"
@@ -124,13 +130,15 @@ export default async function PrivateEventsPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#charter-planner"
-                className={`cavo-btn-bronze inline-flex h-11 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
-              >
-                <span>{isAr ? "صمّم مناسبتك الآن" : "Plan Your Event"}</span>
-                <ArrowDown className="h-3.5 w-3.5" />
-              </a>
+              <Magnetic>
+                <a
+                  href="#charter-planner"
+                  className={`cavo-btn-bronze inline-flex h-11 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
+                >
+                  <span>{isAr ? "صمّم مناسبتك الآن" : "Plan Your Event"}</span>
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </a>
+              </Magnetic>
               <a
                 href={yachtWa}
                 target="_blank"
@@ -155,7 +163,11 @@ export default async function PrivateEventsPage({
           <div className="lg:col-span-6">
             <div className="border border-[#151920]/12 bg-[#EFE9DE] p-3 shadow-[0_32px_80px_-40px_rgba(21,25,32,0.28)] sm:p-4">
               <div className="grid grid-cols-12 gap-3">
-                <div className="relative col-span-12 aspect-[16/10] overflow-hidden bg-[#DDD5C7] sm:col-span-8 sm:aspect-[4/3]">
+                <CurtainMediaFrame
+                  cursor="view"
+                  parallax={false}
+                  className="col-span-12 aspect-[16/10] bg-[#DDD5C7] sm:col-span-8 sm:aspect-[4/3]"
+                >
                   <Image
                     src="/media/real/yacht-day-hd.jpg"
                     alt="Yachts by Cavo Daytime Nile Charter"
@@ -164,8 +176,13 @@ export default async function PrivateEventsPage({
                     sizes="(max-width: 1024px) 100vw, 35vw"
                     className="object-cover object-center"
                   />
-                </div>
-                <div className="relative col-span-12 aspect-[16/9] overflow-hidden bg-[#DDD5C7] sm:col-span-4 sm:aspect-auto">
+                  <WebGLPhotoCurtain src="/media/real/yacht-day-hd.jpg" intensity={0.85} />
+                </CurtainMediaFrame>
+                <CurtainMediaFrame
+                  cursor="view"
+                  parallax={false}
+                  className="col-span-12 aspect-[16/9] bg-[#DDD5C7] sm:col-span-4 sm:aspect-auto"
+                >
                   <Image
                     src="/media/real/yacht-night-hd.jpg"
                     alt="Yachts by Cavo Evening Cruise"
@@ -174,7 +191,8 @@ export default async function PrivateEventsPage({
                     sizes="(max-width: 1024px) 100vw, 20vw"
                     className="object-cover object-center"
                   />
-                </div>
+                  <WebGLPhotoCurtain src="/media/real/yacht-night-hd.jpg" intensity={0.85} />
+                </CurtainMediaFrame>
               </div>
               <div className="mt-3 flex items-center justify-between px-1 text-[11px] text-[#5A616D]">
                 <span className="font-display text-base italic text-[#151920]">
@@ -212,7 +230,7 @@ export default async function PrivateEventsPage({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+          <EditorialReveal className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {privateYachtInquiryFormats.map((fmt, idx) => (
               <div
                 key={fmt.id}
@@ -247,7 +265,7 @@ export default async function PrivateEventsPage({
                 </a>
               </div>
             ))}
-          </div>
+          </EditorialReveal>
         </div>
       </section>
 

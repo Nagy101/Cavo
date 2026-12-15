@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { faqItems } from "@/data/copy";
 import type { Locale } from "@/lib/i18n";
 
@@ -42,17 +43,29 @@ export function FaqAccordion({ locale }: { locale: Locale }) {
                 }`}
               >
                 <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-300 ${
+                  className={`h-4 w-4 transition-transform duration-300 ease-out ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />
               </span>
             </button>
-            {isOpen && (
-              <p className="mt-3 ps-7 text-sm leading-relaxed text-[#5A616D]">
-                {item.answer[locale]}
-              </p>
-            )}
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  key="answer"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p className="mt-3 ps-7 text-sm leading-relaxed text-[#5A616D]">
+                    {item.answer[locale]}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

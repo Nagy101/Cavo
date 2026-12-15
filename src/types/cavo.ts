@@ -113,6 +113,7 @@ export interface VirtualTour360Config {
   enabled: boolean;
   providerUrl: string | null;
   supportedVenues: VenueSlug[];
+  panoramas?: Partial<Record<VenueSlug, string>>;
 }
 
 export interface InteractiveSeatingConfig {

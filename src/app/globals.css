@@ -2,25 +2,48 @@
 
 /*
  * CAVO ISLAND — SUNLIT ALABASTER × ESPRESSO BRONZE × DEEP NILE INK
- * Inspired by Amazónico's tactile editorial luxury & White Desert's architectural calm.
+ * Editorial luxury tokens, motion physics, and first-class Arabic/RTL typographic craft.
  */
 :root {
   --cavo-alabaster: #f5f1e8;
+  --cavo-linen: #efe9de;
   --cavo-limestone: #ddd5c7;
   --cavo-ink: #151920;
   --cavo-ink-muted: #5a616d;
   --cavo-bronze: #6b4e34;
+  --cavo-bronze-hover: #543c26;
   --cavo-bronze-light: #c7a480;
   --cavo-hairline-light: rgba(21, 25, 32, 0.09);
   --cavo-hairline-dark: rgba(245, 241, 232, 0.11);
+
+  /* Calibrated Motion Curves (Emil Kowalski / Apple / Awwwards Editorial) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-silk: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
   html {
     background-color: var(--cavo-alabaster);
     color: var(--cavo-ink);
-    scroll-behavior: smooth;
     overflow-x: clip;
+    scroll-behavior: smooth;
+    caret-color: var(--cavo-bronze);
+  }
+
+  /* Prevent native smooth-scroll from fighting Lenis inertial scroll */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
@@ -29,6 +52,27 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cavo-bronze-light);
+    outline-offset: 3px;
   }
 }
 
@@ -44,13 +88,47 @@
   font-family: var(--font-cormorant), Georgia, serif;
 }
 
-html[lang="ar"] .font-display {
-  font-family: var(--font-amiri), var(--font-cairo), Georgia, serif;
-  font-style: normal;
-}
-
 .font-watermark {
   font-family: var(--font-anton), Impact, sans-serif;
+}
+
+/* ================= ARABIC / RTL TYPOGRAPHIC DISCIPLINE ================= */
+/* Arabic is a connected cursive script: NEVER apply positive/negative tracking or faux italics. */
+html[lang="ar"] .font-display {
+  font-family: var(--font-amiri), var(--font-cairo), Georgia, serif;
+  font-style: normal !important;
+  line-height: 1.24;
+}
+
+html[lang="ar"] body,
+html[lang="ar"] p,
+html[lang="ar"] span,
+html[lang="ar"] a,
+html[lang="ar"] button,
+html[lang="ar"] li,
+html[lang="ar"] label,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+  letter-spacing: 0 !important;
+}
+
+/* Preserve tracked LTR coordinates, phone numbers, and Latin display marks only (never stretch Arabic .font-mono) */
+html[lang="ar"] [dir="ltr"],
+html[lang="ar"] [dir="ltr"] *,
+html[lang="ar"] .cavo-latin-track {
+  letter-spacing: 0.14em !important;
+}
+
+html[lang="ar"] .font-watermark {
+  letter-spacing: -0.01em !important;
+}
+
+/* Subtle photographic print-grain overlay (zero layout cost) */
+.cavo-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
 /* Tactile CAVO organic plaster wave texture — mathematically seamless 320x180 periodic tile */
@@ -66,71 +144,127 @@ html[lang="ar"] .font-display {
   background-size: 320px 180px;
 }
 
-/* Signature Buttons */
+/* ================= SIGNATURE INTERACTIVE BUTTONS ================= */
 .cavo-btn-bronze {
+  position: relative;
+  overflow: hidden;
   background-color: #6b4e34;
   color: #f5f1e8;
-  transition: background-color 240ms ease, transform 220ms ease, box-shadow 260ms ease;
+  transition: background-color 220ms var(--ease-ui), transform 160ms var(--ease-ui), box-shadow 260ms var(--ease-ui);
 }
 
-.cavo-btn-bronze:hover {
-  background-color: #553d27;
-  box-shadow: 0 14px 34px -14px rgba(107, 78, 52, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .cavo-btn-bronze:hover {
+    background-color: #543c26;
+    box-shadow: 0 16px 36px -14px rgba(107, 78, 52, 0.52);
+  }
 }
 
 .cavo-btn-bronze:active {
-  transform: scale(0.98);
+  transform: scale(0.975);
 }
 
 .cavo-btn-alabaster {
+  position: relative;
+  overflow: hidden;
   background-color: #f5f1e8;
   color: #151920;
-  transition: background-color 240ms ease, transform 220ms ease, box-shadow 260ms ease;
+  transition: background-color 220ms var(--ease-ui), transform 160ms var(--ease-ui), box-shadow 260ms var(--ease-ui);
 }
 
-.cavo-btn-alabaster:hover {
-  background-color: #ffffff;
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.45);
+@media (hover: hover) and (pointer: fine) {
+  .cavo-btn-alabaster:hover {
+    background-color: #ffffff;
+    box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.cavo-btn-alabaster:active {
+  transform: scale(0.975);
 }
 
 .cavo-btn-ink-outline {
   border: 1px solid rgba(21, 25, 32, 0.25);
   color: #151920;
   background: transparent;
-  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+  transition: border-color 200ms var(--ease-ui), background-color 200ms var(--ease-ui), color 200ms var(--ease-ui), transform 160ms var(--ease-ui);
 }
 
-.cavo-btn-ink-outline:hover {
-  border-color: #6b4e34;
-  background-color: rgba(107, 78, 52, 0.08);
-  color: #6b4e34;
+@media (hover: hover) and (pointer: fine) {
+  .cavo-btn-ink-outline:hover {
+    border-color: #6b4e34;
+    background-color: rgba(107, 78, 52, 0.08);
+    color: #6b4e34;
+  }
+}
+
+.cavo-btn-ink-outline:active {
+  transform: scale(0.98);
 }
 
 .cavo-btn-primary {
   background-color: #c7a480;
   color: #151920;
-  transition: filter 220ms ease, transform 220ms ease;
+  transition: filter 200ms var(--ease-ui), transform 160ms var(--ease-ui);
 }
-.cavo-btn-primary:hover {
-  filter: brightness(1.07);
+
+@media (hover: hover) and (pointer: fine) {
+  .cavo-btn-primary:hover {
+    filter: brightness(1.07);
+  }
+}
+
+.cavo-btn-primary:active {
+  transform: scale(0.975);
 }
 
 .cavo-btn-ghost {
-  border: 1px solid rgba(245, 241, 232, 0.24);
+  border: 1px solid rgba(245, 241, 232, 0.26);
   color: #f5f1e8;
-  background: rgba(21, 25, 32, 0.35);
+  background: rgba(21, 25, 32, 0.38);
   backdrop-filter: blur(10px);
-  transition: border-color 220ms ease, background-color 220ms ease;
+  transition: border-color 200ms var(--ease-ui), background-color 200ms var(--ease-ui), transform 160ms var(--ease-ui);
 }
-.cavo-btn-ghost:hover {
-  border-color: #c7a480;
-  background: rgba(245, 241, 232, 0.12);
+
+@media (hover: hover) and (pointer: fine) {
+  .cavo-btn-ghost:hover {
+    border-color: #c7a480;
+    background: rgba(245, 241, 232, 0.14);
+  }
+}
+
+.cavo-btn-ghost:active {
+  transform: scale(0.98);
+}
+
+/* Signature editorial underline draw */
+.cavo-link-underline {
+  position: relative;
+}
+
+.cavo-link-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: inline-end;
+  transition: transform 340ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cavo-link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: inline-start;
+  }
 }
 
 .cavo-skip-link {
   position: fixed;
   top: -120px;
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 95;
   border-radius: 9999px;
   background: #151920;
@@ -138,13 +272,13 @@ html[lang="ar"] .font-display {
   padding: 10px 18px;
   font-size: 12px;
   font-weight: 700;
-  transition: top 180ms ease;
+  transition: top 180ms var(--ease-ui);
 }
 .cavo-skip-link:focus {
   top: 16px;
 }
 
-/* ================= CONTINUOUS SENSORY MARQUEE (AMAZÓNICO SECTION 3) ================= */
+/* ================= CONTINUOUS SENSORY MARQUEE ================= */
 @keyframes sensoryTrack {
   0% {
     transform: translate3d(0, 0, 0);
@@ -158,17 +292,18 @@ html[lang="ar"] .font-display {
   display: flex;
   width: max-content;
   animation: sensoryTrack 48s linear infinite;
+  will-change: transform;
 }
 
 .cavo-sensory-marquee:hover {
   animation-play-state: paused;
 }
 
-/* ================= SUBTLE REVEAL ANIMATIONS ================= */
+/* ================= CALIBRATED ENTRANCE KEYFRAMES ================= */
 @keyframes cavoRise {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;
@@ -177,13 +312,13 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-content-in {
-  animation: cavoRise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoRise 680ms var(--ease-out-expo) both;
 }
 
 @keyframes cavoCardCascade {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(12px) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -192,13 +327,13 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-card-in {
-  animation: cavoCardCascade 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoCardCascade 420ms var(--ease-out-expo) both;
 }
 
 @keyframes cavoDishReveal {
   0% {
     opacity: 0;
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
   100% {
     opacity: 1;
@@ -207,13 +342,13 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-dish-reveal {
-  animation: cavoDishReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoDishReveal 460ms var(--ease-out-expo) both;
 }
 
 @keyframes cavoMenuRow {
   0% {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -222,17 +357,13 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-menu-row {
-  animation: cavoMenuRow 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoMenuRow 340ms var(--ease-out-expo) both;
 }
 
 @keyframes cavoTraySpring {
   0% {
     opacity: 0;
-    transform: translateY(22px) scale(0.92);
-  }
-  70% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.02);
+    transform: translateY(18px) scale(0.94);
   }
   100% {
     opacity: 1;
@@ -241,13 +372,13 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-tray-pop {
-  animation: cavoTraySpring 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoTraySpring 320ms var(--ease-out-expo) both;
 }
 
 @keyframes cavoSheetEnter {
   0% {
-    opacity: 0.94;
-    transform: translateY(18px) scale(0.985);
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
   }
   100% {
     opacity: 1;
@@ -256,7 +387,34 @@ html[lang="ar"] .font-display {
 }
 
 .cavo-sheet-in {
-  animation: cavoSheetEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cavoSheetEnter 260ms var(--ease-drawer) both;
+}
+
+@keyframes cavoScrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.2;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
+  }
+}
+
+.cavo-scroll-pulse {
+  animation: cavoScrollLine 2.4s var(--ease-in-out-silk) infinite;
 }
 
 .cavo-no-scrollbar::-webkit-scrollbar {
@@ -281,21 +439,25 @@ html[lang="ar"] .font-display {
   background: #f5f1e8;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(107, 78, 52, 0.32);
+  background: rgba(107, 78, 52, 0.34);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(107, 78, 52, 0.6);
+  background: rgba(107, 78, 52, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .cavo-sensory-marquee,
   .cavo-content-in,
   .cavo-card-in,
   .cavo-dish-reveal,
   .cavo-menu-row,
   .cavo-tray-pop,
-  .cavo-sheet-in {
+  .cavo-sheet-in,
+  .cavo-scroll-pulse {
     animation: none !important;
   }
 }

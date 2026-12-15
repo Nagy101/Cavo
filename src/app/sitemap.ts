@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getSiteBaseUrl } from "@/data/site";
-import { venues } from "@/data/venues";
 import { locales } from "@/lib/i18n";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -10,18 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/experiences",
     "/menu",
-    "/private-events",
     "/gallery",
     "/contact",
-    "/book",
   ];
-
-  const venuePaths = venues.map((v) => `/experiences/${v.slug}`);
-  const allPaths = [...staticPaths, ...venuePaths];
 
   const entries: MetadataRoute.Sitemap = [];
   for (const locale of locales) {
-    for (const subPath of allPaths) {
+    for (const subPath of staticPaths) {
       entries.push({
         url: `${baseUrl}/${locale}${subPath}`,
         lastModified: new Date(),

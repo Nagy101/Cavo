@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Film, Image as ImageIcon, Maximize2, Play, X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { WebGLPhotoCurtain } from "@/components/motion/WebGLPhotoCurtain";
 import {
   galleryCategories,
   galleryItems,
@@ -31,7 +33,7 @@ export function GalleryGrid({
 
   const microTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.2em]";
   const containerPad =
-    "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+    "mx-auto max-w-[1680px] px-5 md:px-10 lg:px-14";
 
   const categoryCounts = useMemo(() => {
     const map = new Map<string, number>();
@@ -109,7 +111,7 @@ export function GalleryGrid({
       {showFilters && (
         <nav
           aria-label={isAr ? "تصنيفات المعرض" : "Gallery chapters"}
-          className="sticky top-[62px] z-30 border-y border-[#151920]/10 bg-[#F5F1E8]/96 backdrop-blur-md"
+          className="sticky top-[68px] z-30 border-y border-[#151920]/10 bg-[#F5F1E8]/96 backdrop-blur-md"
         >
           <div
             className={`flex flex-col gap-2 py-0 sm:flex-row sm:items-center sm:justify-between ${containerPad}`}
@@ -138,12 +140,14 @@ export function GalleryGrid({
                     <span className="ms-1.5 font-mono text-[10px] tabular-nums text-[#6B4E34]/75">
                       {count}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-0 bottom-0 h-[2px] bg-[#6B4E34] transition-transform duration-300 origin-left rtl:origin-right ${
-                        active ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
+                    {active && (
+                      <motion.span
+                        layoutId="gallery-cat-bar"
+                        transition={{ type: "spring", duration: 0.36, bounce: 0.14 }}
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[#6B4E34]"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -172,14 +176,21 @@ export function GalleryGrid({
                       setActiveIdx(null);
                     }}
                     aria-pressed={active}
-                    className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition-all ${
+                    className={`relative inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold transition-colors ${
                       active
-                        ? "bg-[#151920] text-[#F5F1E8] shadow-sm"
+                        ? "text-[#F5F1E8]"
                         : "text-[#5A616D] hover:text-[#151920]"
                     }`}
                   >
-                    {Icon && <Icon className="h-3 w-3" />}
-                    <span>{label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="gallery-media-pill"
+                        transition={{ type: "spring", duration: 0.32, bounce: 0.14 }}
+                        className="absolute inset-0 rounded-full bg-[#151920] shadow-sm"
+                      />
+                    )}
+                    {Icon && <Icon className="relative z-10 h-3 w-3" />}
+                    <span className="relative z-10">{label}</span>
                   </button>
                 );
               })}
@@ -219,6 +230,7 @@ export function GalleryGrid({
                 <button
                   key={item.id}
                   type="button"
+                  data-cursor={item.mediaType === "video" ? "play" : "view"}
                   onClick={() => setActiveIdx(idx)}
                   style={{ animationDelay: `${Math.min(idx, 10) * 35}ms` }}
                   className={`cavo-card-in group flex flex-col overflow-hidden border border-[#151920]/10 bg-[#EFE9DE] p-2.5 text-start transition-all duration-300 hover:border-[#6B4E34]/45 hover:shadow-[0_26px_60px_-32px_rgba(21,25,32,0.28)] ${getEditorialSpan(
@@ -242,6 +254,9 @@ export function GalleryGrid({
                       }
                       className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
+                    {isLead && item.mediaType === "image" && (
+                      <WebGLPhotoCurtain src={thumbSrc} intensity={0.8} />
+                    )}
 
                     {/* Subtle Top-Start Frame Number / Film Tag */}
                     <div className="absolute top-3 start-3 flex items-center gap-1.5">
@@ -303,122 +318,136 @@ export function GalleryGrid({
         )}
       </section>
 
-      {/* DEEP NILE INK CINEMA LIGHTBOX (PORTALED TO BODY ABOVE FIXED HEADER & RESERVE TAB) */}
-      {activeItem &&
-        activeIdx !== null &&
-        typeof document !== "undefined" &&
+      {/* DEEP NILE INK CINEMA LIGHTBOX (PORTALED WITH MOTION TRANSITION) */}
+      {typeof document !== "undefined" &&
         createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeItem.title[locale]}
-            onClick={() => setActiveIdx(null)}
-            className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#151920]/96 p-4 text-[#F5F1E8] backdrop-blur-xl sm:p-8"
-          >
-            {/* Top Bar */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="mx-auto flex w-full max-w-6xl items-center justify-between"
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  dir="ltr"
-                  className="font-mono text-xs font-semibold tabular-nums text-[#C7A480]"
-                >
-                  {String(activeIdx + 1).padStart(2, "0")} /{" "}
-                  {String(displayed.length).padStart(2, "0")}
-                </span>
-                <span className="h-3 w-px bg-[#F5F1E8]/20" />
-                <span
-                  className={`text-[10.5px] font-bold text-[#F5F1E8]/75 ${microTrack}`}
-                >
-                  {activeItem.venueTag[locale]}
-                </span>
-              </div>
-
-              <button
-                type="button"
+          <AnimatePresence>
+            {activeItem && activeIdx !== null && (
+              <motion.div
+                key="gallery-lightbox"
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeItem.title[locale]}
+                data-lenis-prevent
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.24 }}
                 onClick={() => setActiveIdx(null)}
-                aria-label={isAr ? "إغلاق" : "Close"}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#F5F1E8]/8 text-[#F5F1E8] transition hover:border-[#C7A480] hover:bg-[#F5F1E8]/16"
+                className="fixed inset-0 z-[120] flex flex-col justify-between bg-[#151920]/96 p-4 text-[#F5F1E8] backdrop-blur-xl sm:p-8"
               >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            {/* Center Stage with Side Controls */}
-            <div className="relative mx-auto my-4 flex w-full max-w-6xl flex-1 items-center justify-center">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveIdx(
-                    (activeIdx - 1 + displayed.length) % displayed.length
-                  );
-                }}
-                aria-label={isAr ? "السابق" : "Previous"}
-                className="absolute start-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#151920]/70 text-[#F5F1E8] backdrop-blur-md transition hover:border-[#C7A480] hover:bg-[#6B4E34]"
-              >
-                <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
-              </button>
-
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="mx-12 flex w-full max-w-4xl items-center justify-center sm:mx-16"
-              >
-                {activeItem.mediaType === "video" ? (
-                  <div className="aspect-video max-h-[68vh] w-full overflow-hidden border border-[#F5F1E8]/15 bg-black">
-                    <video
-                      key={activeItem.src}
-                      src={activeItem.src}
-                      poster={activeItem.poster}
-                      autoPlay
-                      muted
-                      playsInline
-                      controls
-                      className="h-full w-full object-contain"
-                    />
+                {/* Top Bar */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="mx-auto flex w-full max-w-6xl items-center justify-between"
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      dir="ltr"
+                      className="font-mono text-xs font-semibold tabular-nums text-[#C7A480]"
+                    >
+                      {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                      {String(displayed.length).padStart(2, "0")}
+                    </span>
+                    <span className="h-3 w-px bg-[#F5F1E8]/20" />
+                    <span
+                      className={`text-[10.5px] font-bold text-[#F5F1E8]/75 ${microTrack}`}
+                    >
+                      {activeItem.venueTag[locale]}
+                    </span>
                   </div>
-                ) : (
-                  <div className="relative h-[64vh] w-full sm:h-[68vh]">
-                    <Image
-                      key={activeItem.src}
-                      src={activeItem.src}
-                      alt={activeItem.title[locale]}
-                      fill
-                      sizes="90vw"
-                      className="cavo-dish-reveal object-contain"
-                    />
+
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx(null)}
+                    aria-label={isAr ? "إغلاق" : "Close"}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#F5F1E8]/8 text-[#F5F1E8] transition hover:border-[#C7A480] hover:bg-[#F5F1E8]/16 active:scale-95"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {/* Center Stage with Side Controls */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative mx-auto my-4 flex w-full max-w-6xl flex-1 items-center justify-center"
+                >
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIdx(
+                        (activeIdx - 1 + displayed.length) % displayed.length
+                      );
+                    }}
+                    aria-label={isAr ? "السابق" : "Previous"}
+                    className="absolute start-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#151920]/70 text-[#F5F1E8] backdrop-blur-md transition hover:border-[#C7A480] hover:bg-[#6B4E34] active:scale-95"
+                  >
+                    <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+                  </button>
+
+                  <div
+                    onClick={(e) => e.stopPropagation()}
+                    className="mx-12 flex w-full max-w-4xl items-center justify-center sm:mx-16"
+                  >
+                    {activeItem.mediaType === "video" ? (
+                      <div className="aspect-video max-h-[68vh] w-full overflow-hidden border border-[#F5F1E8]/15 bg-black">
+                        <video
+                          key={activeItem.src}
+                          src={activeItem.src}
+                          poster={activeItem.poster}
+                          autoPlay
+                          muted
+                          playsInline
+                          controls
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative h-[64vh] w-full sm:h-[68vh]">
+                        <Image
+                          key={activeItem.src}
+                          src={activeItem.src}
+                          alt={activeItem.title[locale]}
+                          fill
+                          sizes="90vw"
+                          className="cavo-dish-reveal object-contain"
+                        />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveIdx((activeIdx + 1) % displayed.length);
-                }}
-                aria-label={isAr ? "التالي" : "Next"}
-                className="absolute end-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#151920]/70 text-[#F5F1E8] backdrop-blur-md transition hover:border-[#C7A480] hover:bg-[#6B4E34]"
-              >
-                <ChevronRight className="h-5 w-5 rtl:rotate-180" />
-              </button>
-            </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIdx((activeIdx + 1) % displayed.length);
+                    }}
+                    aria-label={isAr ? "التالي" : "Next"}
+                    className="absolute end-0 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#F5F1E8]/20 bg-[#151920]/70 text-[#F5F1E8] backdrop-blur-md transition hover:border-[#C7A480] hover:bg-[#6B4E34] active:scale-95"
+                  >
+                    <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+                  </button>
+                </motion.div>
 
-            {/* Bottom Editorial Caption Plate */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="mx-auto w-full max-w-2xl border-t border-[#F5F1E8]/12 pt-4 text-center"
-            >
-              <h3 className="font-display text-2xl font-normal italic text-[#F5F1E8] sm:text-3xl">
-                {activeItem.title[locale]}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#F5F1E8]/68 sm:text-sm">
-                {activeItem.caption[locale]}
-              </p>
-            </div>
-          </div>,
+                {/* Bottom Editorial Caption Plate */}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="mx-auto w-full max-w-2xl border-t border-[#F5F1E8]/12 pt-4 text-center"
+                >
+                  <h3 className="font-display text-2xl font-normal italic text-[#F5F1E8] sm:text-3xl">
+                    {activeItem.title[locale]}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#F5F1E8]/68 sm:text-sm">
+                    {activeItem.caption[locale]}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
           document.body
         )}
     </div>

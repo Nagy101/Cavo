@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
-import { openCavoReserve } from "@/components/ReservationOverlay";
+import { ArrowUpRight } from "lucide-react";
+import {
+  CurtainMediaFrame,
+  EditorialReveal,
+} from "@/components/motion/RevealStage";
+import { WebGLPhotoCurtain } from "@/components/motion/WebGLPhotoCurtain";
 import { venues, type VenueSlug } from "@/data/venues";
 import { localePath, type Locale } from "@/lib/i18n";
 
@@ -15,13 +19,6 @@ interface VenueRowVisual {
   sizes: string;
 }
 
-/**
- * Exact native aspect ratios (0% crop, 0% zoom) in compact museum-matted frames:
- * - 01 Main Restaurant: 1600x900 (16:9 landscape)
- * - 02 The Boat:        1280x854 (3:2 landscape)
- * - 03 Private Yacht:   1350x1800 (3:4 portrait)
- * - 04 CAVO Elite:      1080x1440 (3:4 portrait)
- */
 const VENUE_VISUALS: Record<VenueSlug, VenueRowVisual> = {
   "main-restaurant": {
     image: "/media/real/nile-panorama-hd.jpg",
@@ -54,10 +51,9 @@ const VENUE_VISUALS: Record<VenueSlug, VenueRowVisual> = {
 };
 
 /**
- * CHAPTER 4 — OPEN FLOATING ALTERNATING LEFT/RIGHT EDITORIAL ROWS ("واحد شمال وواحد يمين")
- * - Breathes directly on Sunlit Alabaster (#F5F1E8) with ZERO heavy grey enclosing card box.
- * - Spans the full widescreen max-w-[1680px] container cleanly (no empty side voids on 1600/1920px screens).
- * - Compact vertical cadence (~360–410px per row) + exact native real HD proportions (0% zoom / 0% crop).
+ * CHAPTER 4 — CLEAN EDITORIAL PREVIEW OF CAVO'S 4 WORLDS
+ * Keeps Home uncluttered (no 4 repeated Reserve buttons or phone blocks);
+ * each world leads smoothly into the unified Experiences & Events page where full details & booking live.
  */
 export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
   const isAr = locale === "ar";
@@ -66,22 +62,25 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
     <div className="divide-y divide-[#151920]/12">
       {venues.map((venue, idx) => {
         const visual = VENUE_VISUALS[venue.slug];
-        const isReversed = idx % 2 === 1; // 01 Left, 02 Right, 03 Left, 04 Right
+        const isReversed = idx % 2 === 1;
+        const venueHref = localePath(locale, `experiences?venue=${venue.slug}`);
 
         return (
           <article
             key={venue.slug}
-            className={`group flex flex-col items-center gap-8 py-9 first:pt-2 last:pb-2 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16 lg:py-11 ${
+            className={`group flex flex-col items-center gap-8 py-10 first:pt-2 last:pb-2 md:flex-row md:items-center md:justify-between md:gap-12 lg:gap-16 lg:py-13 ${
               isReversed ? "md:flex-row-reverse" : ""
             }`}
           >
-            {/* MUSEUM-MATTED FINE-ART PHOTOGRAPH FRAME (EXACT NATIVE RATIO) */}
+            {/* MUSEUM-MATTED REAL HD PHOTOGRAPH WITH CURTAIN REVEAL + WEBGL SHADER */}
             <Link
-              href={localePath(locale, `experiences/${venue.slug}`)}
-              className={`block shrink-0 border border-[#151920]/10 bg-[#EFE9DE] p-2.5 shadow-[0_22px_55px_-28px_rgba(21,25,32,0.22)] transition-all duration-500 group-hover:border-[#6B4E34]/45 ${visual.widthClass}`}
+              href={venueHref}
+              data-cursor="explore"
+              className={`block shrink-0 border border-[#151920]/10 bg-[#EFE9DE] p-2.5 shadow-[0_24px_60px_-28px_rgba(21,25,32,0.22)] transition-all duration-500 group-hover:border-[#6B4E34]/45 group-hover:shadow-[0_32px_70px_-30px_rgba(107,78,52,0.28)] ${visual.widthClass}`}
             >
-              <div
-                className={`relative w-full overflow-hidden bg-[#DDD5C7] ${visual.aspectClass}`}
+              <CurtainMediaFrame
+                cursor="explore"
+                className={`w-full bg-[#DDD5C7] ${visual.aspectClass}`}
               >
                 <Image
                   src={visual.image}
@@ -91,31 +90,36 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
                   sizes={visual.sizes}
                   className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
                 />
-                <span className="absolute top-3 start-3 bg-[#F5F1E8]/94 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#151920]">
+                <WebGLPhotoCurtain src={visual.image} intensity={0.95} />
+                <span
+                  dir="ltr"
+                  className="absolute top-3 start-3 z-10 bg-[#F5F1E8]/94 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.2em] text-[#151920]"
+                >
                   {venue.number}
                 </span>
-              </div>
+              </CurtainMediaFrame>
             </Link>
 
-            {/* OPEN EDITORIAL STORY BLOCK DIRECTLY ON SUNLIT ALABASTER */}
-            <div className="w-full flex-1">
+            {/* SERENE EDITORIAL STORY BLOCK */}
+            <EditorialReveal className="w-full flex-1" delay={0.05} y={20}>
               <div className="max-w-2xl">
                 <div className="flex items-baseline gap-3.5">
                   <span
                     aria-hidden="true"
-                    className="font-display text-5xl font-normal leading-none text-[#6B4E34]/22"
+                    className="font-display text-5xl font-normal leading-none tabular-nums text-[#6B4E34]/22"
                   >
                     {venue.number}
                   </span>
-                  <p className="text-[10.5px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
+                  <p
+                    className={`text-[11px] font-bold text-[#6B4E34] ${
+                      isAr ? "" : "uppercase tracking-[0.26em]"
+                    }`}
+                  >
                     {venue.role[locale]}
                   </p>
                 </div>
 
-                <Link
-                  href={localePath(locale, `experiences/${venue.slug}`)}
-                  className="mt-2 block"
-                >
+                <Link href={venueHref} className="mt-2 block">
                   <h3 className="font-display text-4xl font-normal italic leading-[1.08] text-[#151920] transition-colors duration-300 group-hover:text-[#6B4E34] sm:text-5xl">
                     {venue.name[locale]}
                   </h3>
@@ -129,44 +133,28 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
                   {venue.bestFor[locale].slice(0, 3).map((tag) => (
                     <span
                       key={tag}
-                      className="border border-[#151920]/12 bg-[#EFE9DE]/80 px-3 py-1 text-[11px] font-medium text-[#151920]/80"
+                      className="border border-[#151920]/12 bg-[#EFE9DE]/80 px-3 py-1 text-[11px] font-medium text-[#151920]/82"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[#151920]/10 py-3 text-xs text-[#5A616D]">
-                  <span>{venue.hours[locale]}</span>
-                  <a
-                    href={`tel:${venue.phoneDisplay.replace(/\s+/g, "")}`}
-                    dir="ltr"
-                    className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#6B4E34] transition hover:text-[#151920]"
-                  >
-                    <Phone className="h-3 w-3" />
-                    <span>{venue.phoneDisplay}</span>
-                  </a>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center gap-5">
-                  <button
-                    type="button"
-                    onClick={() => openCavoReserve(venue.slug)}
-                    className="cavo-btn-bronze inline-flex h-11 items-center rounded-full px-7 text-[11px] font-bold uppercase tracking-[0.2em]"
-                  >
-                    {isAr ? "احجز الآن" : "Reserve"}
-                  </button>
-
+                <div className="mt-6">
                   <Link
-                    href={localePath(locale, `experiences/${venue.slug}`)}
-                    className="inline-flex items-center gap-1.5 border-b border-[#151920]/35 pb-0.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#151920] transition hover:border-[#6B4E34] hover:text-[#6B4E34]"
+                    href={venueHref}
+                    className={`cavo-link-underline inline-flex items-center gap-2 border-b border-[#151920]/35 pb-1 text-[11px] font-bold text-[#151920] transition hover:border-[#6B4E34] hover:text-[#6B4E34] ${
+                      isAr ? "" : "uppercase tracking-[0.22em]"
+                    }`}
                   >
-                    <span>{isAr ? "استكشف التفاصيل" : "Explore Venue"}</span>
+                    <span>
+                      {isAr ? "التفاصيل والحجز" : "Explore Details & Reserve"}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                   </Link>
                 </div>
               </div>
-            </div>
+            </EditorialReveal>
           </article>
         );
       })}

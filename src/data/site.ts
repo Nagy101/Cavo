@@ -12,7 +12,8 @@ export const futureFeaturesConfig: FutureFeaturesConfig = {
   virtualTour360: {
     enabled: false,
     providerUrl: null,
-    supportedVenues: ["main-restaurant", "private-yacht"],
+    supportedVenues: ["main-restaurant", "boat", "private-yacht", "elite"],
+    panoramas: {},
   },
   interactiveSeatingLive: {
     enabled: false,

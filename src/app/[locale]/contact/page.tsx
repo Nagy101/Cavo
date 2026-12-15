@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Compass, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { EditorialReveal } from "@/components/motion/RevealStage";
 import { NileMapEmbed } from "@/components/NileMapEmbed";
 import { VisitContactForm } from "@/components/VisitContactForm";
 import { buildWhatsAppUrl, siteConfig } from "@/data/site";
@@ -15,10 +16,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   return {
-    title:
-      locale === "ar"
-        ? "تواصل معنا والموقع | كافو آيلاند"
-        : "Contact & Arrival | CAVO Island",
+    title: locale === "ar" ? "تواصل معنا والموقع" : "Contact & Arrival",
     description:
       locale === "ar"
         ? "موقع كافو آيلاند على مركب نايل سيتي بالزمالك، أرقام الاستقبال والواتساب، ومواعيد العمل اليومية."
@@ -42,7 +40,7 @@ export default async function ContactPage({
   const eyebrowTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.26em]";
   const btnTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.18em]";
   const containerPad =
-    "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+    "mx-auto max-w-[1680px] px-5 md:px-10 lg:px-14";
 
   return (
     <div className="relative min-h-screen bg-[#F5F1E8] pb-24 text-[#151920]">
@@ -85,21 +83,10 @@ export default async function ContactPage({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={siteConfig.mapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`cavo-btn-bronze inline-flex h-10 items-center gap-2 rounded-full px-6 text-[11px] font-bold ${btnTrack}`}
-              >
-                <Compass className="h-3.5 w-3.5" />
-                <span>{isAr ? "الاتجاهات على الخريطة" : "Get Directions"}</span>
-              </a>
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A616D]">
-                <MapPin className="h-3.5 w-3.5 text-[#6B4E34]" />
-                {siteConfig.address[locale]}
-              </span>
-            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5A616D]">
+              <MapPin className="h-3.5 w-3.5 text-[#6B4E34]" />
+              {siteConfig.address[locale]}
+            </span>
           </div>
         </header>
 
@@ -164,36 +151,32 @@ export default async function ContactPage({
                 <Mail className="h-4 w-4 text-[#6B4E34]" />
                 {siteConfig.email}
               </a>
-              <a
-                href={siteConfig.mapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#6B4E34] transition hover:text-[#151920]"
-              >
-                <Compass className="h-3.5 w-3.5" />
-                <span>{isAr ? "افتح خرائط جوجل" : "Open Directions"}</span>
-              </a>
+              <span className="text-[#5A616D]">
+                {siteConfig.hours[locale]}
+              </span>
             </div>
           </div>
         </section>
 
         {/* CHAPTER 3 — DIRECT MESSAGE STUDIO + CALM EDITORIAL FAQ */}
-        <section className="grid items-start gap-10 border-t border-[#151920]/12 pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <VisitContactForm locale={locale} />
-          </div>
-          <div className="space-y-4 lg:col-span-7">
-            <div>
-              <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-                {isAr ? "الأسئلة الشائعة" : "FREQUENT QUESTIONS"}
-              </p>
-              <h2 className="font-display mt-1 text-3xl font-normal italic text-[#151920]">
-                {isAr ? "كل ما تحتاج معرفته قبل الزيارة." : "Before Your Visit."}
-              </h2>
+        <EditorialReveal>
+          <section className="grid items-start gap-10 border-t border-[#151920]/12 pt-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <VisitContactForm locale={locale} />
             </div>
-            <FaqAccordion locale={locale} />
-          </div>
-        </section>
+            <div className="space-y-4 lg:col-span-7">
+              <div>
+                <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
+                  {isAr ? "الأسئلة الشائعة" : "FREQUENT QUESTIONS"}
+                </p>
+                <h2 className="font-display mt-1 text-3xl font-normal italic text-[#151920]">
+                  {isAr ? "كل ما تحتاج معرفته قبل الزيارة." : "Before Your Visit."}
+                </h2>
+              </div>
+              <FaqAccordion locale={locale} />
+            </div>
+          </section>
+        </EditorialReveal>
       </div>
     </div>
   );

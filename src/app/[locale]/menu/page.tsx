@@ -15,8 +15,8 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "المنيو والأسعار | كافو آيلاند"
-        : "Interactive Digital Menu & Bill Estimator",
+        ? "المنيو والأسعار"
+        : "Menu & Bill Estimator",
     description:
       locale === "ar"
         ? "تصفح منيو كافو آيلاند بالأسعار بالجنيه المصري، مختارات الشيف، وحاسبة الفاتورة شاملة الخدمة والضريبة وتقسيم الحساب."

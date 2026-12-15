@@ -84,6 +84,21 @@ const nextConfig: NextConfig = {
         destination: "/:locale/contact",
         permanent: true,
       },
+      {
+        source: "/:locale(en|ar)/private-events",
+        destination: "/:locale/experiences#private-events",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar)/book",
+        destination: "/:locale/experiences?reserve=1",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|ar)/experiences/:slug(main-restaurant|boat|private-yacht|elite)",
+        destination: "/:locale/experiences?venue=:slug",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {

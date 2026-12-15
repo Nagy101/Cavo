@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExperiencesInteractiveHub } from "@/components/ExperiencesInteractiveHub";
@@ -13,12 +14,12 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "تجارب كافو الأربع على النيل"
-        : "Interactive Tour of Our Four Nile Experiences",
+        ? "التجارب والمناسبات الخاصة"
+        : "Experiences & Private Events",
     description:
       locale === "ar"
-        ? "تعرّف على الفرق بين المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت في الزمالك: الجلسات، الأطباق، والحجز المباشر."
-        : "Explore and compare Main Restaurant, Boat, Private Yacht, and CAVO Elite aboard Nile City Boat, Zamalek: seating zones, menu pairings, and direct booking.",
+        ? "تعرّف على تجارب كافو الأربع على النيل في الزمالك والمناسبات الخاصة واليخوت مع الحجز المباشر."
+        : "Explore CAVO Island's four Nile venues and private yacht charters aboard Nile City Boat, Zamalek, with direct reservations.",
     alternates: {
       canonical: `/${locale}/experiences`,
       languages: {
@@ -37,5 +38,15 @@ export default async function ExperiencesPage({
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  return <ExperiencesInteractiveHub locale={locale} />;
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F5F1E8] pt-32 text-center text-sm text-[#5A616D]">
+          {locale === "ar" ? "جاري تحميل التجارب..." : "Loading experiences..."}
+        </div>
+      }
+    >
+      <ExperiencesInteractiveHub locale={locale} />
+    </Suspense>
+  );
 }

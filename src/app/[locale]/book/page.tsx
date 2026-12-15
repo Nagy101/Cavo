@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/BookingForm";
+import { EditorialReveal } from "@/components/motion/RevealStage";
 import { isValidLocale } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -12,10 +13,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   return {
-    title:
-      locale === "ar"
-        ? "احجز طاولتك | كافو آيلاند"
-        : "Reserve Your Table | CAVO Island",
+    title: locale === "ar" ? "احجز طاولتك" : "Reserve Your Table",
     description:
       locale === "ar"
         ? "احجز طاولتك في المطعم الرئيسي، المركب، اليخت الخاص، أو كافو إيليت على نيل الزمالك."
@@ -38,7 +36,7 @@ export default async function BookPage({
 
   const eyebrowTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.26em]";
   const containerPad =
-    "mx-auto max-w-[1680px] px-5 md:px-10 lg:ps-14 lg:pe-16 xl:pe-20";
+    "mx-auto max-w-[1680px] px-5 md:px-10 lg:px-14";
 
   return (
     <div className="relative min-h-screen bg-[#F5F1E8] pb-24 text-[#151920]">
@@ -103,15 +101,17 @@ export default async function BookPage({
           </div>
         </header>
 
-        <Suspense
-          fallback={
-            <div className="border border-[#151920]/12 bg-[#EFE9DE] p-12 text-center text-sm text-[#5A616D]">
-              {isAr ? "جاري تحميل نموذج الحجز..." : "Loading reservations studio..."}
-            </div>
-          }
-        >
-          <BookingForm locale={locale} />
-        </Suspense>
+        <EditorialReveal>
+          <Suspense
+            fallback={
+              <div className="border border-[#151920]/12 bg-[#EFE9DE] p-12 text-center text-sm text-[#5A616D]">
+                {isAr ? "جاري تحميل نموذج الحجز..." : "Loading reservations studio..."}
+              </div>
+            }
+          >
+            <BookingForm locale={locale} />
+          </Suspense>
+        </EditorialReveal>
       </div>
     </div>
   );
