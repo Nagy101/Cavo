@@ -52,10 +52,10 @@ const NILE_MOMENTS: NileMoment[] = [
     id: "morning",
     num: "01",
     hours: { en: "8 AM – 1 PM", ar: "8 ص – 1 م" },
-    title: { en: "Morning by the Nile", ar: "فطار النيل الصباحي" },
+    title: { en: "Morning Breakfast", ar: "فطار الصبح" },
     subtitle: {
-      en: "Feteer, croissants & Nile coffee",
-      ar: "فطير، كرواسون وقهوة النيل",
+      en: "Feteer, croissants & fresh coffee",
+      ar: "فطير، كرواسون، وقهوة",
     },
     image: "/media/real/nile-breakfast-hd.jpg",
     categories: ["breakfast", "drinks"],
@@ -75,10 +75,10 @@ const NILE_MOMENTS: NileMoment[] = [
     id: "afternoon",
     num: "02",
     hours: { en: "1 PM – 7 PM", ar: "1 م – 7 م" },
-    title: { en: "Sunlit Lunch & Grills", ar: "غداء النيل والمشويات" },
+    title: { en: "Lunch & Grills", ar: "الغداء والمشويات" },
     subtitle: {
       en: "Tajins, salads & charcoal grills",
-      ar: "طواجن، سلطات ومشويات الفحم",
+      ar: "طواجن، سلطات، ومشويات فحم",
     },
     image: "/media/real/nile-steak-hd.jpg",
     categories: [
@@ -92,11 +92,11 @@ const NILE_MOMENTS: NileMoment[] = [
   {
     id: "night",
     num: "03",
-    hours: { en: "7 PM – 4 AM", ar: "7 م – 4 فجراً" },
-    title: { en: "Candlelit Nile Nights", ar: "سهرات المساء واللاونج" },
+    hours: { en: "7 PM – 4 AM", ar: "7 م – 4 الفجر" },
+    title: { en: "Dinner & Late Night", ar: "العشاء وسهر الليل" },
     subtitle: {
       en: "Grills, desserts, mocktails & shisha",
-      ar: "مشويات، حلويات، موكتيلات وشيشة",
+      ar: "مشويات، حلويات، موكتيلات، وشيشة",
     },
     image: "/media/real/elite-lobster-hd.jpg",
     categories: ["grills", "desserts", "drinks", "shisha"],
@@ -323,8 +323,8 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
   }> = [
     {
       id: "signature",
-      label: { en: "Chef's Highlights", ar: "مختارات الشيف" },
-      fullLabel: { en: "Chef's Highlights", ar: "مختارات الشيف" },
+      label: { en: "Most Ordered", ar: "الأكثر طلباً" },
+      fullLabel: { en: "Most Ordered", ar: "الأكثر طلباً" },
     },
     ...menuCategories.map((c) => ({
       id: c.id as ActiveTab,
@@ -335,7 +335,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
     {
       id: "all",
       label: { en: "All", ar: "الكل" },
-      fullLabel: { en: "All Curated Dishes", ar: "كل الأطباق المختارة" },
+      fullLabel: { en: "All Menu Highlights", ar: "كل الأصناف" },
       count: menuItems.length,
     },
   ];
@@ -382,8 +382,8 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
         >
           <span>
             {isAr
-              ? "مطبخ كافو آيلاند · أكثر من 378 صنفاً ومشروباً"
-              : "THE CAVO KITCHEN · 378+ CREATIONS"}
+              ? "مطبخ كافو آيلاند · أكثر من 378 صنف ومشروب"
+              : "CAVO KITCHEN & BAR · 378+ ITEMS"}
           </span>
           <span className="hidden text-[#5A616D] sm:inline">
             {isAr ? "الزمالك · مركب نايل سيتي" : "ZAMALEK · NILE CITY BOAT"}
@@ -393,18 +393,18 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
         <div className="mt-3 flex flex-col justify-between gap-3.5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h1 className="font-display text-[2.35rem] font-normal italic leading-[1.04] text-[#151920] sm:text-5xl lg:text-[3.35rem]">
-              {isAr ? "قائمة الطعام والمشروبات." : "The River Table."}
+              {isAr ? "المنيو." : "The Menu."}
             </h1>
             <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[#5A616D]">
               <span className="hidden lg:inline">
                 {isAr
-                  ? "من فطار النيل الصباحي إلى مشويات الفحم والطواجن والموكتيلات — مرّر على أي طبق لمعاينته أو بدّل لعرض الصور."
-                  : "From morning Nile breakfasts to charcoal grills, slow-baked tajins, and signature mocktails — hover any dish to preview or switch to gallery view."}
+                  ? "فطار الصبح، مشويات على الفحم، طواجن، وموكتيلات. قف على أي طبق عشان تشوفه أو بدّل لعرض الصور."
+                  : "Breakfast, charcoal grills, tajins, pasta, and mocktails. Hover any item to preview it or switch to photo view."}
               </span>
               <span className="lg:hidden">
                 {isAr
-                  ? "من فطار النيل إلى المشويات والطواجن — اضغط على أي طبق لمعاينته وإضافته لحاسبة الطاولة."
-                  : "From morning Nile breakfasts to charcoal grills and mocktails — tap any dish to preview or add to your table tray."}
+                  ? "فطار، مشويات، طواجن، ومشروبات. اضغط على أي صنف عشان تشوف تفاصيله أو تحسب فاتورتك."
+                  : "Breakfast, grills, tajins, and drinks. Tap any item to inspect or add to your bill calculator."}
               </span>
             </p>
           </div>
@@ -443,7 +443,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               className={`cavo-btn-ink-outline inline-flex h-9 items-center gap-2 rounded-full px-4 text-[11px] font-bold ${btnTrack}`}
             >
               <Receipt className="h-3.5 w-3.5 text-[#6B4E34]" />
-              <span>{isAr ? "حاسبة الطاولة" : "Table Tray"}</span>
+              <span>{isAr ? "حاسبة الفاتورة" : "Bill Calculator"}</span>
               {totalCount > 0 && (
                 <span className="rounded-full bg-[#6B4E34] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#F5F1E8]">
                   {totalCount}
@@ -648,7 +648,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               }`}
             >
               <LayoutList className="h-3.5 w-3.5" />
-              <span>{isAr ? "القائمة" : "Editorial"}</span>
+              <span>{isAr ? "القائمة" : "List"}</span>
             </button>
             <button
               type="button"
@@ -661,7 +661,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
-              <span>{isAr ? "بالصور" : "Visual"}</span>
+              <span>{isAr ? "بالصور" : "Photos"}</span>
             </button>
           </div>
         </div>
@@ -669,7 +669,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
         {visibleItems.length === 0 ? (
           <div className="py-16 text-center">
             <p className="font-display text-3xl italic text-[#151920]">
-              {isAr ? "لم نجد أطباقاً مطابقة لاختيارك." : "No dishes match your filter."}
+              {isAr ? "مفيش أصناف مطابقة لبحثك." : "No items match that filter."}
             </p>
             <button
               type="button"
@@ -681,7 +681,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               }}
               className={`cavo-btn-bronze mt-5 rounded-full px-7 py-2.5 text-[11px] font-bold ${btnTrack}`}
             >
-              {isAr ? "عرض مختارات الشيف" : "Back to Chef's Highlights"}
+              {isAr ? "رجّعني للأكثر طلباً" : "Back to Most Ordered"}
             </button>
           </div>
         ) : viewMode === "gallery" ? (
@@ -722,7 +722,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       {item.featured && (
                         <span className="absolute top-3 end-3 inline-flex items-center gap-1 bg-[#151920]/84 px-2.5 py-1 text-[10px] font-semibold text-[#F5F1E8]">
                           <Sparkles className="h-2.5 w-2.5 text-[#C7A480]" />
-                          <span>{isAr ? "توقيع الشيف" : "Signature"}</span>
+                          <span>{isAr ? "الأكثر طلباً" : "Popular"}</span>
                         </span>
                       )}
                     </button>
@@ -874,7 +874,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                                 <span
                                   className={`text-[10px] font-bold text-[#6B4E34] ${microTrack}`}
                                 >
-                                  · {isAr ? "توقيع الشيف" : "Signature"}
+                                  · {isAr ? "الأكثر طلباً" : "Popular"}
                                 </span>
                               )}
                             </div>
@@ -1086,7 +1086,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                         className={`cavo-btn-bronze inline-flex h-9 items-center gap-2 rounded-full px-5 text-[11px] font-bold ${btnTrack}`}
                       >
                         <Plus className="h-3.5 w-3.5" />
-                        <span>{isAr ? "أضف لحاسبة الطاولة" : "Add to Table Tray"}</span>
+                        <span>{isAr ? "أضف للحاسبة" : "Add to Bill"}</span>
                       </button>
                     )}
                   </div>
@@ -1104,12 +1104,12 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
         >
           <div>
             <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-              {isAr ? "القائمة الكاملة على الطاولة" : "COMPLETE DIGITAL TABLE MENU"}
+              {isAr ? "المنيو الكامل" : "FULL QR MENU"}
             </p>
             <h2 className="font-display mt-2 text-3xl font-normal italic text-[#151920] sm:text-4xl">
               {isAr
-                ? "استكشف أكثر من 378 صنفاً ومشروباً في المنيو الرسمي."
-                : "Browse All 378+ Kitchen, Bar & Shisha Creations."}
+                ? "شوف كل الأصناف في المنيو الرسمي (أكتر من 378 صنف)."
+                : "See All 378+ Dishes, Drinks & Shisha Flavors."}
             </h2>
           </div>
 
@@ -1119,7 +1119,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             rel="noopener noreferrer"
             className={`cavo-btn-bronze inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-7 text-[11px] font-bold ${btnTrack}`}
           >
-            <span>{isAr ? "فتح المنيو الكامل" : "Open Official QR Menu"}</span>
+            <span>{isAr ? "افتح المنيو الكامل" : "Open Full Menu"}</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -1214,7 +1214,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   }`}
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />
-                  <span>{isAr ? "أضف لحاسبة الطاولة" : "Add to Table Tray"}</span>
+                  <span>{isAr ? "أضف للحاسبة" : "Add to Bill"}</span>
                 </button>
                 <button
                   type="button"
@@ -1256,10 +1256,10 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
         <div className="flex items-center justify-between border-b border-[#151920]/12 px-6 py-5">
           <div>
             <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-              {isAr ? "حاسبة الفاتورة التقديرية" : "PRE-VISIT BILL ESTIMATOR"}
+              {isAr ? "احسب فاتورتك قبل ما تيجي" : "BILL CALCULATOR"}
             </p>
             <h2 className="font-display mt-0.5 text-2xl font-normal italic text-[#151920]">
-              {isAr ? "اختيارات الطاولة" : "Your Table Tray"}
+              {isAr ? "اختياراتك" : "Your Order Estimate"}
             </h2>
           </div>
           <div className="flex items-center gap-2">
@@ -1288,12 +1288,12 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <Receipt className="mb-3 h-8 w-8 text-[#6B4E34]/45" />
               <p className="font-display text-2xl italic text-[#151920]">
-                {isAr ? "الحاسبة فارغة حالياً" : "Your tray is empty"}
+                {isAr ? "مفيش أصناف مضافة لسه" : "Nothing added yet"}
               </p>
               <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#5A616D]">
                 {isAr
-                  ? "أضف أطباقاً ومشروبات من المنيو لحساب الإجمالي شاملاً 12% خدمة و14% ضريبة وتقسيمها على عدد الضيوف."
-                  : "Add dishes and drinks from the menu to estimate your total with 12% service & 14% VAT and split between guests."}
+                  ? "أضف أي أطباق أو مشروبات من المنيو عشان تحسب الإجمالي بالخدمة والضريبة وتقسمه على عددكم."
+                  : "Add dishes or drinks from the menu to see your total with 12% service & 14% VAT and split it per person."}
               </p>
             </div>
           ) : (

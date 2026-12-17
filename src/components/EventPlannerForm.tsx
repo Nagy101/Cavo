@@ -32,10 +32,10 @@ const EVENT_TYPES = [
 ];
 
 const SETUPS = [
-  { value: "Floral & Table Styling", en: "Floral & Table Styling", ar: "ديكور وزهور" },
-  { value: "Curated Dining Spread", en: "Curated Dining Spread", ar: "سفرة طعام مخصصة" },
-  { value: "Music / Acoustic Setup", en: "Music / Acoustic Setup", ar: "موسيقى وصوتيات" },
-  { value: "Celebration Cake", en: "Celebration Cake", ar: "تورتة احتفال" },
+  { value: "Floral & Table Styling", en: "Flowers & Table Decor", ar: "ديكور وورد" },
+  { value: "Curated Dining Spread", en: "Group Food & Drinks", ar: "سفرة أكل ومشروبات" },
+  { value: "Music / Acoustic Setup", en: "Music & Sound", ar: "موسيقى وصوتيات" },
+  { value: "Celebration Cake", en: "Celebration Cake", ar: "تورتة للمناسبة" },
 ];
 
 export function EventPlannerForm({ locale }: { locale: Locale }) {
@@ -124,12 +124,12 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
           {result.referenceId}
         </p>
         <h3 className="font-display mt-2 text-4xl font-normal italic text-[#151920]">
-          {isAr ? "تفاصيل مناسبتك جاهزة." : "Your Event Brief Is Ready."}
+          {isAr ? "طلبك جاهز." : "Your Request Is Ready."}
         </h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5A616D]">
           {isAr
-            ? `أرسل الملخص مباشرة لفريق استقبال ${selectedVenue.name.ar} على واتساب لتأكيد التوافر والتكلفة والتفاصيل.`
-            : `Send your structured brief straight to the ${selectedVenue.name.en} concierge desk on WhatsApp to confirm availability and details.`}
+            ? `ابعت التفاصيل مباشرة لفريق ${selectedVenue.name.ar} على واتساب عشان يأكدوا معاك الميعاد والتكلفة.`
+            : `Send these details straight to our ${selectedVenue.name.en} team on WhatsApp to confirm availability and pricing.`}
         </p>
         <p className="mt-2 text-xs text-[#5A616D]">
           <a
@@ -149,14 +149,14 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
             className={`cavo-btn-bronze inline-flex h-12 items-center justify-center gap-2 rounded-full px-8 text-[11px] font-bold ${btnTrack}`}
           >
             <MessageCircle className="h-4 w-4" />
-            <span>{isAr ? "إرسال عبر واتساب" : "Send Brief on WhatsApp"}</span>
+            <span>{isAr ? "ابعت على واتساب" : "Send on WhatsApp"}</span>
           </a>
           <button
             type="button"
             onClick={() => setResult(null)}
             className={`cavo-btn-ink-outline inline-flex h-12 items-center justify-center rounded-full px-6 text-[11px] font-bold ${btnTrack}`}
           >
-            {isAr ? "تعديل البيانات" : "Edit Brief"}
+            {isAr ? "تعديل البيانات" : "Edit Details"}
           </button>
         </div>
       </div>
@@ -318,7 +318,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
           <span
             className={`mb-2.5 block text-[11px] font-bold text-[#5A616D] ${labelTrack}`}
           >
-            {isAr ? "التجهيزات المطلوبة" : "Curated Additions"}
+            {isAr ? "التجهيزات المطلوبة" : "Extras & Setup"}
           </span>
           <div className="flex flex-wrap gap-2">
             {SETUPS.map((s) => {
@@ -415,7 +415,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
             htmlFor="ev-notes"
             className={`mb-1.5 block text-[11px] font-bold text-[#5A616D] ${labelTrack}`}
           >
-            {isAr ? "تفاصيل إضافية (اختياري)" : "Additional Vision or Notes (Optional)"}
+            {isAr ? "ملاحظات إضافية (اختياري)" : "Notes or Special Requests (Optional)"}
           </label>
           <textarea
             id="ev-notes"
@@ -424,8 +424,8 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
             onChange={(e) => setAdditionalRequirements(e.target.value)}
             placeholder={
               isAr
-                ? "احكيلنا عن فكرتك، مدة الإبحار أو الديكور المفضل..."
-                : "Sunset sailing duration, favorite dishes, floral color palette..."
+                ? "قولنا لو في تفاصيل معينة، مدة الرحلة، أكل معين أو ألوان الديكور..."
+                : "Cruise length, favorite dishes, decor colors, or anything else we should know..."
             }
             className="w-full border border-[#151920]/16 bg-[#F5F1E8] p-3.5 text-sm text-[#151920] placeholder:text-[#5A616D]/60 outline-none transition focus:border-[#6B4E34]"
           />
@@ -443,8 +443,8 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
                 ? "جاري تجهيز الطلب..."
                 : "Preparing Brief..."
               : isAr
-                ? "إرسال طلب المناسبة عبر واتساب"
-                : "Send Event Inquiry via WhatsApp"}
+                ? "ابعت التفاصيل على واتساب"
+                : "Send Inquiry on WhatsApp"}
           </span>
         </button>
       </form>
@@ -471,7 +471,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
           <div className="mt-4 space-y-3">
             <div>
               <p className={`text-[10px] font-bold text-[#6B4E34] ${labelTrack}`}>
-                {isAr ? "ملخص المناسبة المباشر" : "LIVE EVENT SUMMARY"}
+                {isAr ? "ملخص الطلب" : "EVENT SUMMARY"}
               </p>
               <h3 className="font-display mt-1 text-2xl font-normal italic text-[#151920]">
                 {selectedEventLabel}

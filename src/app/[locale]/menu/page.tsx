@@ -16,11 +16,11 @@ export async function generateMetadata({
     title:
       locale === "ar"
         ? "المنيو والأسعار"
-        : "Menu & Bill Estimator",
+        : "Menu & Prices",
     description:
       locale === "ar"
-        ? "تصفح منيو كافو آيلاند بالأسعار بالجنيه المصري، مختارات الشيف، وحاسبة الفاتورة شاملة الخدمة والضريبة وتقسيم الحساب."
-        : "Explore CAVO Island's interactive gastronomy menu with verified EGP pricing, chef's spotlight, dietary filters, and smart bill & split estimator.",
+        ? "شوف منيو كافو آيلاند بالأسعار بالجنيه المصري، الأكثر طلباً، واحسب فاتورتك بالخدمة والضريبة قبل ما تيجي."
+        : "Browse CAVO Island's food, coffee, and drinks menu with EGP prices and a quick bill calculator.",
     alternates: {
       canonical: `/${locale}/menu`,
       languages: {

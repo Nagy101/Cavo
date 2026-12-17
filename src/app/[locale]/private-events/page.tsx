@@ -92,13 +92,13 @@ export default async function PrivateEventsPage({
           <div className="space-y-5 lg:col-span-6">
             <h1 className="font-display text-[2.55rem] font-normal italic leading-[1.06] text-[#151920] sm:text-5xl lg:text-[3.85rem]">
               {isAr
-                ? "احتفل بمناسبتك الخاصة على صفحة النيل."
-                : "Private Celebrations, Afloat on the Nile."}
+                ? "احتفل بمناسبتك الخاصة على النيل."
+                : "Private Events & Yachts on the Nile."}
             </h1>
             <p className="max-w-xl text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
               {isAr
-                ? "سواء عيد ميلاد، خطوبة وقت الغروب، أو عشاء عمل خاص — شاركنا رؤيتك وسينسّق معك فريق يخوت كافو كل تفصيلة من الديكور حتى السفرة والإبحار."
-                : "From golden-hour proposals and milestone birthdays to private executive cruises — share your vision and our Yachts by Cavo hosts will choreograph every detail."}
+                ? "سواء عيد ميلاد، خطوبة وقت الغروب، أو عشاء شغل، ابعتلنا تفاصيل يومك وفريق يخوت كافو هيرتّب معاك الديكور والأكل والميعاد."
+                : "Birthdays, sunset proposals, or company dinners. Tell us what you're planning and our team will arrange the yacht, food, and setup."}
             </p>
 
             {/* Architectural Spec Strip */}
@@ -217,16 +217,16 @@ export default async function PrivateEventsPage({
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-                {isAr ? "تنسيقات مقترحة للمناسبات" : "CURATED CHARTER FORMATS"}
+                {isAr ? "أفكار للمناسبات" : "POPULAR OPTIONS"}
               </p>
               <h2 className="font-display mt-1.5 text-3xl font-normal italic text-[#151920] sm:text-4xl">
-                {isAr ? "ثلاث تجارب مُصمَّمة لاحتفالك." : "Three Signature Ways to Celebrate."}
+                {isAr ? "ثلاث طرق للاحتفال على النيل." : "Three Ways to Host on the Nile."}
               </h2>
             </div>
             <p className="max-w-sm text-xs leading-relaxed text-[#5A616D]">
               {isAr
-                ? "كل تنسيق قابل للتخصيص بالكامل من حيث عدد الضيوف، قائمة الطعام، والتوقيت."
-                : "Every format is fully bespoke — tailored around your guest list, culinary spread, and sailing hour."}
+                ? "كل حاجة بتتظبط حسب عدد ضيوفك واختيارات الأكل والميعاد اللي يناسبك."
+                : "Everything is flexible around your guest count, food choices, and timing."}
             </p>
           </div>
 
@@ -276,12 +276,12 @@ export default async function PrivateEventsPage({
       >
         <div className="mb-8 max-w-2xl">
           <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-            {isAr ? "خطّط مناسبتك في دقيقتين" : "TAILORED EVENT BRIEF"}
+            {isAr ? "احجز مناسبتك في دقيقتين" : "EVENT INQUIRY"}
           </p>
           <h2 className="font-display mt-1.5 text-3xl font-normal italic text-[#151920] sm:text-4xl">
             {isAr
-              ? "شاركنا تفاصيل احتفالك وسيتواصل معك فريق التنسيق فوراً."
-              : "Share Your Vision with Our Private Events Desk."}
+              ? "ابعتلنا تفاصيل يومك وفريقنا هيرد عليك على طول."
+              : "Tell Us About Your Event."}
           </h2>
         </div>
 

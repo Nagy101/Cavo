@@ -148,7 +148,7 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
                     }`}
                   >
                     <span>
-                      {isAr ? "التفاصيل والحجز" : "Explore Details & Reserve"}
+                      {isAr ? "التفاصيل والحجز" : "See Details & Book"}
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                   </Link>

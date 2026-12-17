@@ -12,14 +12,14 @@ gsap.registerPlugin(ScrollTrigger);
 
 const MANIFESTO_WORDS: Record<Locale, string[]> = {
   en: (
-    "Four worlds moored along the Zamalek Nile. From eight-in-the-morning sunlit espresso " +
-    "under sculpted timber pergolas to golden-hour river breeze, private yacht charters facing Cairo Tower, " +
-    "and candlelit tables glowing until four in the morning."
+    "Right on Nile City Boat in Zamalek. Drop in at eight in the morning for coffee and fresh feteer, " +
+    "grab a table outside on the Boat at sunset, book a private yacht past Cairo Tower, " +
+    "or stay late for dinner at CAVO Elite until four in the morning."
   ).split(" "),
   ar: (
-    "أربعة عوالم على ضفاف النيل في الزمالك. من قهوة الثامنة صباحاً تحت الأخشاب الدافئة، " +
-    "إلى نسمة الغروب فوق سطح المركب، ورحلات اليخت الخاص أمام برج القاهرة، " +
-    "وحتى عشاء هادئ وأمسيات مضيئة تستمر حتى الرابعة فجراً."
+    "على مركب نايل سيتي في الزمالك. تقدر تبدأ يومك من 8 الصبح بقهوة وفطير قدام النيل، " +
+    "أو تقعد بره على المركب وقت الغروب، أو تحجز يخت خاص قدام برج القاهرة، " +
+    "أو تسهر وتتعشى في كافو إيليت لحد 4 الفجر."
   ).split(" "),
 };
 
@@ -192,7 +192,7 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
             isAr ? "" : "uppercase tracking-[0.28em]"
           }`}
         >
-          <span>{isAr ? "01 / الجزيرة على النيل" : "01 / THE SANCTUARY"}</span>
+          <span>{isAr ? "01 / على النيل" : "01 / ON THE NILE"}</span>
           <span className="text-[#5A616D]">
             {isAr ? "الزمالك · مركب نايل سيتي" : "ZAMALEK · NILE CITY BOAT"}
           </span>
@@ -226,8 +226,8 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
           <div className="md:col-span-7">
             <p className="max-w-lg text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
               {isAr
-                ? "وجهة ضيافة متكاملة تجمع بين المطبخ المتقن والعمارة الدافئة وإطلالة النيل المفتوحة — سواء جئت لفطار الصباح أو لعشاء هادئ أو للاحتفال على متن يختك الخاص."
-                : "A singular Cairo destination uniting craft dining, sculptural timber architecture, and unbroken Nile views — whether you arrive for morning espresso, sunset drinks, or a private celebration on the water."}
+                ? "مكان واحد في الزمالك يجمع بين الأكل الحلو والقعدة المريحة وفيو النيل المفتوح، سواء جاي تفطر، تتغدى مع صحابك، أو تحتفل بمناسبة خاصة على المية."
+                : "Good food, comfortable seating, and open Nile views in one spot in Zamalek, whether you're coming for morning coffee, dinner with friends, or a private celebration on the water."}
             </p>
           </div>
         </EditorialReveal>

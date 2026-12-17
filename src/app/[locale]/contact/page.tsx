@@ -16,11 +16,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   return {
-    title: locale === "ar" ? "تواصل معنا والموقع" : "Contact & Arrival",
+    title: locale === "ar" ? "تواصل معنا والموقع" : "Contact & Location",
     description:
       locale === "ar"
-        ? "موقع كافو آيلاند على مركب نايل سيتي بالزمالك، أرقام الاستقبال والواتساب، ومواعيد العمل اليومية."
-        : "Direct phone and WhatsApp desks for CAVO Island aboard Nile City Boat in Zamalek, directions, and visitor FAQ.",
+        ? "عنوان كافو آيلاند على مركب نايل سيتي بالزمالك، أرقام الحجز والواتساب، ومواعيد العمل اليومية."
+        : "Direct phone and WhatsApp numbers for CAVO Island on Nile City Boat in Zamalek, directions, and FAQ.",
     alternates: {
       canonical: `/${locale}/contact`,
       languages: { en: "/en/contact", ar: "/ar/contact" },
@@ -69,14 +69,14 @@ export default async function ContactPage({
                 : "NILE CITY BOAT · ZAMALEK CORNICHE, CAIRO"}
             </span>
             <span className="hidden text-[#5A616D] sm:inline">
-              {isAr ? "استقبال يومي · 8 ص – 4 فجراً" : "DAILY CONCIERGE · 8 AM – 4 AM"}
+              {isAr ? "يومياً · 8 الصبح – 4 الفجر" : "OPEN DAILY · 8 AM – 4 AM"}
             </span>
           </div>
 
           <div className="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="font-display text-[2.5rem] font-normal italic leading-[1.05] text-[#151920] sm:text-5xl lg:text-[3.75rem]">
-                {isAr ? "تواصل معنا وموقعنا." : "Arrival & Concierge."}
+                {isAr ? "تواصل معنا والعنوان." : "Contact & Directions."}
               </h1>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
                 {siteConfig.hoursInstagramNote[locale]}
@@ -167,10 +167,10 @@ export default async function ContactPage({
             <div className="space-y-4 lg:col-span-7">
               <div>
                 <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-                  {isAr ? "الأسئلة الشائعة" : "FREQUENT QUESTIONS"}
+                  {isAr ? "الأسئلة الشائعة" : "FAQ"}
                 </p>
                 <h2 className="font-display mt-1 text-3xl font-normal italic text-[#151920]">
-                  {isAr ? "كل ما تحتاج معرفته قبل الزيارة." : "Before Your Visit."}
+                  {isAr ? "أسئلة ممكن تهمك قبل ما تيجي." : "Good to Know Before You Go."}
                 </h2>
               </div>
               <FaqAccordion locale={locale} />

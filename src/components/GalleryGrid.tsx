@@ -162,8 +162,8 @@ export function GalleryGrid({
               {(
                 [
                   { id: "all", label: isAr ? "الكل" : "All", icon: null },
-                  { id: "image", label: isAr ? "صور" : "Stills", icon: ImageIcon },
-                  { id: "video", label: isAr ? "أفلام" : "Films", icon: Film },
+                  { id: "image", label: isAr ? "صور" : "Photos", icon: ImageIcon },
+                  { id: "video", label: isAr ? "فيديوهات" : "Videos", icon: Film },
                 ] as const
               ).map(({ id, label, icon: Icon }) => {
                 const active = mediaFilter === id;
@@ -204,7 +204,7 @@ export function GalleryGrid({
         {displayed.length === 0 ? (
           <div className="py-16 text-center">
             <p className="font-display text-3xl italic text-[#151920]">
-              {isAr ? "لا توجد لقطات مطابقة لهذا التصنيف." : "No frames match this filter."}
+              {isAr ? "مفيش صور في القسم ده." : "Nothing under this filter."}
             </p>
             <button
               type="button"
@@ -214,7 +214,7 @@ export function GalleryGrid({
               }}
               className="cavo-btn-bronze mt-5 rounded-full px-6 py-2.5 text-xs font-bold"
             >
-              {isAr ? "عرض كل اللقطات" : "Show All Frames"}
+              {isAr ? "شوف كل الصور" : "Show All"}
             </button>
           </div>
         ) : (
@@ -271,7 +271,7 @@ export function GalleryGrid({
                           className={`inline-flex items-center gap-1 bg-[#151920]/85 px-2.5 py-0.5 text-[10px] font-bold text-[#F5F1E8] ${microTrack}`}
                         >
                           <Film className="h-2.5 w-2.5 text-[#C7A480]" />
-                          <span>{isAr ? "فيلم" : "Film"}</span>
+                          <span>{isAr ? "فيديو" : "Video"}</span>
                         </span>
                       )}
                     </div>

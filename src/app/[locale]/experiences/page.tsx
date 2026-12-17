@@ -14,12 +14,12 @@ export async function generateMetadata({
   return {
     title:
       locale === "ar"
-        ? "التجارب والمناسبات الخاصة"
-        : "Experiences & Private Events",
+        ? "أماكن كافو والمناسبات الخاصة"
+        : "Our Venues & Private Events",
     description:
       locale === "ar"
-        ? "تعرّف على تجارب كافو الأربع على النيل في الزمالك والمناسبات الخاصة واليخوت مع الحجز المباشر."
-        : "Explore CAVO Island's four Nile venues and private yacht charters aboard Nile City Boat, Zamalek, with direct reservations.",
+        ? "شوف أماكن كافو الأربعة على النيل في الزمالك: المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت، مع الحجز المباشر."
+        : "Main Restaurant, The Boat, Yachts by Cavo, and CAVO Elite on Nile City Boat in Zamalek, plus private event bookings.",
     alternates: {
       canonical: `/${locale}/experiences`,
       languages: {

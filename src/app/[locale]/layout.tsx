@@ -72,14 +72,14 @@ export function generateStaticParams() {
 
 const metaCopy: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: "CAVO Island | Four Nile Venues in Zamalek, Cairo",
+    title: "CAVO Island | Nile City Boat, Zamalek, Cairo",
     description:
-      "Four Nile venues aboard Nile City Boat, Zamalek: Main Restaurant, The Boat, Yachts by Cavo, and CAVO Elite. Open daily 8:00 AM – 4:00 AM.",
+      "Main Restaurant, The Boat, Yachts by Cavo, and CAVO Elite on Nile City Boat in Zamalek. Open daily 8:00 AM – 4:00 AM.",
   },
   ar: {
-    title: "كافو آيلاند | أربع تجارب على النيل في الزمالك",
+    title: "كافو آيلاند | مركب نايل سيتي، الزمالك",
     description:
-      "أربع تجارب على مركب نايل سيتي بالزمالك: المطعم الرئيسي، المركب المفتوح، اليخت الخاص، وكافو إيليت. يومياً من 8 صباحاً حتى 4 فجراً.",
+      "المطعم الرئيسي، المركب المفتوح، اليخت الخاص، وكافو إيليت على مركب نايل سيتي بالزمالك. فاتحين كل يوم من 8 الصبح لحد 4 الفجر.",
   },
 };
 

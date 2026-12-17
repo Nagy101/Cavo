@@ -9,8 +9,8 @@ import { siteConfig } from "@/data/site";
 import { localePath, type Locale } from "@/lib/i18n";
 
 const TABS = [
-  { id: "featured", label: { en: "Signatures", ar: "مختارات الشيف" } },
-  { id: "morning", label: { en: "Morning", ar: "الفطار" } },
+  { id: "featured", label: { en: "Most Ordered", ar: "الأكثر طلباً" } },
+  { id: "morning", label: { en: "Breakfast", ar: "الفطار" } },
   { id: "grills-mains", label: { en: "Grills & Tajins", ar: "المشويات والطواجن" } },
   { id: "drinks-sweets", label: { en: "Drinks & Sweets", ar: "المشروبات والحلويات" } },
 ] as const;

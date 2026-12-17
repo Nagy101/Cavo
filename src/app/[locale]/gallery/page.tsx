@@ -13,11 +13,11 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   return {
-    title: locale === "ar" ? "المعرض واللقطات" : "Gallery & Films",
+    title: locale === "ar" ? "الصور والفيديوهات" : "Gallery",
     description:
       locale === "ar"
         ? "صور وفيديوهات حقيقية من المطعم الرئيسي، المركب، اليخت الخاص، وكافو إيليت على نيل الزمالك."
-        : "Curated photography and official films from CAVO Island aboard Nile City Boat, Zamalek.",
+        : "Real photos and videos from CAVO Island on Nile City Boat in Zamalek.",
     alternates: {
       canonical: `/${locale}/gallery`,
       languages: { en: "/en/gallery", ar: "/ar/gallery" },
@@ -63,8 +63,8 @@ export default async function GalleryPage({
         >
           <span>
             {isAr
-              ? `أرشيف كافو البصري · ${photoCount} صورة و${filmCount} أفلام حقيقية`
-              : `THE CAVO ARCHIVE · ${photoCount} STILLS & ${filmCount} FILMS`}
+              ? `صور وفيديوهات كافو · ${photoCount} صورة و${filmCount} فيديوهات`
+              : `CAVO GALLERY · ${photoCount} PHOTOS & ${filmCount} VIDEOS`}
           </span>
           <span className="hidden text-[#5A616D] sm:inline">
             {isAr ? "الزمالك · مركب نايل سيتي" : "ZAMALEK · NILE CITY BOAT"}
@@ -74,12 +74,12 @@ export default async function GalleryPage({
         <div className="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <h1 className="font-display text-[2.45rem] font-normal italic leading-[1.05] text-[#151920] sm:text-5xl lg:text-[3.7rem]">
-              {isAr ? "المكان. المذاق. والليل." : "The Place. The Taste. After Dark."}
+              {isAr ? "المكان. الأكل. والليل." : "Inside CAVO."}
             </h1>
             <p className="mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-[#5A616D]">
               {isAr
-                ? "لقطات وأفلام حقيقية من قلب كافو آيلاند على نيل الزمالك — من شمس الصباح وتراسات المركب إلى سهرات كافو إيليت ورحلات اليخت."
-                : "Authentic photography and cinema captured across CAVO Island in Zamalek — from sunlit Nile breakfasts and open-air decks to candlelit Elite dinners."}
+                ? "صور وفيديوهات حقيقية من جوه كافو آيلاند في الزمالك: من فطار الصبح وقعدة المركب لحد عشاء إيليت ورحلات اليخت."
+                : "Real photos and videos from across CAVO Island in Zamalek: morning tables, the open-air deck, private yachts, and late nights at Elite."}
             </p>
           </div>
 

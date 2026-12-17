@@ -36,20 +36,20 @@ interface HubVenueMeta {
 
 const HUB_META: Record<VenueSlug, HubVenueMeta> = {
   "main-restaurant": {
-    vibe: { en: "Sunlit & Social", ar: "مشمس وحيوي" },
-    peakHour: { en: "8:00 AM – 4:00 AM", ar: "8:00 ص – 4:00 فجراً" },
+    vibe: { en: "Indoor & All-Day", ar: "قعدة داخلية طول اليوم" },
+    peakHour: { en: "8:00 AM – 4:00 AM", ar: "8 الصبح – 4 الفجر" },
   },
   boat: {
-    vibe: { en: "Open-Air Nile Deck", ar: "هواء النيل المفتوح" },
-    peakHour: { en: "Sunset & Nights", ar: "الغروب والسهرات" },
+    vibe: { en: "Open-Air Nile Deck", ar: "قعدة مفتوحة في الهوا" },
+    peakHour: { en: "Sunset & Nights", ar: "الغروب والسهر" },
   },
   "private-yacht": {
-    vibe: { en: "Bespoke & Private", ar: "خصوصية تامة على الماء" },
-    peakHour: { en: "By Charter Inquiry", ar: "بالحجز المسبق" },
+    vibe: { en: "Private on the Nile", ar: "يخت خاص ليك لوحدك" },
+    peakHour: { en: "By Advance Booking", ar: "بالحجز المسبق" },
   },
   elite: {
-    vibe: { en: "Candlelit & Refined", ar: "هادئ وراقٍ" },
-    peakHour: { en: "Lunch – 4:00 AM", ar: "الغداء – 4:00 فجراً" },
+    vibe: { en: "Quiet & Dim-Lit", ar: "أهدى وبإضاءة خافتة" },
+    peakHour: { en: "Lunch – 4:00 AM", ar: "من الغداء – 4 الفجر" },
   },
 };
 
@@ -169,11 +169,11 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
             <div className="max-w-2xl">
               <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
                 {isAr
-                  ? "تجارب كافو والمناسبات الخاصة · مركب نايل سيتي"
-                  : "EXPERIENCES & PRIVATE EVENTS · NILE CITY BOAT"}
+                  ? "أماكن كافو والمناسبات الخاصة · مركب نايل سيتي"
+                  : "OUR VENUES & PRIVATE EVENTS · NILE CITY BOAT"}
               </p>
               <h1 className="font-display mt-2 text-4xl font-normal italic leading-[1.06] text-[#151920] sm:text-5xl lg:text-6xl">
-                {isAr ? "أربعة عوالم على النيل." : "Four Worlds on the Nile."}
+                {isAr ? "أربع قعدات على النيل." : "Four Spots on the Nile."}
               </h1>
             </div>
 
@@ -189,7 +189,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                 href={localePath(locale, "menu")}
                 className={`inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6B4E34] transition hover:text-[#151920] ${btnTrack}`}
               >
-                <span>{isAr ? "تصفح المنيو" : "Browse Menu"}</span>
+                <span>{isAr ? "شوف المنيو" : "View Menu"}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
               </Link>
             </div>
@@ -323,7 +323,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                   {/* Interactive Seating Preference Picker */}
                   <div className="border-t border-[#151920]/10 pt-4">
                     <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
-                      {isAr ? "اختر الجلسة المفضلة قبل الحجز" : "Preferred Setting"}
+                      {isAr ? "اختار نوع القعدة المفضل" : "Preferred Seating"}
                     </p>
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {activeVenue.seatingOptions.map((option) => {
@@ -366,7 +366,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                         className={`cavo-btn-bronze inline-flex h-12 items-center gap-2 rounded-full px-8 text-[11px] font-bold ${btnTrack}`}
                       >
                         <span>
-                          {isAr ? "احجز هذه التجربة" : "Reserve This Experience"}
+                          {isAr ? "احجز هنا" : "Book This Venue"}
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                       </button>
@@ -557,13 +557,13 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
             <div className="max-w-2xl">
               <p className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}>
                 {isAr
-                  ? "المناسبات الخاصة وحجز اليخوت · من 2 إلى 250 ضيف"
-                  : "PRIVATE EVENTS & YACHT CHARTERS · 2 TO 250 GUESTS"}
+                  ? "المناسبات الخاصة واليخوت · من 2 لـ 250 ضيف"
+                  : "PRIVATE EVENTS & YACHTS · 2 TO 250 GUESTS"}
               </p>
               <h2 className="font-display mt-2 text-3xl font-normal italic text-[#151920] sm:text-4xl lg:text-5xl">
                 {isAr
                   ? "احتفل بمناسبتك الخاصة على النيل."
-                  : "Celebrate Privately on the Nile."}
+                  : "Host Your Event on the Nile."}
               </h2>
             </div>
 
@@ -576,11 +576,11 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
               <span>
                 {plannerOpen
                   ? isAr
-                    ? "إخفاء نموذج المناسبات"
-                    : "Hide Event Planner"
+                    ? "إخفاء الفورم"
+                    : "Hide Event Form"
                   : isAr
-                    ? "خطّط لمناسبتك الخاصة"
-                    : "Plan Your Private Event"}
+                    ? "احجز مناسبتك الخاصة"
+                    : "Plan a Private Event"}
               </span>
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-300 ${
@@ -625,7 +625,7 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
                   onClick={() => openCavoReserve("private-yacht", fmt.name[locale])}
                   className={`mt-5 inline-flex items-center gap-1.5 border-t border-[#151920]/10 pt-4 text-[11px] font-bold text-[#6B4E34] transition hover:text-[#151920] ${btnTrack}`}
                 >
-                  <span>{isAr ? "احجز هذا التنسيق" : "Book This Format"}</span>
+                  <span>{isAr ? "اسأل عن الباقة دي" : "Ask About This Option"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                 </button>
               </div>

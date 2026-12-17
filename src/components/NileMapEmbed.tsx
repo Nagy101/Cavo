@@ -118,7 +118,7 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
                   }`}
                 >
                   <Compass className="h-3.5 w-3.5 text-[#6B4E34]" />
-                  <span>{isAr ? "افتح خرائط جوجل" : "Open Directions"}</span>
+                  <span>{isAr ? "افتح خرائط جوجل" : "Get Directions"}</span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
 
@@ -129,7 +129,7 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
                     isAr ? "" : "uppercase tracking-[0.18em]"
                   }`}
                 >
-                  {isAr ? "عرض الخريطة هنا" : "Load Live Map"}
+                  {isAr ? "شوف الخريطة هنا" : "Show Map"}
                 </button>
               </div>
             </div>

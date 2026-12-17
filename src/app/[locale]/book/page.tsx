@@ -71,12 +71,12 @@ export default async function BookPage({
           <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h1 className="font-display text-[2.5rem] font-normal italic leading-[1.05] text-[#151920] sm:text-5xl lg:text-[3.75rem]">
-                {isAr ? "احجز مكانك على النيل." : "Reserve Your Table."}
+                {isAr ? "احجز طاولتك على النيل." : "Book a Table."}
               </h1>
               <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
                 {isAr
-                  ? "اختر الوجهة والوقت وتفضيل الجلسة ليصل طلبك مباشرة إلى مكتب الاستقبال المختص في دقائق."
-                  : "Select your riverfront setting, preferred hour, and seating mood — your brief goes straight to that venue's dedicated host desk."}
+                  ? "اختار المكان والميعاد وهيفتحلك واتساب مباشرة مع فريق الحجز المختص."
+                  : "Pick your venue, time, and seating preference. Your request goes straight to the right desk on WhatsApp."}
               </p>
             </div>
 

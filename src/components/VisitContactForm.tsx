@@ -50,15 +50,15 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
     >
       <div>
         <p className={`text-[10.5px] font-bold text-[#6B4E34] ${labelTrack}`}>
-          {isAr ? "رسالة سريعة" : "DIRECT MESSAGE"}
+          {isAr ? "رسالة سريعة" : "QUICK MESSAGE"}
         </p>
         <h2 className="font-display mt-1 text-3xl font-normal italic text-[#151920]">
-          {isAr ? "تواصل مع الاستقبال." : "Write to Our Hosts."}
+          {isAr ? "كلمنا مباشرة." : "Message Us Directly."}
         </h2>
         <p className="mt-1.5 text-xs leading-relaxed text-[#5A616D]">
           {isAr
-            ? "اختر مكتب الاستقبال المناسب وسنفتح لك محادثة واتساب مباشرة برسالتك."
-            : "Choose the right host desk and launch a direct WhatsApp message in one click."}
+            ? "اختار القسم اللي عايزه وهنفتحلك شات واتساب مباشرة برسالتك."
+            : "Pick the desk you need and send your message straight on WhatsApp."}
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder={
-          isAr ? "كيف يمكننا مساعدتك؟" : "How can our hosts help you?"
+          isAr ? "اكتب استفسارك هنا..." : "How can we help?"
         }
         className="w-full border border-[#151920]/16 bg-[#F5F1E8] p-3.5 text-sm text-[#151920] placeholder:text-[#5A616D]/60 outline-none transition focus:border-[#6B4E34]"
       />
@@ -105,7 +105,7 @@ export function VisitContactForm({ locale }: { locale: Locale }) {
         className={`cavo-btn-bronze flex h-12 w-full items-center justify-center gap-2 rounded-full text-[11px] font-bold ${btnTrack}`}
       >
         <MessageCircle className="h-4 w-4" />
-        <span>{isAr ? "فتح واتساب الاستقبال" : "Send on WhatsApp"}</span>
+        <span>{isAr ? "ابعت على واتساب" : "Send on WhatsApp"}</span>
       </button>
     </form>
   );

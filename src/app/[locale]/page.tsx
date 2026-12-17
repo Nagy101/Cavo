@@ -33,26 +33,26 @@ export default async function HomePage({
       image: "/media/menu/breakfast-spread.jpg",
       alt: "CAVO Island Nile breakfast and kitchen spread",
       eyebrow: isAr
-        ? "03 / أكثر من 378 صنفاً · من الفطار حتى الفجر"
-        : "03 / 378+ CREATIONS · DAWN TO 4:00 AM",
-      title: isAr ? "مطبخ كافو والقوائم" : "The Kitchen & Menus",
+        ? "03 / أكثر من 378 صنف · من 8 الصبح لـ 4 الفجر"
+        : "03 / 378+ ITEMS · 8:00 AM TO 4:00 AM",
+      title: isAr ? "المطبخ والمنيو" : "Food & Drinks",
       desc: isAr
-        ? "من فطار النيل المصري والمخبوزات الطازجة إلى مشويات الفحم والطواجن والباستا والموكتيلات المبتكرة."
-        : "Morning Nile spreads and warm pastries flowing into charcoal grills, slow-baked tajins, artisan pastas, and signature mocktails.",
-      cta: isAr ? "استكشف القائمة الكاملة" : "Explore the Menu",
+        ? "فطار مصري وكرواسون الصبح، مشويات فحم وطواجن وباستا طول اليوم، وموكتيلات وقهوة لحد الفجر."
+        : "Egyptian breakfast and fresh pastries in the morning, charcoal grills, tajins, and pasta all day, plus coffee and mocktails late into the night.",
+      cta: isAr ? "شوف المنيو" : "View the Menu",
       href: localePath(locale, "menu"),
     },
     {
       image: "/media/real/live-night-pergola-hd.jpg",
-      alt: "Golden-lit evening gathering beneath CAVO Island's timber pergola on the Nile",
+      alt: "Evening gathering at CAVO Island on the Nile",
       eyebrow: isAr
-        ? "سهرات حية · تختيستا · موسيقى كل أسبوع"
-        : "LIVE MUSIC · TAKHTISTA · NIGHTLY ATMOSPHERE",
-      title: isAr ? "ليالي كافو واللقطات" : "Live Nights & Gallery",
+        ? "موسيقى لايف · تختيستا · سهر كل أسبوع"
+        : "LIVE MUSIC · TAKHTISTA · NIGHTLY ON THE NILE",
+      title: isAr ? "السهرات والصور" : "Live Nights & Gallery",
       desc: isAr
-        ? "مع انعكاس أضواء الزمالك على صفحة النيل، تتألق قاعة كافو بليالي الطرب والموسيقى الحية في أجواء دافئة لا تُنسى."
-        : "As Zamalek's lights shimmer across the water, CAVO's warm timber pergola comes alive with oriental acoustic ensembles and timeless Cairo energy.",
-      cta: isAr ? "معرض الصور واللحظات" : "View Moments & Gallery",
+        ? "حفلات طرب وموسيقى لايف كل أسبوع، ولمّة صحاب على النيل في الزمالك لحد 4 الفجر."
+        : "Weekly live oriental bands, warm nights on the river, and real snapshots from across CAVO.",
+      cta: isAr ? "شوف الصور والفيديوهات" : "Browse Gallery",
       href: localePath(locale, "gallery"),
     },
   ];
@@ -89,10 +89,10 @@ export default async function HomePage({
               <p
                 className={`text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}
               >
-                {isAr ? "02 / أربعة عوالم على النيل" : "02 / FOUR NILE WORLDS"}
+                {isAr ? "02 / أربع قعدات على النيل" : "02 / FOUR SPOTS ON THE NILE"}
               </p>
               <h2 className="font-display mt-2 text-4xl font-normal italic leading-[1.08] text-[#151920] sm:text-5xl">
-                {isAr ? "اختر إيقاعك على الماء." : "Choose Your Rhythm."}
+                {isAr ? "اختار القعدة اللي على مزاجك." : "Pick Your Spot."}
               </h2>
             </div>
 
@@ -101,7 +101,7 @@ export default async function HomePage({
               className={`group inline-flex shrink-0 items-center gap-2 text-[11px] font-bold text-[#6B4E34] transition hover:text-[#151920] ${btnTrack}`}
             >
               <span>
-                {isAr ? "كل التجارب والمناسبات" : "All Experiences & Events"}
+                {isAr ? "كل الأماكن والمناسبات" : "All Venues & Private Events"}
               </span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
             </Link>
@@ -189,7 +189,7 @@ export default async function HomePage({
               <p
                 className={`text-[10.5px] font-bold text-[#C7A480] ${eyebrowTrack}`}
               >
-                {isAr ? "04 / الوصول والموقع" : "04 / ARRIVAL & TELEMETRY"}
+                {isAr ? "04 / العنوان والمواعيد" : "04 / LOCATION & HOURS"}
               </p>
               <h2
                 dir="ltr"
@@ -233,7 +233,7 @@ export default async function HomePage({
               <p
                 className={`mt-1.5 text-[10.5px] font-bold text-[#C7A480] ${eyebrowTrack}`}
               >
-                {isAr ? "ساعات العمل يومياً" : "Daily Waterfront Hours"}
+                {isAr ? "مفتوحين كل يوم" : "Open Every Day"}
               </p>
             </div>
 
@@ -244,7 +244,7 @@ export default async function HomePage({
               <p
                 className={`mt-1.5 text-[10.5px] font-bold text-[#C7A480] ${eyebrowTrack}`}
               >
-                {isAr ? "وجهات متميزة على النيل" : "Distinct Nile Venues"}
+                {isAr ? "قعدات مختلفة على النيل" : "Spots on the Nile"}
               </p>
             </div>
 
@@ -255,7 +255,7 @@ export default async function HomePage({
               <p
                 className={`mt-1.5 text-[10.5px] font-bold text-[#C7A480] ${eyebrowTrack}`}
               >
-                {isAr ? "أصناف ومشروبات مختارة" : "Culinary & Bar Creations"}
+                {isAr ? "أصناف أكل ومشروبات" : "Dishes, Coffee & Drinks"}
               </p>
             </div>
           </EditorialReveal>
@@ -266,16 +266,16 @@ export default async function HomePage({
               <div className="space-y-4">
                 <h3 className="font-display text-3xl font-normal italic leading-tight text-[#F5F1E8] sm:text-4xl">
                   {isAr
-                    ? "بانتظاركم على متن مركب نايل سيتي."
-                    : "Moored Aboard Nile City Boat."}
+                    ? "مكاننا على مركب نايل سيتي."
+                    : "Find Us on Nile City Boat."}
                 </h3>
                 <p className="text-sm leading-relaxed text-[#F5F1E8]/74">
                   {siteConfig.hoursInstagramNote[locale]}
                 </p>
                 <p className="text-xs leading-relaxed text-[#F5F1E8]/58">
                   {isAr
-                    ? "اختر طاولتك على النيل أو نسّق مناسبتك الخاصة مباشرة مع فريق الاستقبال في خطوة واحدة."
-                    : "Reserve your waterside table or arrange a private Nile celebration directly with our Zamalek host team."}
+                    ? "احجز طاولتك أو كلمنا لو عندك مناسبة خاصة، وهنرتبلك كل حاجة مباشرة على واتساب."
+                    : "Book a table or message our team for a private gathering. Everything goes straight to the right desk on WhatsApp."}
                 </p>
               </div>
 
@@ -284,7 +284,7 @@ export default async function HomePage({
                   <ReserveTriggerButton
                     className={`cavo-btn-alabaster inline-flex h-12 items-center gap-2 rounded-full px-8 text-[11px] font-bold ${btnTrack}`}
                   >
-                    <span>{isAr ? "احجز طاولتك" : "Reserve Your Table"}</span>
+                    <span>{isAr ? "احجز طاولتك" : "Book a Table"}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                   </ReserveTriggerButton>
                 </Magnetic>
@@ -293,7 +293,7 @@ export default async function HomePage({
                   href={localePath(locale, "contact")}
                   className={`cavo-btn-ghost inline-flex h-12 items-center gap-2 rounded-full px-6 text-[11px] font-semibold ${btnTrack}`}
                 >
-                  <span>{isAr ? "تواصل والأسئلة الشائعة" : "Contact & FAQ"}</span>
+                  <span>{isAr ? "التواصل والأسئلة" : "Contact & FAQ"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                 </Link>
               </div>

@@ -191,12 +191,12 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                 {isAr ? "مركب نايل سيتي · الزمالك" : "NILE CITY BOAT · ZAMALEK"}
               </p>
               <h2 className="font-display mt-2.5 text-4xl font-normal italic text-[#F5F1E8] sm:text-5xl">
-                {isAr ? "احجز طاولتك" : "Reserve Your Table"}
+                {isAr ? "احجز طاولتك" : "Book a Table"}
               </h2>
               <p className="mx-auto mt-2.5 max-w-xl text-xs leading-relaxed text-[#F5F1E8]/72 sm:text-sm">
                 {isAr
-                  ? "اختر الوجهة والوقت وسيصل طلبك مباشرة لفريق الاستقبال المختص. يومياً من 8:00 صباحاً حتى 4:00 فجراً."
-                  : "Choose your venue and preferred hour — your request routes straight to that venue's concierge desk. Daily 8:00\u00A0AM – 4:00\u00A0AM."}
+                  ? "اختار المكان والميعاد وهيفتحلك واتساب مباشرة مع فريق الحجز المختص. فاتحين يومياً من 8 الصبح لحد 4 الفجر."
+                  : "Pick your spot and time to message that venue's booking desk directly on WhatsApp. Open daily 8:00\u00A0AM – 4:00\u00A0AM."}
               </p>
             </div>
 
@@ -208,7 +208,7 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                     isAr ? "" : "uppercase tracking-[0.26em]"
                   }`}
                 >
-                  {isAr ? "الوجهة" : "Select Venue"}
+                  {isAr ? "المكان" : "Choose a Spot"}
                 </p>
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                   {venues.map((v) => {
@@ -332,7 +332,7 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                     isAr ? "" : "uppercase tracking-[0.24em]"
                   }`}
                 >
-                  {isAr ? "الوقت المفضل" : "Preferred Hour"}
+                  {isAr ? "الميعاد المفضل" : "Preferred Time"}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {HOUR_SLOTS.map((slot) => {
@@ -411,8 +411,8 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={
                     isAr
-                      ? "ملاحظات إضافية أو تفضيل الجلسة (طاولة على النيل، يخت، تورتة...)"
-                      : "Seating preference or special requests (waterline table, cake...)"
+                      ? "ملاحظات أو تفضيل القعدة (طاولة على النيل، عيد ميلاد، تورتة...)"
+                      : "Any notes or seating preference (window table, birthday, cake...)"
                   }
                   className="h-10 w-full border-b border-[#F5F1E8]/25 bg-transparent text-sm text-[#F5F1E8] placeholder:text-[#F5F1E8]/35 outline-none transition focus:border-[#C7A480]"
                 />
@@ -427,8 +427,8 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                 <MessageCircle className="h-4 w-4 text-[#6B4E34]" />
                 <span>
                   {isAr
-                    ? `تأكيد عبر واتساب ${activeVenue.name.ar}`
-                    : `Confirm ${activeVenue.name.en} via WhatsApp`}
+                    ? `ابعت الحجز على واتساب (${activeVenue.name.ar})`
+                    : `Send Booking to ${activeVenue.name.en} on WhatsApp`}
                 </span>
               </button>
             </form>
@@ -438,8 +438,8 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
           <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-4 border-t border-[#F5F1E8]/12 pt-5 text-xs text-[#F5F1E8]/65">
             <span>
               {isAr
-                ? `للتواصل المباشر مع استقبال ${activeVenue.name.ar}:`
-                : `Direct host desk for ${activeVenue.name.en}:`}
+                ? `للتواصل المباشر مع ${activeVenue.name.ar}:`
+                : `Direct number for ${activeVenue.name.en}:`}
             </span>
             <a
               href={`tel:${activeVenue.phoneDisplay.replace(/\s+/g, "")}`}

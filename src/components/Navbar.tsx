@@ -79,7 +79,7 @@ export function Navbar({ locale }: NavbarProps) {
     { href: localePath(locale), label: copy.home },
     {
       href: localePath(locale, "experiences"),
-      label: isAr ? "التجارب والمناسبات" : "Experiences & Events",
+      label: isAr ? "أماكن كافو والمناسبات" : "Venues & Private Events",
     },
     { href: localePath(locale, "menu"), label: copy.menu },
     { href: localePath(locale, "gallery"), label: copy.gallery },
@@ -252,7 +252,7 @@ export function Navbar({ locale }: NavbarProps) {
                         isAr ? "" : "uppercase tracking-[0.28em]"
                       }`}
                     >
-                      {isAr ? "العوالم الأربع على النيل" : "THE FOUR WORLDS"}
+                      {isAr ? "أماكن كافو على النيل" : "FOUR SPOTS AT CAVO"}
                     </p>
                     <ul className="mt-3.5 space-y-2">
                       {venues.map((v) => {

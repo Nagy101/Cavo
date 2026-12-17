@@ -23,8 +23,8 @@ export function Footer({ locale }: { locale: Locale }) {
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
               <p className="font-display max-w-2xl text-4xl font-normal italic leading-[1.15] text-[#151920] sm:text-5xl">
                 {isAr
-                  ? "كافو آيلاند يدعوك لتجربة القاهرة من فوق النيل."
-                  : "CAVO Island invites you to savour Cairo from the water."}
+                  ? "مستنيينك على النيل في الزمالك."
+                  : "See you on the Nile in Zamalek."}
               </p>
               <CairoLiveStatus locale={locale} tone="light" />
             </div>
@@ -39,7 +39,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   isAr ? "" : "uppercase tracking-[0.28em]"
                 }`}
               >
-                {isAr ? "مكاتب الاستقبال المباشرة" : "Direct Concierge"}
+                {isAr ? "أرقام الحجز المباشرة" : "Direct Lines"}
               </p>
               <div className="divide-y divide-[#151920]/12 border-y border-[#151920]/12">
                 {siteConfig.contactLines.map((line) => (
@@ -75,7 +75,7 @@ export function Footer({ locale }: { locale: Locale }) {
                     isAr ? "" : "uppercase tracking-[0.28em]"
                   }`}
                 >
-                  {isAr ? "العوالم الأربع" : "The Four Venues"}
+                  {isAr ? "أماكن كافو" : "Our Venues"}
                 </p>
                 <ul className="space-y-2.5 font-display text-xl italic text-[#151920]">
                   {venues.map((v) => (
@@ -97,7 +97,7 @@ export function Footer({ locale }: { locale: Locale }) {
                     isAr ? "" : "uppercase tracking-[0.28em]"
                   }`}
                 >
-                  {isAr ? "اكتشف" : "Discover"}
+                  {isAr ? "الصفحات" : "Pages"}
                 </p>
                 <ul className="space-y-2.5 font-display text-xl italic text-[#151920]">
                   <li>
@@ -105,7 +105,7 @@ export function Footer({ locale }: { locale: Locale }) {
                       href={localePath(locale, "experiences")}
                       className="cavo-link-underline inline-block transition hover:text-[#6B4E34]"
                     >
-                      {isAr ? "التجارب والمناسبات" : "Experiences & Events"}
+                      {isAr ? "أماكن كافو والمناسبات" : "Venues & Events"}
                     </Link>
                   </li>
                   <li>
@@ -141,7 +141,7 @@ export function Footer({ locale }: { locale: Locale }) {
                     isAr ? "" : "uppercase tracking-[0.28em]"
                   }`}
                 >
-                  {isAr ? "تواصل وتابع" : "Find & Follow"}
+                  {isAr ? "الموقع والصفحات" : "Follow & Find Us"}
                 </p>
                 <ul className="space-y-2.5 text-sm text-[#151920]/80">
                   <li>

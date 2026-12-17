@@ -35,7 +35,7 @@ export function WatchIntroFilmButton({
       }
     >
       <Play className="h-3.5 w-3.5 fill-current text-[#C7A480]" />
-      <span>{locale === "ar" ? "شاهد الفيلم" : "Watch Film"}</span>
+      <span>{locale === "ar" ? "شوف الفيديو" : "Watch Video"}</span>
     </button>
   );
 }
@@ -121,7 +121,7 @@ export function CavoWelcomeIntro({ locale }: { locale: Locale }) {
                   CAVO ISLAND · ZAMALEK
                 </p>
                 <h2 className="font-display text-2xl font-normal italic text-[#F5F1E8]">
-                  {isAr ? "جولة داخل كافو على النيل" : "A Moment on the Nile"}
+                  {isAr ? "جولة سريعة جوه كافو" : "Inside CAVO on the Nile"}
                 </h2>
               </div>
               <button

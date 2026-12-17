@@ -27,8 +27,8 @@ const HERO_VENUES: HeroVenueLink[] = [
     slug: "main-restaurant",
     label: { en: "Main Restaurant", ar: "المطعم الرئيسي" },
     whisper: {
-      en: "Sunlit timber pergolas & all-day Nile dining",
-      ar: "قاعة الأخشاب الدافئة وتجربة الطعام طوال اليوم",
+      en: "Indoor Nile dining from 8 AM breakfast to live-music nights",
+      ar: "قعدة داخلية على النيل من فطار 8 الصبح لحد حفلات الليل",
     },
     hoverImage: "/media/real/nile-panorama-hd.jpg",
   },
@@ -36,8 +36,8 @@ const HERO_VENUES: HeroVenueLink[] = [
     slug: "boat",
     label: { en: "The Boat", ar: "المركب" },
     whisper: {
-      en: "Open-air waterside deck above the Zamalek Nile",
-      ar: "جلسات مفتوحة فوق مياه النيل في قلب الزمالك",
+      en: "Open-air tables right above the water in Zamalek",
+      ar: "تراس مفتوح في الهوا فوق النيل مباشرة في الزمالك",
     },
     hoverImage: "/media/real/boat-arch-hd.jpg",
   },
@@ -45,8 +45,8 @@ const HERO_VENUES: HeroVenueLink[] = [
     slug: "private-yacht",
     label: { en: "Private Yacht", ar: "اليخت الخاص" },
     whisper: {
-      en: "Private Nile cruisers for celebrations & charters",
-      ar: "يخوت كافو الخاصة للمناسبات والرحلات النيلية",
+      en: "Private Nile yacht trips for birthdays, dinners & groups",
+      ar: "رحلات يخت خاصة لأعياد الميلاد والعزومات على النيل",
     },
     hoverImage: "/media/real/yacht-night-hd.jpg",
   },
@@ -54,8 +54,8 @@ const HERO_VENUES: HeroVenueLink[] = [
     slug: "elite",
     label: { en: "CAVO Elite", ar: "كافو إيليت" },
     whisper: {
-      en: "Candlelit Nile booths & intimate dining until 4:00\u00A0AM",
-      ar: "بوثات النيل المضيئة وعشاء راقٍ حتى الرابعة فجراً",
+      en: "Quieter booths, soft lighting & late dinners until 4:00\u00A0AM",
+      ar: "بوثات أهدى وعشاء وسهر على النيل لحد 4 الفجر",
     },
     hoverImage: "/media/venues/elite/cavo-sign-glow.jpg",
   },
@@ -325,7 +325,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
               isAr ? "leading-[1.4]" : "italic tracking-[0.04em]"
             }`}
           >
-            {isAr ? "أهلاً بك في" : "Welcome to"}
+            {isAr ? "أهلاً بيك في" : "Welcome to"}
           </span>
           <span
             className={`font-display font-normal text-[#F5F1E8] ${
@@ -419,8 +419,8 @@ export function EditorialHero({ locale }: { locale: Locale }) {
               {activePreview
                 ? activePreview.whisper[locale]
                 : isAr
-                  ? "أربعة عوالم على النيل · يومياً من 8:00 صباحاً حتى 4:00 فجراً"
-                  : "Four Nile destinations · Open daily from 8:00\u00A0AM until 4:00\u00A0AM"}
+                  ? "أربع قعدات على النيل · فاتحين يومياً من 8 الصبح لحد 4 الفجر"
+                  : "Four spots on the Nile · Open daily from 8:00\u00A0AM to 4:00\u00A0AM"}
             </motion.p>
           </AnimatePresence>
         </div>
@@ -441,7 +441,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
                 isAr ? "" : "uppercase tracking-[0.24em]"
               }`}
             >
-              {isAr ? "الحجوزات" : "Reservations"}
+              {isAr ? "احجز طاولتك" : "Book a Table"}
             </button>
           </Magnetic>
 
@@ -456,7 +456,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
             <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F5F1E8]/40 transition duration-300 group-hover:scale-105 group-hover:border-[#C7A480]">
               <Play className="ms-0.5 h-3 w-3 fill-current" />
             </span>
-            <span>{isAr ? "شاهد الفيلم" : "Watch Film"}</span>
+            <span>{isAr ? "شوف الفيديو" : "Watch Video"}</span>
           </button>
         </motion.div>
       </div>
@@ -486,7 +486,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
             isAr ? "" : "uppercase tracking-[0.3em]"
           }`}
         >
-          <span>{isAr ? "اكتشف" : "Discover"}</span>
+          <span>{isAr ? "المزيد" : "Scroll"}</span>
           <span
             aria-hidden="true"
             className="cavo-scroll-pulse block h-8 w-[1px] bg-gradient-to-b from-[#C7A480] to-transparent"

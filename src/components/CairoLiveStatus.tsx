@@ -5,7 +5,8 @@ import type { Locale } from "@/lib/i18n";
 
 interface CairoMood {
   isOpen: boolean;
-  timeLabel: string;
+  clock: string;
+  period: string;
   mood: Record<Locale, string>;
 }
 
@@ -26,15 +27,15 @@ function getCairoNileStatus(locale: Locale): CairoMood {
 
   let mood: Record<Locale, string>;
   if (!isOpen) {
-    mood = { en: "Opens at 8:00 AM Cairo", ar: "يفتح الساعة 8:00 صباحاً بتوقيت القاهرة" };
+    mood = { en: "Opens at 8:00 AM", ar: "بنفتح الساعة 8 الصبح" };
   } else if (hour >= 8 && hour < 13) {
-    mood = { en: "Open Now · Morning on the Nile", ar: "مفتوح الآن · صباح النيل" };
+    mood = { en: "Open Now · Morning on the Nile", ar: "فاتحين دلوقتي · فطار الصبح" };
   } else if (hour >= 13 && hour < 17) {
-    mood = { en: "Open Now · Sunlit Lunch & Deck", ar: "مفتوح الآن · غداء النيل" };
+    mood = { en: "Open Now · Lunch by the Water", ar: "فاتحين دلوقتي · وقت الغداء" };
   } else if (hour >= 17 && hour < 20) {
-    mood = { en: "Open Now · Zamalek Golden Hour", ar: "مفتوح الآن · لحظة الغروب" };
+    mood = { en: "Open Now · Sunset in Zamalek", ar: "فاتحين دلوقتي · وقت الغروب" };
   } else {
-    mood = { en: "Open Now · Nile Nights until 4 AM", ar: "مفتوح الآن · سهرات النيل حتى 4 فجراً" };
+    mood = { en: "Open Now · Until 4:00 AM", ar: "فاتحين دلوقتي · لحد 4 الفجر" };
   }
 
   const displayHour = hour % 12 === 0 ? 12 : hour % 12;
@@ -43,7 +44,8 @@ function getCairoNileStatus(locale: Locale): CairoMood {
 
   return {
     isOpen,
-    timeLabel: `${String(displayHour).padStart(2, "0")}:${minute} ${suffix}`,
+    clock: `${String(displayHour).padStart(2, "0")}:${minute}`,
+    period: suffix,
     mood,
   };
 }
@@ -98,13 +100,14 @@ export function CairoLiveStatus({
         ·
       </span>
       <span
-        dir="ltr"
-        className={`font-mono text-[10.5px] tabular-nums tracking-normal ${
+        className={`inline-flex items-center gap-1 font-mono text-[10.5px] tabular-nums tracking-normal ${
           tone === "dark" ? "text-[#C7A480]" : "text-[#6B4E34]"
         }`}
-        style={{ letterSpacing: "0.02em" }}
       >
-        {status.timeLabel}
+        <span dir="ltr" style={{ letterSpacing: "0.02em" }}>
+          {status.clock}
+        </span>
+        <span>{status.period}</span>
       </span>
     </span>
   );

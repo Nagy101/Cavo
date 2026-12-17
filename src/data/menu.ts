@@ -61,11 +61,11 @@ export const menuCategories: MenuCategory[] = [
 ];
 
 export const dietaryLabels: Record<DietaryTag, Record<Locale, string>> = {
-  signature: { en: "Signature", ar: "من اختيار الشيف" },
+  signature: { en: "Most Ordered", ar: "الأكثر طلباً" },
   vegetarian: { en: "Vegetarian", ar: "نباتي" },
   meat: { en: "Meat", ar: "لحوم" },
-  chicken: { en: "Chicken", ar: "دجاج" },
-  seafood: { en: "Seafood", ar: "مأكولات بحرية" },
+  chicken: { en: "Chicken", ar: "فراخ" },
+  seafood: { en: "Seafood", ar: "سي فود" },
 };
 
 export const menuItems: MenuItem[] = [
@@ -75,8 +75,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "English Breakfast", ar: "فطار إنجليزي" },
     description: {
-      en: "A complete breakfast, the CAVO Island way: 2 beef sausages, 2 chicken sausages, grilled mushrooms, omelette, and toast with butter, jam, and honey.",
-      ar: "فطار متكامل على طريقة كافو: 2 سوسيس لحم، 2 سوسيس دجاج، مشروم مشوي، أومليت، وتوست مع زبدة ومربى وعسل.",
+      en: "Two beef sausages, two chicken sausages, grilled mushrooms, omelette, and toast with butter, jam, and honey.",
+      ar: "2 سوسيس لحم، 2 سوسيس فراخ، مشروم مشوي، أومليت، وتوست مع زبدة ومربى وعسل.",
     },
     priceEgp: 750,
     image: "/media/menu/breakfast-spread.jpg",
@@ -88,8 +88,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "Smoked Salmon Croissant", ar: "كرواسون سلمون مدخن" },
     description: {
-      en: "Flaky, buttery French croissant filled with premium smoked salmon slices and refreshing capers.",
-      ar: "كرواسون فرنسي بالزبدة محشو بشرائح السلمون المدخن مع الكبر.",
+      en: "Warm butter croissant stuffed with smoked salmon slices and capers.",
+      ar: "كرواسون زبدة سخن محشي شرائح سلمون مدخن مع كبر.",
     },
     priceEgp: 375,
     image: "/media/menu/dishes/salmon-croissant.jpg",
@@ -101,8 +101,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "Cold Cut Croissant", ar: "كرواسون لحوم باردة وأجبان" },
     description: {
-      en: "Butter-rich French croissant filled with curated cold cuts, specialty cheeses, and fresh crisp greens.",
-      ar: "كرواسون بالزبدة محشو بتشكيلة لحوم باردة وأجبان وخضار طازج.",
+      en: "Fresh butter croissant filled with cold cuts, sliced cheeses, and crisp greens.",
+      ar: "كرواسون بالزبدة محشي لحوم باردة وأجبان وخضار طازج.",
     },
     priceEgp: 315,
     image: "/media/menu/dishes/coldcut-croissant.jpg",
@@ -113,8 +113,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "Feteer Meshaltet", ar: "فطير مشلتت بالسمن البلدي" },
     description: {
-      en: "Traditional golden flaky Egyptian layered pastry served hot with honey, black molasses, and clotted cream.",
-      ar: "فطير مشلتت سخن ومورّق يُقدم مع عسل أبيض وعسل أسود وقشطة فلاحي.",
+      en: "Hot flaky Egyptian feteer baked with baladi ghee, served with honey, black molasses, and clotted cream.",
+      ar: "فطير مشلتت سخن ومورّق، بيتقدم مع عسل أبيض وعسل أسود وقشطة بلدي.",
     },
     priceEgp: 550,
     image: "/media/real/nile-breakfast-hd.jpg",
@@ -125,8 +125,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "Foul with Oil & Lemon", ar: "فول بالزيت والليمون" },
     description: {
-      en: "Slow-simmered Egyptian fava beans finished with extra-virgin olive oil, fresh lemon, and warm baladi bread.",
-      ar: "فول مدمس بالخلطة المصرية مع زيت الزيتون والليمون وعيش بلدي سخن.",
+      en: "Egyptian fava beans with olive oil and fresh lemon, served with warm baladi bread.",
+      ar: "فول مدمس بزيت الزيتون والليمون مع عيش بلدي سخن.",
     },
     priceEgp: 100,
     image: "/media/hero/main-terrace.jpg",
@@ -137,8 +137,8 @@ export const menuItems: MenuItem[] = [
     category: "breakfast",
     name: { en: "Sesame Falafel (4 pcs)", ar: "طعمية بالسمسم (4 قطع)" },
     description: {
-      en: "Golden herb-packed Egyptian taameya crusted with toasted sesame seeds and tahina dip.",
-      ar: "طعمية مصرية ساخنة ومقرمشة بالسمسم المحمص مع سلطة طحينة.",
+      en: "Hot crispy Egyptian taameya topped with toasted sesame, served with tahina.",
+      ar: "طعمية سخنة ومقرمشة بالسمسم مع طحينة.",
     },
     priceEgp: 100,
     image: "/media/menu/breakfast-spread.jpg",
@@ -151,8 +151,8 @@ export const menuItems: MenuItem[] = [
     category: "soups-salads",
     name: { en: "Orzo Soup", ar: "شوربة لسان عصفور" },
     description: {
-      en: "A warm, comforting soup made with rich seasoned broth and toasted golden orzo pasta.",
-      ar: "شوربة دافئة وخفيفة بمرق غني ولسان عصفور محمص.",
+      en: "Classic hot broth with toasted orzo pasta.",
+      ar: "شوربة دافية وخفيفة بلسان العصفور المحمص.",
     },
     priceEgp: 150,
     image: "/media/menu/dishes/orzo-soup.jpg",
@@ -163,8 +163,8 @@ export const menuItems: MenuItem[] = [
     category: "soups-salads",
     name: { en: "Knuckles Soup", ar: "شوربة كوارع" },
     description: {
-      en: "Slow-braised traditional Egyptian beef knuckles broth infused with aromatic spices and vegetables.",
-      ar: "شوربة كوارع مصرية مطهية على نار هادئة بالتوابل والخضار.",
+      en: "Slow-simmered Egyptian beef knuckles soup with vegetables and warm spices.",
+      ar: "شوربة كوارع مصرية مستوية على نار هادية بالبهارات والخضار.",
     },
     priceEgp: 550,
     image: "/media/menu/dishes/knuckles-soup.jpg",
@@ -175,7 +175,7 @@ export const menuItems: MenuItem[] = [
     category: "soups-salads",
     name: { en: "Rocca, Mushroom & Avocado Salad", ar: "سلطة جرجير بالمشروم والأفوكادو" },
     description: {
-      en: "Fresh baby rocca leaves tossed with sautéed mushrooms, creamy avocado, aged balsamic, and olive oil.",
+      en: "Fresh rocca leaves, sautéed mushrooms, and sliced avocado with balsamic and olive oil.",
       ar: "جرجير طازج مع مشروم سوتيه وشرائح أفوكادو بصوص البلسميك وزيت الزيتون.",
     },
     priceEgp: 450,
@@ -187,8 +187,8 @@ export const menuItems: MenuItem[] = [
     category: "soups-salads",
     name: { en: "Oriental Salad", ar: "سلطة بلدي" },
     description: {
-      en: "Crisp chopped garden vegetables dressed in cold-pressed olive oil, lemon juice, and cumin.",
-      ar: "خضروات طازجة مقطعة مع زيت الزيتون والليمون والكمون.",
+      en: "Chopped tomatoes, cucumber, and herbs with olive oil, lemon, and cumin.",
+      ar: "طماطم وخيار وخضار طازج بزيت الزيتون والليمون والكمون.",
     },
     priceEgp: 150,
     image: "/media/menu/dishes/oriental-salad.jpg",
@@ -201,8 +201,8 @@ export const menuItems: MenuItem[] = [
     category: "appetizers",
     name: { en: "Muhammara", ar: "محمرة" },
     description: {
-      en: "Rich Levantine roasted red pepper spread blended with crushed walnuts and tangy pomegranate molasses.",
-      ar: "محمرة بالفلفل الأحمر المشوي وعين الجمل ودبس الرمان.",
+      en: "Roasted red pepper dip blended with walnuts and pomegranate molasses.",
+      ar: "فلفل أحمر مشوي مع عين جمل ودبس رمان.",
     },
     priceEgp: 245,
     image: "/media/menu/dishes/muhammara.jpg",
@@ -213,8 +213,8 @@ export const menuItems: MenuItem[] = [
     category: "appetizers",
     name: { en: "Cold Stuffed Vine Leaves", ar: "ورق عنب بارد" },
     description: {
-      en: "Hand-rolled tender grape leaves stuffed with herb-infused rice, olive oil, and lemon.",
-      ar: "ورق عنب محشو بالأرز والأعشاب مع زيت الزيتون والليمون ودبس الرمان.",
+      en: "Stuffed vine leaves cooked with herb rice, olive oil, and lemon.",
+      ar: "ورق عنب محشي أرز وأعشاب مع زيت زيتون وليمون ودبس رمان.",
     },
     priceEgp: 195,
     image: "/media/menu/dishes/vine-leaves.jpg",
@@ -223,10 +223,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "chicken-liver-pomegranate",
     category: "appetizers",
-    name: { en: "Chicken Liver with Pomegranate Molasses", ar: "كبدة دجاج بدبس الرمان" },
+    name: { en: "Chicken Liver with Pomegranate Molasses", ar: "كبدة فراخ بدبس الرمان" },
     description: {
-      en: "Pan-seared chicken liver glazed in rich pomegranate molasses with garlic and oriental spices.",
-      ar: "كبدة دجاج مشوحة بالثوم والبهارات مع صوص دبس الرمان.",
+      en: "Pan-seared chicken liver with garlic, spices, and pomegranate molasses.",
+      ar: "كبدة فراخ متشوحة بالثوم والبهارات مع دبس الرمان.",
     },
     priceEgp: 275,
     image: "/media/menu/dishes/chicken-liver.jpg",
@@ -237,7 +237,7 @@ export const menuItems: MenuItem[] = [
     category: "appetizers",
     name: { en: "Alexandrian Liver", ar: "كبدة إسكندراني" },
     description: {
-      en: "Classic street-style sautéed beef liver with green chilies, crushed garlic, cumin, and fresh lime.",
+      en: "Sautéed beef liver with green chili, garlic, cumin, and fresh lime.",
       ar: "كبدة إسكندراني بالفلفل الأخضر والثوم والكمون والليمون.",
     },
     priceEgp: 275,
@@ -251,7 +251,7 @@ export const menuItems: MenuItem[] = [
     category: "tajins-mains",
     name: { en: "Baked Rice Meammar with Meat", ar: "طاجن أرز معمر باللحم" },
     description: {
-      en: "Creamy slow-baked Egyptian rice casserole enriched with farm ghee, buffalo cream, and tender braised beef.",
+      en: "Oven-baked Egyptian rice with baladi ghee, buffalo cream, and tender beef.",
       ar: "أرز معمر في الفرن بالسمن البلدي والقشطة مع قطع لحم طرية.",
     },
     priceEgp: 700,
@@ -261,10 +261,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "rice-meammar-chicken",
     category: "tajins-mains",
-    name: { en: "Baked Rice Meammar with Chicken", ar: "طاجن أرز معمر بالدجاج" },
+    name: { en: "Baked Rice Meammar with Chicken", ar: "طاجن أرز معمر بالفراخ" },
     description: {
-      en: "Oven-bubbled creamy Egyptian rice baked with roasted seasoned chicken cuts.",
-      ar: "طاجن أرز معمر بالقشطة والسمن البلدي مع قطع دجاج متبلة ومحمرة.",
+      en: "Oven-baked Egyptian rice with cream, ghee, and roasted seasoned chicken.",
+      ar: "طاجن أرز معمر بالقشطة والسمن البلدي مع قطع فراخ متبلة ومحمرة.",
     },
     priceEgp: 595,
     image: "/media/menu/dishes/rice-meammar-chicken.jpg",
@@ -273,10 +273,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "miso-chicken",
     category: "tajins-mains",
-    name: { en: "Miso Glazed Chicken", ar: "دجاج بصوص الميسو" },
+    name: { en: "Miso Glazed Chicken", ar: "فراخ بصوص الميسو" },
     description: {
-      en: "Tender grilled chicken cuts finished in a silky, umami-balanced miso glaze.",
-      ar: "قطع دجاج مشوية طرية بصوص الميسو الغني والمتوازن.",
+      en: "Grilled chicken pieces finished with a savory-sweet miso glaze.",
+      ar: "قطع فراخ مشوية مع صوص الميسو.",
     },
     priceEgp: 600,
     image: "/media/real/nile-steak-hd.jpg",
@@ -285,10 +285,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "crispy-chicken-mushroom",
     category: "tajins-mains",
-    name: { en: "Crispy Chicken Mushroom", ar: "دجاج كريسبي بالمشروم" },
+    name: { en: "Crispy Chicken Mushroom", ar: "فراخ كريسبي بالمشروم" },
     description: {
-      en: "Golden crusted chicken fillet topped with creamy sautéed mushroom sauce and mashed potatoes.",
-      ar: "فيليه دجاج مقرمش مغطى بصوص المشروم الكريمي ويُقدم مع بطاطس.",
+      en: "Crispy chicken fillet topped with creamy mushroom sauce and mashed potatoes.",
+      ar: "فيليه فراخ مقرمش عليه صوص مشروم كريمي، بيتقدم مع بطاطس بيوريه.",
     },
     priceEgp: 425,
     image: "/media/menu/dishes/crispy-chicken-mushroom.jpg",
@@ -301,8 +301,8 @@ export const menuItems: MenuItem[] = [
     category: "grills",
     name: { en: "CAVO Special Mixed Grills", ar: "مشويات كافو الخاصة" },
     description: {
-      en: "Shish tawook, kofta, kebab, tarab, and tender lamb chops marinated in CAVO's house blend and charcoal-grilled.",
-      ar: "تشكيلة على الفحم من شيش طاووق، كفتة، كباب، طرب، وريش ضأن بتتبيلة كافو الخاصة.",
+      en: "Charcoal-grilled shish tawook, kofta, kebab, tarab, and lamb chops.",
+      ar: "تشكيلة على الفحم: شيش طاووق، كفتة، كباب، طرب، وريش ضاني.",
     },
     priceEgp: 1100,
     image: "/media/menu/dishes/cavo-mixed-grills.jpg",
@@ -314,8 +314,8 @@ export const menuItems: MenuItem[] = [
     category: "grills",
     name: { en: "Classic Mixed Grills", ar: "ميكس جريل كلاسيك" },
     description: {
-      en: "Charcoal-grilled assortment of beef kofta, kebab, and marinated shish tawook served with grilled vegetables.",
-      ar: "تشكيلة مشويات على الفحم من الكفتة والكباب والشيش طاووق مع خضار مشوي.",
+      en: "Charcoal-grilled kofta, kebab, and shish tawook served with grilled vegetables.",
+      ar: "كفتة، كباب، وشيش طاووق على الفحم مع خضار مشوي.",
     },
     priceEgp: 700,
     image: "/media/menu/dishes/mixed-grills.jpg",
@@ -328,8 +328,8 @@ export const menuItems: MenuItem[] = [
     category: "pizza-pasta",
     name: { en: "Pepperoni Pizza", ar: "بيتزا بيبروني" },
     description: {
-      en: "Smoked beef pepperoni, Italian mozzarella, and slow-cooked San Marzano tomato sauce on a blistered crust.",
-      ar: "عجينة مخبوزة طازجة مع صوص طماطم إيطالي، جبن موزاريلا، وشرائح بيبروني بقري مدخن.",
+      en: "Freshly baked crust with tomato sauce, mozzarella, and smoked beef pepperoni.",
+      ar: "عجينة طازجة مع صوص طماطم وموزاريلا وشرائح بيبروني بقري مدخن.",
     },
     priceEgp: 450,
     image: "/media/menu/main-kitchen.jpg",
@@ -341,8 +341,8 @@ export const menuItems: MenuItem[] = [
     category: "pizza-pasta",
     name: { en: "Chicken Ranch Pizza", ar: "بيتزا تشيكن رانش" },
     description: {
-      en: "Wood-fired crust topped with grilled chicken, melted mozzarella, sweet corn, and smoky ranch drizzle.",
-      ar: "بيتزا طازجة بقطع الدجاج المشوي وجبن الموزاريلا وذرة حلوة مع صوص الرانش.",
+      en: "Grilled chicken, melted mozzarella, sweet corn, and ranch dressing.",
+      ar: "فراخ مشوية، جبنة موزاريلا، ذرة حلوة، وصوص رانش.",
     },
     priceEgp: 350,
     image: "/media/menu/main-kitchen.jpg",
@@ -353,8 +353,8 @@ export const menuItems: MenuItem[] = [
     category: "pizza-pasta",
     name: { en: "Penne Alfredo", ar: "بيني ألفريدو" },
     description: {
-      en: "Al dente penne pasta tossed in velvety garlic parmesan cream with grilled chicken strips and mushrooms.",
-      ar: "مكرونة بيني بصوص الألفريدو الكريمي بالبارميزان وشرائح الدجاج المشوي والمشروم.",
+      en: "Penne pasta in garlic parmesan cream sauce with grilled chicken and mushrooms.",
+      ar: "مكرونة بيني بصوص ألفريدو كريمي مع فراخ مشوية ومشروم وبارميزان.",
     },
     priceEgp: 495,
     image: "/media/menu/dishes/penne-alfredo.jpg",
@@ -365,8 +365,8 @@ export const menuItems: MenuItem[] = [
     category: "pizza-pasta",
     name: { en: "Spaghetti Bolognese", ar: "سباغيتي بولونيز" },
     description: {
-      en: "Classic Italian ragu simmered with minced beef, aromatic herbs, rich tomato reduction, and parmesan.",
-      ar: "مكرونة سباغيتي بصوص البولونيز الإيطالي باللحم المفروم والأعشاب وجبن البارميزان.",
+      en: "Spaghetti with slow-cooked minced beef tomato sauce, herbs, and parmesan.",
+      ar: "سباغيتي بصوص البولونيز باللحم المفروم والأعشاب وجبنة بارميزان.",
     },
     priceEgp: 350,
     image: "/media/menu/dishes/spaghetti-bolognese.jpg",
@@ -375,10 +375,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "beef-sandwich",
     category: "pizza-pasta",
-    name: { en: "Signature Beef Sandwich", ar: "سندوتش لحم كافو" },
+    name: { en: "CAVO Beef Sandwich", ar: "سندوتش لحم كافو" },
     description: {
-      en: "Tender seared beef strips, caramelized onions, and melted cheese in artisan toasted bread with fries.",
-      ar: "شرائح لحم مشوية مع بصل مكرمل وجبن ذائب في خبز محمص ويُقدم مع بطاطس مقلية.",
+      en: "Grilled beef strips, caramelized onions, and melted cheese on toasted bread with fries.",
+      ar: "شرائح لحم مشوية مع بصل مكرمل وجبنة سايحة في عيش محمص، مع بطاطس.",
     },
     priceEgp: 600,
     image: "/media/real/cavo-kofta-hd.jpg",
@@ -389,8 +389,8 @@ export const menuItems: MenuItem[] = [
     category: "pizza-pasta",
     name: { en: "Shish Tawook Sandwich", ar: "سندوتش شيش طاووق" },
     description: {
-      en: "Charcoal-grilled marinated chicken skewers wrapped with garlic toum, pickles, and crisp fries.",
-      ar: "شيش طاووق مشوي على الفحم مع صوص الثومية والمخلل وبطاطس مقرمشة.",
+      en: "Charcoal-grilled chicken skewers with garlic sauce, pickles, and fries.",
+      ar: "شيش طاووق على الفحم مع ثومية ومخلل وبطاطس محمرة.",
     },
     priceEgp: 295,
     image: "/media/menu/dishes/crispy-chicken-mushroom.jpg",
@@ -401,10 +401,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "tiramisu",
     category: "desserts",
-    name: { en: "Classic Italian Tiramisu", ar: "تيراميسو إيطالي" },
+    name: { en: "Classic Tiramisu", ar: "تيراميسو إيطالي" },
     description: {
-      en: "Whipped Italian mascarpone cream layered with espresso-soaked ladyfingers and rich Belgian cocoa.",
-      ar: "طبقات بسكويت بالإسبريسو مع كريمة ماسكاربوني إيطالية ورشة كاكاو فاخر.",
+      en: "Espresso-soaked ladyfingers layered with mascarpone cream and cocoa.",
+      ar: "طبقات بسكويت بالإسبريسو مع كريمة ماسكاربوني ورشة كاكاو.",
     },
     priceEgp: 300,
     image: "/media/menu/dishes/tiramisu.png",
@@ -416,8 +416,8 @@ export const menuItems: MenuItem[] = [
     category: "desserts",
     name: { en: "Tsunami Cake", ar: "تسونامي كيك" },
     description: {
-      en: "Soft sponge dessert drenched at the table in a cascading warm chocolate ganache pour.",
-      ar: "كيك إسفنجي طري يُقدم على الطاولة مع صوص الشوكولاتة الدافئ.",
+      en: "Soft sponge cake topped at the table with warm melted chocolate sauce.",
+      ar: "كيك إسفنجي طري بيتصب عليه صوص شوكولاتة سخن على الطاولة.",
     },
     priceEgp: 300,
     image: "/media/menu/dishes/tsunami-cake.jpg",
@@ -428,8 +428,8 @@ export const menuItems: MenuItem[] = [
     category: "desserts",
     name: { en: "Nutella Waffle", ar: "وافل نوتيلا" },
     description: {
-      en: "Crisp golden Belgian waffle generously topped with warm Nutella hazelnut spread and seasonal fruits.",
-      ar: "وافل بلجيكي مقرمش مغطى بالنوتيلا الدافئة وفواكه طازجة.",
+      en: "Warm crisp waffle topped with Nutella and fresh fruit.",
+      ar: "وافل سخن ومقرمش عليه نوتيلا وفواكه طازجة.",
     },
     priceEgp: 280,
     image: "/media/menu/dishes/nutella-waffle.jpg",
@@ -442,8 +442,8 @@ export const menuItems: MenuItem[] = [
     category: "drinks",
     name: { en: "Iced Orange Americano", ar: "أمريكانو برتقال مثلج" },
     description: {
-      en: "Double-shot specialty espresso poured over fresh-pressed chilled Egyptian orange juice and ice.",
-      ar: "دابل شوت إسبريسو فوق عصير برتقال مصري طازج مع الثلج.",
+      en: "Double espresso poured over chilled fresh Egyptian orange juice and ice.",
+      ar: "دابل إسبريسو فوق عصير برتقال فريش وتلج.",
     },
     priceEgp: 180,
     image: "/media/menu/cavo-coffee-breakfast.jpg",
@@ -452,10 +452,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "matcha-tea",
     category: "drinks",
-    name: { en: "Ceremonial Matcha Latte", ar: "ماتشا لاتيه" },
+    name: { en: "Matcha Latte", ar: "ماتشا لاتيه" },
     description: {
-      en: "Whisked ceremonial Japanese matcha green tea served hot or iced with silky textured milk.",
-      ar: "ماتشا يابانية أصلية تُقدم ساخنة أو مثلجة مع حليب كريمي.",
+      en: "Japanese green tea matcha served hot or iced with milk.",
+      ar: "ماتشا ياباني أصلية، سخنة أو ساقعة مع لبن.",
     },
     priceEgp: 180,
     image: "/media/menu/signature-drinks.jpg",
@@ -466,8 +466,8 @@ export const menuItems: MenuItem[] = [
     category: "drinks",
     name: { en: "Love Story Mocktail", ar: "موكتيل لاف ستوري" },
     description: {
-      en: "Signature Nile-sunset mocktail blending orange, cranberry, passion fruit, and zesty lemon over crushed ice.",
-      ar: "موكتيل منعش من البرتقال والتوت البري والباشن فروت والليمون مع الثلج المجروش.",
+      en: "Orange, cranberry, passion fruit, and lemon over crushed ice.",
+      ar: "برتقال، توت بري، باشن فروت، وليمون مع تلج مجروش.",
     },
     priceEgp: 180,
     image: "/media/menu/signature-drinks.jpg",
@@ -477,10 +477,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "cucumber-kiwi",
     category: "drinks",
-    name: { en: "Cucumber Kiwi Cooler", ar: "كولر خيار بالكيوي" },
+    name: { en: "Cucumber Kiwi Cooler", ar: "خيار بالكيوي" },
     description: {
-      en: "Refreshing garden blend of crisp cucumber, sweet kiwi puree, mint, and sparkling chill.",
-      ar: "مشروب منعش يجمع بين الخيار الطازج والكيوي والنعناع المثلج.",
+      en: "Fresh cucumber, kiwi, and mint served ice-cold.",
+      ar: "خيار طازج مع كيوي ونعناع مثلج.",
     },
     priceEgp: 180,
     image: "/media/menu/dishes/cucumber-kiwi.jpg",
@@ -489,10 +489,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "classic-mojito",
     category: "drinks",
-    name: { en: "Classic Nile Mojito", ar: "موهيتو كلاسيك" },
+    name: { en: "Classic Mojito", ar: "موهيتو كلاسيك" },
     description: {
-      en: "Fresh muddled mint leaves, lime wedges, brown cane sugar, and crisp sparkling soda.",
-      ar: "أوراق نعناع طازج مع شرائح الليمون والسكر البني والصودا المثلجة.",
+      en: "Fresh mint, lime, brown sugar, and cold soda.",
+      ar: "نعناع طازج، ليمون، سكر بني، وصودا ساقعة.",
     },
     priceEgp: 130,
     image: "/media/menu/dishes/classic-mojito.jpg",
@@ -501,10 +501,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "fresh-mango",
     category: "drinks",
-    name: { en: "Fresh Egyptian Mango Juice", ar: "عصير مانجو فريش" },
+    name: { en: "Fresh Mango Juice", ar: "عصير مانجو فريش" },
     description: {
-      en: "Thick, naturally sweet pureed Egyptian mango served ice-cold.",
-      ar: "عصير مانجو مصري طبيعي 100% يُقدم مثلجاً.",
+      en: "100% fresh Egyptian mango juice served cold.",
+      ar: "عصير مانجو مصري طبيعي 100% ساقع.",
     },
     priceEgp: 180,
     image: "/media/menu/signature-drinks.jpg",
@@ -515,10 +515,10 @@ export const menuItems: MenuItem[] = [
   {
     id: "mr-cavo-shisha",
     category: "shisha",
-    name: { en: "Mr. CAVO Signature Shisha", ar: "شيشة مستر كافو" },
+    name: { en: "Mr. CAVO Shisha", ar: "شيشة مستر كافو" },
     description: {
-      en: "Our flagship signature riverside blend prepared with precision and dedicated coal service.",
-      ar: "خلطة كافو الخاصة الأكثر طلباً مع متابعة مستمرة للفحم.",
+      en: "Our house mix, with regular coal changes throughout your stay.",
+      ar: "خلطة كافو الخاصة الأكثر طلباً، مع متابعة الفحم طول القعدة.",
     },
     priceEgp: 650,
     image: "/media/real/live-night-pergola-hd.jpg",
@@ -529,8 +529,8 @@ export const menuItems: MenuItem[] = [
     category: "shisha",
     name: { en: "Flash Smokery Panda Shisha", ar: "شيشة باندا (Flash Smokery)" },
     description: {
-      en: "Smooth contemporary shisha session crafted for late-night boat and lounge tables.",
-      ar: "نكهة خفيفة وسلسة تناسب سهرات المركب واللاونج الليلي.",
+      en: "Light, smooth mix made for long evenings on the Boat and in the lounge.",
+      ar: "طعم خفيف وسلس، مناسب لقعدة المركب وسهر الليل.",
     },
     priceEgp: 500,
     image: "/media/venues/elite/cavo-sign-glow.jpg",

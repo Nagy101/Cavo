@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
   LOCALE_COOKIE_NAME,
-  detectLocaleFromAcceptLanguage,
+  defaultLocale,
   isValidLocale,
   type Locale,
 } from "@/lib/i18n";
@@ -19,7 +19,7 @@ function resolveTargetLocale(request: NextRequest): Locale {
   if (isValidLocale(manualCookie)) {
     return manualCookie;
   }
-  return detectLocaleFromAcceptLanguage(request.headers.get("accept-language"));
+  return defaultLocale;
 }
 
 export function middleware(request: NextRequest) {
@@ -61,7 +61,7 @@ export function middleware(request: NextRequest) {
   redirectUrl.pathname = `/${locale}${mappedSubPath}`;
   const response = NextResponse.redirect(redirectUrl, 307);
 
-  response.headers.set("Vary", "Cookie, Accept-Language");
+  response.headers.set("Vary", "Cookie");
   response.headers.set(
     "Cache-Control",
     "private, no-cache, no-store, max-age=0, must-revalidate"

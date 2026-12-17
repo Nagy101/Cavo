@@ -134,8 +134,8 @@ export function BookingForm({ locale }: { locale: Locale }) {
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5A616D]">
           {isAr
-            ? `اضغط الزر بالأسفل لفتح واتساب مكتب استقبال ${activeVenue.name.ar} وتأكيد طاولتك مباشرة.`
-            : `Tap below to send your brief directly to the ${activeVenue.name.en} WhatsApp desk for confirmation.`}
+            ? `اضغط تحت عشان تفتح واتساب فريق ${activeVenue.name.ar} وتأكد طاولتك مباشرة.`
+            : `Tap below to send your details to ${activeVenue.name.en} on WhatsApp for confirmation.`}
         </p>
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -456,8 +456,8 @@ export function BookingForm({ locale }: { locale: Locale }) {
                 ? "جاري تجهيز الطلب..."
                 : "Preparing Request..."
               : isAr
-                ? "تجهيز طلب الحجز عبر واتساب"
-                : "Continue to WhatsApp Concierge"}
+                ? "ابعت الحجز على واتساب"
+                : "Continue on WhatsApp"}
           </span>
         </button>
       </form>

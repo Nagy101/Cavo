@@ -206,8 +206,8 @@ export function VenueDetailClient({
                 <div className="mt-7 border-t border-[#151920]/12 pt-5">
                   <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
                     {isAr
-                      ? "اختر نوع الجلسة أو الرحلة المفضلة"
-                      : "Choose Your Preferred Setting"}
+                      ? "اختار نوع القعدة أو الرحلة"
+                      : "Preferred Seating"}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {venue.seatingOptions.map((option) => {
@@ -262,7 +262,7 @@ export function VenueDetailClient({
                       className="cavo-btn-bronze inline-flex h-12 items-center gap-2 rounded-full px-8 text-[11px] font-bold uppercase tracking-[0.22em]"
                     >
                       <span>
-                        {isAr ? "احجز بهذا الاختيار" : "Reserve This Setting"}
+                        {isAr ? "احجز دلوقتي" : "Book Now"}
                       </span>
                       <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                     </button>
@@ -419,7 +419,7 @@ export function VenueDetailClient({
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
-                {isAr ? "01 / قصة المكان" : "01 / THE ATMOSPHERE"}
+                {isAr ? "01 / عن المكان" : "01 / ABOUT THE PLACE"}
               </p>
               <p className="font-display mt-2.5 text-2xl font-normal italic leading-snug text-[#151920] sm:text-[1.75rem]">
                 {venue.tagline[locale]}
@@ -441,7 +441,7 @@ export function VenueDetailClient({
 
             <div className="lg:col-span-4 lg:border-s lg:border-[#151920]/12 lg:ps-8">
               <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
-                {isAr ? "02 / أبرز المزايا" : "02 / HIGHLIGHTS"}
+                {isAr ? "02 / الموجود هنا" : "02 / WHAT TO EXPECT"}
               </p>
               <ul className="mt-4 space-y-3 text-sm text-[#151920]/85">
                 {venue.highlights[locale].map((h) => (
@@ -457,7 +457,7 @@ export function VenueDetailClient({
               {venue.slug === "private-yacht" ? (
                 <div>
                   <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-[#6B4E34]">
-                    {isAr ? "03 / باقات الرحلات" : "03 / CHARTER FORMATS"}
+                    {isAr ? "03 / أنواع الرحلات" : "03 / TRIP OPTIONS"}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {privateYachtInquiryFormats.map((fmt, i) => (
@@ -488,7 +488,7 @@ export function VenueDetailClient({
                     }
                     className="cavo-btn-bronze mt-4 inline-flex h-10 w-full items-center justify-center rounded-full text-[10.5px] font-bold uppercase tracking-[0.2em]"
                   >
-                    {isAr ? "اطلب هذه الرحلة" : "Inquire This Charter"}
+                    {isAr ? "اسأل عن الرحلة" : "Ask About This Trip"}
                   </button>
                 </div>
               ) : (
@@ -564,13 +564,13 @@ export function VenueDetailClient({
         <div className="mx-auto max-w-[1680px] px-6 md:px-10 lg:px-14">
           <div className="mb-5 flex items-center justify-between">
             <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#6B4E34]">
-              {isAr ? "انتقل لتجربة أخرى" : "EXPLORE OTHER WORLDS"}
+              {isAr ? "باقي أماكن كافو" : "OTHER SPOTS AT CAVO"}
             </p>
             <Link
               href={localePath(locale, "menu")}
               className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#151920] hover:text-[#6B4E34]"
             >
-              {isAr ? "تصفح المنيو ↗" : "Explore Menu ↗"}
+              {isAr ? "شوف المنيو ↗" : "View Menu ↗"}
             </Link>
           </div>
 
