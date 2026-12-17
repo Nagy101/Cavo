@@ -19,8 +19,7 @@ import {
 import { getVenueBySlug, venues, type VenueSlug } from "@/data/venues";
 import { trackCavoEvent } from "@/lib/analytics";
 import {
-  buildVenueBookingWhatsAppUrl,
-  submitBookingRequest,
+  prepareBookingSubmission,
   type SubmissionResult,
 } from "@/lib/integrations/concierge";
 import { localePath, type Locale } from "@/lib/i18n";
@@ -112,28 +111,10 @@ export function BookingForm({ locale }: { locale: Locale }) {
     setSubmitting(true);
     trackCavoEvent("booking_submit", { venue: venueSlug, guests });
 
-    try {
-      const res = await submitBookingRequest(parsed.data, locale);
-      setResult(res);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch {
-      const fallbackRef = `CAVO-${Date.now().toString().slice(-5)}`;
-      setResult({
-        ok: true,
-        referenceId: fallbackRef,
-        status: "request_prepared",
-        confirmationRequired: true,
-        whatsappUrl: buildVenueBookingWhatsAppUrl(
-          parsed.data,
-          fallbackRef,
-          locale
-        ),
-        conciergePhone: activeVenue.phoneDisplay,
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    } finally {
-      setSubmitting(false);
-    }
+    const prepared = prepareBookingSubmission(parsed.data, locale);
+    setResult(prepared);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setSubmitting(false);
   };
 
   if (result) {

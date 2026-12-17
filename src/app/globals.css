@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
+/* Lock Tailwind v4 dark: variant off so OS prefers-color-scheme: dark never alters CAVO's palette */
+@custom-variant dark (&:where(.cavo-dark-disabled, .cavo-dark-disabled *));
+
 /*
  * CAVO ISLAND — SUNLIT ALABASTER × ESPRESSO BRONZE × DEEP NILE INK
  * Editorial luxury tokens, motion physics, and first-class Arabic/RTL typographic craft.
  */
 :root {
+  color-scheme: only light;
   --cavo-alabaster: #f5f1e8;
   --cavo-linen: #efe9de;
   --cavo-limestone: #ddd5c7;
@@ -23,8 +27,20 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Explicitly lock palette under OS dark mode to block Chrome Auto Dark, Samsung Internet, and MIUI/HyperOS force-darkening */
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    color-scheme: only light;
+    background-color: #f5f1e8;
+    color: #151920;
+  }
+}
+
 @layer base {
   html {
+    color-scheme: only light;
     background-color: var(--cavo-alabaster);
     color: var(--cavo-ink);
     overflow-x: clip;
@@ -47,6 +63,7 @@
   }
 
   body {
+    color-scheme: only light;
     background-color: var(--cavo-alabaster);
     color: var(--cavo-ink);
     overflow-x: clip;
@@ -100,23 +117,11 @@ html[lang="ar"] .font-display {
   line-height: 1.24;
 }
 
-html[lang="ar"] body,
-html[lang="ar"] p,
-html[lang="ar"] span,
-html[lang="ar"] a,
-html[lang="ar"] button,
-html[lang="ar"] li,
-html[lang="ar"] label,
-html[lang="ar"] h1,
-html[lang="ar"] h2,
-html[lang="ar"] h3,
-html[lang="ar"] h4 {
+html[lang="ar"] :is(body, p, span, a, button, li, label, h1, h2, h3, h4):not([dir="ltr"]):not([dir="ltr"] *):not(.cavo-latin-track):not(.font-watermark) {
   letter-spacing: 0 !important;
 }
 
-/* Preserve tracked LTR coordinates, phone numbers, and Latin display marks only (never stretch Arabic .font-mono) */
-html[lang="ar"] [dir="ltr"],
-html[lang="ar"] [dir="ltr"] *,
+/* Preserve explicit wide tracking only on Latin display marks (never stretch LTR emails, handles, or form inputs) */
 html[lang="ar"] .cavo-latin-track {
   letter-spacing: 0.14em !important;
 }

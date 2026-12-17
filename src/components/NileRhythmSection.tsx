@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
@@ -90,8 +90,26 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
   const storyRef = useRef<HTMLDivElement>(null);
   const stripWrapRef = useRef<HTMLDivElement>(null);
   const stripShiftRef = useRef<HTMLDivElement>(null);
+  const [stripNearViewport, setStripNearViewport] = useState(false);
 
   const words = MANIFESTO_WORDS[locale];
+
+  useEffect(() => {
+    const stripWrap = stripWrapRef.current;
+    if (!stripWrap || stripNearViewport) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStripNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    io.observe(stripWrap);
+    return () => io.disconnect();
+  }, [stripNearViewport]);
 
   useEffect(() => {
     const story = storyRef.current;
@@ -247,8 +265,9 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
                         src={frame.src}
                         alt={dupIndex === 0 ? frame.alt : ""}
                         fill
-                        loading="eager"
-                        sizes="(max-width: 640px) 320px, 430px"
+                        loading={stripNearViewport ? "eager" : "lazy"}
+                        decoding="async"
+                        sizes="(max-width: 640px) 260px, 340px"
                         className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.06]"
                       />
                     </div>

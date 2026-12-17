@@ -1,14 +1,13 @@
 import type { Locale } from "@/lib/i18n";
 
 interface BrandMarkProps {
-  locale: Locale;
+  locale?: Locale;
   tone?: "light" | "dark";
   showSubtitle?: boolean;
   compact?: boolean;
 }
 
 export function BrandMark({
-  locale,
   tone = "dark",
   showSubtitle = true,
   compact = false,
@@ -77,7 +76,7 @@ export function BrandMark({
             aria-hidden="true"
             className={`mt-1 text-[8.5px] font-semibold uppercase tracking-[0.34em] ${subColor}`}
           >
-            {locale === "ar" ? "ISLAND · ZAMALEK" : "ISLAND · CAIRO"}
+            ISLAND · ZAMALEK
           </span>
         )}
       </span>

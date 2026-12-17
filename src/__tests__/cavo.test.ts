@@ -18,6 +18,8 @@ import {
   formatBookingWhatsAppMessage,
   formatEventWhatsAppMessage,
   getVenueConcierge,
+  prepareBookingSubmission,
+  prepareEventInquirySubmission,
 } from "@/lib/integrations/concierge";
 import {
   bookingSchema,
@@ -227,6 +229,57 @@ describe("Private Event inquiry validation", () => {
     expect(briefAr).toContain("تورتة احتفال خاصة");
     expect(briefAr).not.toContain("private-yacht");
     expect(briefAr).not.toContain("Celebration Cake");
+  });
+
+  it("prepares event & booking WhatsApp links directly for each venue desk without network calls", () => {
+    const eliteEvent = prepareEventInquirySubmission(
+      {
+        fullName: "Nadia Karim",
+        phone: "+20 100 555 4444",
+        email: "nadia@example.com",
+        eventType: "Corporate / VIP Hosting",
+        preferredVenue: "elite",
+        preferredDate: today,
+        preferredTime: "21:00",
+        guestsCount: 14,
+        setupPreferences: ["Curated Dining Spread"],
+      },
+      "ar"
+    );
+    expect(eliteEvent.ok).toBe(true);
+    expect(eliteEvent.conciergePhone).toBe("+20 121 201 1201");
+    expect(eliteEvent.whatsappUrl).toContain("wa.me/201212011201");
+
+    const mainEvent = prepareEventInquirySubmission(
+      {
+        fullName: "Youssef Adel",
+        phone: "+20 100 555 4444",
+        email: "youssef@example.com",
+        eventType: "Private Family Feast",
+        preferredVenue: "main-restaurant",
+        preferredDate: today,
+        preferredTime: "15:00",
+        guestsCount: 18,
+        setupPreferences: [],
+      },
+      "en"
+    );
+    expect(mainEvent.conciergePhone).toBe("+20 128 666 6483");
+    expect(mainEvent.whatsappUrl).toContain("wa.me/201286666483");
+
+    const yachtBooking = prepareBookingSubmission(
+      {
+        venue: "private-yacht",
+        date: today,
+        time: "18:00",
+        guests: 10,
+        fullName: "Hana Samir",
+        phone: "+20 122 333 4444",
+      },
+      "en"
+    );
+    expect(yachtBooking.conciergePhone).toBe("+20 128 666 6482");
+    expect(yachtBooking.whatsappUrl).toContain("wa.me/201286666482");
   });
 });
 

@@ -77,9 +77,19 @@ export function EditorialHero({ locale }: { locale: Locale }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [canHover, setCanHover] = useState(false);
+  const [hoverMediaArmed, setHoverMediaArmed] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [hoveredSlug, setHoveredSlug] = useState<VenueSlug | null>(null);
+
+  useEffect(() => {
+    const hoverMql = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const syncHover = () => setCanHover(hoverMql.matches);
+    syncHover();
+    hoverMql.addEventListener("change", syncHover);
+    return () => hoverMql.removeEventListener("change", syncHover);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -235,30 +245,32 @@ export function EditorialHero({ locale }: { locale: Locale }) {
           />
         </div>
 
-        {/* LAYER 2: Distinct Real HD Venue Crossfades on Hover */}
-        <div className="absolute inset-0 z-[2]">
-          {HERO_VENUES.map((venue) => {
-            const visible = hoveredSlug === venue.slug;
-            return (
-              <div
-                key={venue.slug}
-                aria-hidden={!visible}
-                className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out ${
-                  visible ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
-                }`}
-              >
-                <Image
-                  src={venue.hoverImage}
-                  alt=""
-                  fill
-                  quality={88}
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            );
-          })}
-        </div>
+        {/* LAYER 2: Distinct Real HD Venue Crossfades on Hover (desktop fine-pointer only, armed on first nav interaction) */}
+        {canHover && hoverMediaArmed && (
+          <div className="absolute inset-0 z-[2]">
+            {HERO_VENUES.map((venue) => {
+              const visible = hoveredSlug === venue.slug;
+              return (
+                <div
+                  key={venue.slug}
+                  aria-hidden={!visible}
+                  className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out ${
+                    visible ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={venue.hoverImage}
+                    alt=""
+                    fill
+                    quality={88}
+                    sizes="100vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* LAYER 3: Clean Darkened Cinema Scrim */}
@@ -332,6 +344,9 @@ export function EditorialHero({ locale }: { locale: Locale }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.62, delay: 0.16, ease: EASE_OUT_EXPO }}
           aria-label={isAr ? "وجهات كافو الأربع" : "CAVO Venues"}
+          onMouseEnter={() => {
+            if (canHover) setHoverMediaArmed(true);
+          }}
           onMouseLeave={() => setHoveredSlug(null)}
           className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-y border-[#F5F1E8]/22 px-4 py-2.5 sm:mt-8 sm:gap-x-5 sm:px-6"
         >
@@ -346,8 +361,18 @@ export function EditorialHero({ locale }: { locale: Locale }) {
                 <Link
                   href={localePath(locale, `experiences?venue=${venue.slug}`)}
                   data-cursor="explore"
-                  onMouseEnter={() => setHoveredSlug(venue.slug)}
-                  onFocus={() => setHoveredSlug(venue.slug)}
+                  onMouseEnter={() => {
+                    if (canHover) {
+                      setHoverMediaArmed(true);
+                      setHoveredSlug(venue.slug);
+                    }
+                  }}
+                  onFocus={() => {
+                    if (canHover) {
+                      setHoverMediaArmed(true);
+                      setHoveredSlug(venue.slug);
+                    }
+                  }}
                   onBlur={() => setHoveredSlug(null)}
                   className={`font-display relative py-0.5 text-lg transition-colors duration-300 sm:text-xl md:text-2xl ${
                     isAr ? "" : "italic"

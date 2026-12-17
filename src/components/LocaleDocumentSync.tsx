@@ -21,7 +21,8 @@ export function LocaleDocumentSync({ locale, dir }: LocaleDocumentSyncProps) {
     document.documentElement.lang = locale;
     document.documentElement.dir = dir;
     document.documentElement.translate = false;
-    document.documentElement.classList.add("notranslate");
+    document.documentElement.style.colorScheme = "only light";
+    document.documentElement.classList.add("light", "notranslate");
   }, [locale, dir]);
 
   // If the visitor has NOT manually chosen a language inside the site,

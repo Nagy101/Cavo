@@ -95,9 +95,9 @@ export function Navbar({ locale }: NavbarProps) {
             : "border-b border-[#151920]/10 bg-[#F5F1E8]/94 py-3.5 text-[#151920] shadow-[0_8px_30px_-24px_rgba(21,25,32,0.28)] backdrop-blur-xl"
         }`}
       >
-        <div className="mx-auto flex max-w-[1680px] items-center justify-between px-6 md:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-[1680px] items-center justify-between gap-2 px-4 sm:px-6 md:px-10 lg:px-14">
           {/* Left: Sculpted CAVO Emblem + Quiet Live Cairo Nile Status on Desktop */}
-          <div className="flex items-center gap-6">
+          <div className="flex min-w-0 items-center gap-6">
             <Link href={localePath(locale)} aria-label="CAVO Island Home">
               <BrandMark
                 locale={locale}
@@ -114,12 +114,12 @@ export function Navbar({ locale }: NavbarProps) {
             </div>
           </div>
 
-          {/* Right: Quiet Language Switch + Magnetic Reserve Pill + Two-Line Trigger */}
-          <div className="flex items-center gap-4 sm:gap-6">
+          {/* Right: Quiet Language Switch + Magnetic Reserve Pill (visible on mobile & desktop) + Two-Line Trigger */}
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-6">
             <LocaleSwitchButton
               locale={locale}
               ariaLabel={isAr ? "Switch to English" : "التبديل إلى العربية"}
-              className={`text-xs font-semibold transition ${
+              className={`whitespace-nowrap text-xs font-semibold transition ${
                 isAr ? "" : "tracking-[0.14em]"
               } ${
                 useLightHeader
@@ -130,20 +130,21 @@ export function Navbar({ locale }: NavbarProps) {
               {isAr ? "EN" : "العربية"}
             </LocaleSwitchButton>
 
-            <Magnetic className="hidden sm:inline-block">
+            <Magnetic className="inline-block">
               <button
                 type="button"
                 onClick={() => openCavoReserve()}
                 data-cursor="reserve"
-                className={`inline-flex rounded-full px-5 py-2 text-[11px] font-bold transition active:scale-[0.97] ${
-                  isAr ? "" : "uppercase tracking-[0.2em]"
+                className={`inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full px-3.5 text-[11px] font-bold transition active:scale-[0.97] sm:h-auto sm:px-5 sm:py-2 ${
+                  isAr ? "" : "uppercase tracking-[0.16em] sm:tracking-[0.2em]"
                 } ${
                   useLightHeader
                     ? "bg-[#F5F1E8] text-[#151920] hover:bg-white"
                     : "bg-[#6B4E34] text-[#F5F1E8] hover:bg-[#543c26]"
                 }`}
               >
-                {copy.reserve}
+                <span className="sm:hidden">{copy.reserveShort}</span>
+                <span className="hidden sm:inline">{copy.reserve}</span>
               </button>
             </Magnetic>
 
@@ -152,10 +153,10 @@ export function Navbar({ locale }: NavbarProps) {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label={isAr ? "فتح القائمة" : "Toggle navigation"}
-              className="group flex h-10 w-10 flex-col items-end justify-center gap-1.5"
+              className="group flex h-10 w-9 flex-col items-end justify-center gap-1.5 sm:w-10"
             >
-              <span className="block h-[1.5px] w-7 bg-current transition-transform duration-300 ease-out group-hover:scale-x-90" />
-              <span className="block h-[1.5px] w-5 bg-current transition-all duration-300 ease-out group-hover:w-7" />
+              <span className="block h-[1.5px] w-6 bg-current transition-transform duration-300 ease-out group-hover:scale-x-90 sm:w-7" />
+              <span className="block h-[1.5px] w-4 bg-current transition-all duration-300 ease-out group-hover:w-6 sm:w-5 sm:group-hover:w-7" />
             </button>
           </div>
         </div>

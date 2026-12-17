@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Four Nile venues aboard Nile City Boat, Zamalek: Main Restaurant, Boat, Private Yacht (Yachts by Cavo), and CAVO Elite.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f6f3ee",
-    theme_color: "#2c241d",
+    background_color: "#F5F1E8",
+    theme_color: "#F5F1E8",
     icons: [
       {
         src: "/media/brand/icon-192.png",

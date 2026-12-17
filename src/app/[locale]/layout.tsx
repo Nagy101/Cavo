@@ -57,7 +57,11 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export const viewport: Viewport = {
-  themeColor: "#F5F1E8",
+  colorScheme: "only light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F1E8" },
+    { media: "(prefers-color-scheme: dark)", color: "#F5F1E8" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -199,11 +203,14 @@ export default async function LocaleLayout({
       lang={locale}
       dir={dir}
       translate="no"
-      className={`${fontVars} notranslate`}
+      style={{ colorScheme: "only light" }}
+      className={`${fontVars} light notranslate`}
       suppressHydrationWarning
     >
       <head>
         <meta name="google" content="notranslate" />
+        <meta name="supported-color-schemes" content="only light" />
+        <meta name="darkreader-lock" />
       </head>
       <body
         suppressHydrationWarning

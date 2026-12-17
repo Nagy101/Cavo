@@ -117,26 +117,21 @@ export function ExperiencesInteractiveHub({ locale }: { locale: Locale }) {
   }, [venueParam]);
 
   useEffect(() => {
+    if (!lightboxOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (
-        document.activeElement?.tagName === "INPUT" ||
-        document.activeElement?.tagName === "TEXTAREA"
-      ) {
-        return;
-      }
-      if (e.key === "Escape" && lightboxOpen) {
+      if (e.key === "Escape") {
         setLightboxOpen(false);
-      } else if (e.key === "ArrowDown" && !lightboxOpen) {
+      } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        selectVenue((activeIdx + 1) % venues.length);
-      } else if (e.key === "ArrowUp" && !lightboxOpen) {
+        setPhotoIdx((p) => (isAr ? (p - 1 + photos.length) % photos.length : (p + 1) % photos.length));
+      } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        selectVenue((activeIdx - 1 + venues.length) % venues.length);
+        setPhotoIdx((p) => (isAr ? (p + 1) % photos.length : (p - 1 + photos.length) % photos.length));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIdx, lightboxOpen]);
+  }, [isAr, lightboxOpen, photos.length]);
 
   useEffect(() => {
     if (!lightboxOpen) return;

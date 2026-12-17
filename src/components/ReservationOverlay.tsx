@@ -263,6 +263,7 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                     min={getTodayCairoDateString()}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
+                    style={{ colorScheme: "dark" }}
                     className="mt-1.5 h-10 w-full border-b border-[#F5F1E8]/25 bg-transparent text-sm text-[#F5F1E8] outline-none transition focus:border-[#C7A480]"
                   />
                 </div>
@@ -312,6 +313,7 @@ export function ReservationOverlay({ locale }: { locale: Locale }) {
                     id="ov-occasion"
                     value={occasion}
                     onChange={(e) => setOccasion(e.target.value)}
+                    style={{ colorScheme: "dark" }}
                     className="mt-1.5 h-10 w-full border-b border-[#F5F1E8]/25 bg-[#151920] text-sm text-[#F5F1E8] outline-none transition focus:border-[#C7A480]"
                   >
                     {OCCASIONS.map((o) => (

@@ -178,38 +178,54 @@ export interface SubmissionResult {
   message?: string;
 }
 
+export function prepareBookingSubmission(
+  data: BookingFormValues,
+  locale: Locale
+): SubmissionResult {
+  const referenceId = `CAVO-${Math.floor(10000 + Math.random() * 90000)}`;
+  const concierge = getVenueConcierge(data.venue);
+  const whatsappUrl = buildVenueBookingWhatsAppUrl(data, referenceId, locale);
+
+  return {
+    ok: true,
+    referenceId,
+    status: "request_prepared",
+    confirmationRequired: true,
+    whatsappUrl,
+    conciergePhone: concierge.phoneDisplay,
+  };
+}
+
+export function prepareEventInquirySubmission(
+  data: EventInquiryFormValues,
+  locale: Locale
+): SubmissionResult {
+  const referenceId = `CAVO-EVT-${Math.floor(10000 + Math.random() * 90000)}`;
+  const target = getEventDeskWhatsAppTarget(data.preferredVenue);
+  const whatsappUrl = buildEventInquiryWhatsAppUrl(data, referenceId, locale);
+
+  return {
+    ok: true,
+    referenceId,
+    status: "request_prepared",
+    confirmationRequired: true,
+    whatsappUrl,
+    conciergePhone: target.phoneDisplay,
+  };
+}
+
 export async function submitBookingRequest(
   data: BookingFormValues,
   locale: Locale
 ): Promise<SubmissionResult> {
-  const res = await fetch("/api/bookings", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...data, locale }),
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to prepare reservation request");
-  }
-
-  return res.json();
+  return prepareBookingSubmission(data, locale);
 }
 
 export async function submitEventInquiry(
   data: EventInquiryFormValues,
   locale: Locale
 ): Promise<SubmissionResult> {
-  const res = await fetch("/api/events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...data, locale }),
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to prepare event inquiry");
-  }
-
-  return res.json();
+  return prepareEventInquirySubmission(data, locale);
 }
 
 export function getEventDeskWhatsAppTarget(preferredVenue: string): {

@@ -78,7 +78,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 /**
  * Progressive-enhancement Three.js WebGL photo shader overlay.
  * - Renders cleanly over an SSR Next/Image fallback (zero flash, zero CLS).
- * - Only initializes on fine-pointer desktop when in viewport; pauses RAF when idle/offscreen.
+ * - Only initializes on fine-pointer desktop upon first pointerenter (zero idle GPU contexts or extra image fetches).
  * - Properly disposes geometry, material, texture, and renderer on unmount.
  */
 export function WebGLPhotoCurtain({
@@ -107,9 +107,11 @@ export function WebGLPhotoCurtain({
     let material: THREE.ShaderMaterial | null = null;
     let geometry: THREE.PlaneGeometry | null = null;
     let texture: THREE.Texture | null = null;
+    let io: IntersectionObserver | null = null;
     let rafId = 0;
     let inView = false;
     let disposed = false;
+    let initStarted = false;
 
     const targetMouse = new THREE.Vector2(0.5, 0.5);
     const currentMouse = new THREE.Vector2(0.5, 0.5);
@@ -117,8 +119,57 @@ export function WebGLPhotoCurtain({
     let currentHover = 0;
     let startTime = performance.now();
 
+    const renderLoop = (now: number) => {
+      if (disposed || !inView || !renderer || !scene || !camera || !material) {
+        rafId = 0;
+        return;
+      }
+
+      currentHover += (targetHover - currentHover) * 0.09;
+      currentMouse.lerp(targetMouse, 0.12);
+      material.uniforms.uHover.value = currentHover;
+      material.uniforms.uTime.value = (now - startTime) * 0.001;
+
+      renderer.render(scene, camera);
+
+      if (currentHover > 0.004 || targetHover > 0) {
+        rafId = requestAnimationFrame(renderLoop);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const wake = () => {
+      if (!rafId && inView && material) {
+        rafId = requestAnimationFrame(renderLoop);
+      }
+    };
+
+    const onResize = () => {
+      if (!renderer || !material) return;
+      const rect = host.getBoundingClientRect();
+      renderer.setSize(Math.max(rect.width, 1), Math.max(rect.height, 1), false);
+      material.uniforms.uResolution.value.set(
+        Math.max(rect.width, 1),
+        Math.max(rect.height, 1)
+      );
+      if (scene && camera) renderer.render(scene, camera);
+    };
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      setReady(false);
+    };
+
     const init = () => {
-      if (disposed || renderer) return;
+      if (disposed || initStarted || renderer) return;
+      initStarted = true;
+      startTime = performance.now();
+
       try {
         renderer = new THREE.WebGLRenderer({
           alpha: true,
@@ -137,10 +188,26 @@ export function WebGLPhotoCurtain({
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";
+      renderer.domElement.addEventListener("webglcontextlost", onContextLost);
       host.appendChild(renderer.domElement);
 
       scene = new THREE.Scene();
       camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+      io = new IntersectionObserver(
+        ([entry]) => {
+          inView = entry.isIntersecting;
+          if (inView) {
+            if (targetHover > 0) wake();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { rootMargin: "140px" }
+      );
+      io.observe(host);
+      window.addEventListener("resize", onResize);
 
       const loader = new THREE.TextureLoader();
       loader.load(src, (tex) => {
@@ -181,41 +248,32 @@ export function WebGLPhotoCurtain({
         scene.add(mesh);
         renderer.render(scene, camera);
         setReady(true);
+        if (targetHover > 0 && inView) {
+          wake();
+        }
       });
     };
 
-    const renderLoop = (now: number) => {
-      if (disposed || !inView || !renderer || !scene || !camera || !material) {
-        rafId = 0;
-        return;
-      }
-
-      currentHover += (targetHover - currentHover) * 0.09;
-      currentMouse.lerp(targetMouse, 0.12);
-      material.uniforms.uHover.value = currentHover;
-      material.uniforms.uTime.value = (now - startTime) * 0.001;
-
-      renderer.render(scene, camera);
-
-      if (currentHover > 0.004 || targetHover > 0) {
-        rafId = requestAnimationFrame(renderLoop);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const wake = () => {
-      if (!rafId && inView && material) {
-        rafId = requestAnimationFrame(renderLoop);
-      }
-    };
-
-    const onMove = (e: PointerEvent) => {
+    const updatePointer = (e: PointerEvent) => {
       const rect = host.getBoundingClientRect();
-      targetMouse.x = Math.min(Math.max((e.clientX - rect.left) / Math.max(rect.width, 1), 0), 1);
-      targetMouse.y = 1 - Math.min(Math.max((e.clientY - rect.top) / Math.max(rect.height, 1), 0), 1);
+      targetMouse.x = Math.min(
+        Math.max((e.clientX - rect.left) / Math.max(rect.width, 1), 0),
+        1
+      );
+      targetMouse.y =
+        1 -
+        Math.min(
+          Math.max((e.clientY - rect.top) / Math.max(rect.height, 1), 0),
+          1
+        );
+      inView = true;
       targetHover = 1;
-      wake();
+      if (!initStarted) {
+        currentMouse.copy(targetMouse);
+        init();
+      } else {
+        wake();
+      }
     };
 
     const onLeave = () => {
@@ -223,49 +281,40 @@ export function WebGLPhotoCurtain({
       wake();
     };
 
-    const onResize = () => {
-      if (!renderer || !material) return;
-      const rect = host.getBoundingClientRect();
-      renderer.setSize(Math.max(rect.width, 1), Math.max(rect.height, 1), false);
-      material.uniforms.uResolution.value.set(
-        Math.max(rect.width, 1),
-        Math.max(rect.height, 1)
-      );
-      if (scene && camera) renderer.render(scene, camera);
-    };
+    // Walk past any pointer-events-none wrapper (e.g. background CurtainMediaFrame)
+    let interactionTarget: HTMLElement | null = host.parentElement;
+    while (
+      interactionTarget &&
+      interactionTarget !== document.body &&
+      window.getComputedStyle(interactionTarget).pointerEvents === "none"
+    ) {
+      interactionTarget = interactionTarget.parentElement;
+    }
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (inView) {
-          init();
-          startTime = performance.now();
-          if (targetHover > 0) wake();
-        } else if (rafId) {
-          cancelAnimationFrame(rafId);
-          rafId = 0;
-        }
-      },
-      { rootMargin: "140px" }
-    );
-    io.observe(host);
-
-    const parent = host.parentElement;
-    parent?.addEventListener("pointermove", onMove, { passive: true });
-    parent?.addEventListener("pointerleave", onLeave);
-    window.addEventListener("resize", onResize);
+    interactionTarget?.addEventListener("pointerenter", updatePointer, {
+      passive: true,
+    });
+    interactionTarget?.addEventListener("pointermove", updatePointer, {
+      passive: true,
+    });
+    interactionTarget?.addEventListener("pointerleave", onLeave);
 
     return () => {
       disposed = true;
-      io.disconnect();
+      io?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
-      parent?.removeEventListener("pointermove", onMove);
-      parent?.removeEventListener("pointerleave", onLeave);
+      interactionTarget?.removeEventListener("pointerenter", updatePointer);
+      interactionTarget?.removeEventListener("pointermove", updatePointer);
+      interactionTarget?.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
       geometry?.dispose();
       material?.dispose();
       texture?.dispose();
       if (renderer) {
+        renderer.domElement.removeEventListener(
+          "webglcontextlost",
+          onContextLost
+        );
         renderer.dispose();
         renderer.domElement.remove();
       }

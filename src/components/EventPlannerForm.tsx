@@ -16,8 +16,8 @@ import {
 import { getVenueBySlug, venues, type VenueSlug } from "@/data/venues";
 import { trackCavoEvent } from "@/lib/analytics";
 import {
-  buildEventInquiryWhatsAppUrl,
-  submitEventInquiry,
+  getEventDeskWhatsAppTarget,
+  prepareEventInquirySubmission,
   type SubmissionResult,
 } from "@/lib/integrations/concierge";
 import type { Locale } from "@/lib/i18n";
@@ -61,6 +61,7 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
   const btnTrack = isAr ? "tracking-normal" : "uppercase tracking-[0.18em]";
 
   const selectedVenue = getVenueBySlug(preferredVenue) ?? venues[2];
+  const selectedDesk = getEventDeskWhatsAppTarget(preferredVenue);
   const selectedEventLabel =
     EVENT_TYPES.find((e) => e.value === eventType)?.[locale] ?? eventType;
 
@@ -105,22 +106,9 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
       guests: guestsCount,
     });
 
-    try {
-      const res = await submitEventInquiry(parsed.data, locale);
-      setResult(res);
-    } catch {
-      const ref = `CAVO-EVT-${Date.now().toString().slice(-5)}`;
-      setResult({
-        ok: true,
-        referenceId: ref,
-        status: "request_prepared",
-        confirmationRequired: true,
-        whatsappUrl: buildEventInquiryWhatsAppUrl(parsed.data, ref, locale),
-        conciergePhone: "+20 128 666 6482",
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    const prepared = prepareEventInquirySubmission(parsed.data, locale);
+    setResult(prepared);
+    setSubmitting(false);
   };
 
   if (result) {
@@ -136,12 +124,22 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
           {result.referenceId}
         </p>
         <h3 className="font-display mt-2 text-4xl font-normal italic text-[#151920]">
-          {isAr ? "تفاصيل مناسبتك جاهزة." : "Your Charter Brief Is Ready."}
+          {isAr ? "تفاصيل مناسبتك جاهزة." : "Your Event Brief Is Ready."}
         </h3>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5A616D]">
           {isAr
-            ? "أرسل الملخص مباشرة لفريق يخوت كافو والمناسبات على واتساب لتأكيد التوافر والتكلفة والتفاصيل."
-            : "Send your structured brief straight to the Yachts by Cavo events desk on WhatsApp to confirm availability and pricing."}
+            ? `أرسل الملخص مباشرة لفريق استقبال ${selectedVenue.name.ar} على واتساب لتأكيد التوافر والتكلفة والتفاصيل.`
+            : `Send your structured brief straight to the ${selectedVenue.name.en} concierge desk on WhatsApp to confirm availability and details.`}
+        </p>
+        <p className="mt-2 text-xs text-[#5A616D]">
+          <a
+            href={`tel:${result.conciergePhone.replace(/\s+/g, "")}`}
+            dir="ltr"
+            className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#6B4E34] transition hover:text-[#151920]"
+          >
+            <Phone className="h-3.5 w-3.5" />
+            <span>{result.conciergePhone}</span>
+          </a>
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <a
@@ -528,15 +526,17 @@ export function EventPlannerForm({ locale }: { locale: Locale }) {
 
             <div className="flex items-center justify-between border-t border-[#151920]/10 pt-3 text-xs">
               <span className="text-[#5A616D]">
-                {isAr ? "مكتب اليخوت المباشر" : "Direct Yachts Desk"}
+                {isAr
+                  ? `استقبال ${selectedVenue.name.ar}`
+                  : `${selectedVenue.name.en} Desk`}
               </span>
               <a
-                href="tel:+201286666482"
+                href={`tel:${selectedDesk.phoneDisplay.replace(/\s+/g, "")}`}
                 dir="ltr"
                 className="inline-flex items-center gap-1 font-mono font-semibold text-[#6B4E34] hover:text-[#151920]"
               >
                 <Phone className="h-3 w-3" />
-                +20 128 666 6482
+                {selectedDesk.phoneDisplay}
               </a>
             </div>
           </div>
