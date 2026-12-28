@@ -192,10 +192,11 @@ export default async function HomePage({
                 {isAr ? "04 / العنوان والمواعيد" : "04 / LOCATION & HOURS"}
               </p>
               <h2
-                dir="ltr"
-                className="font-watermark mt-3 text-6xl leading-[0.88] tracking-[0.01em] text-[#F5F1E8] sm:text-8xl lg:text-[7.25rem]"
+                className={`font-display mt-3 text-4xl font-normal leading-[1.08] text-[#F5F1E8] sm:text-6xl lg:text-[4.75rem] ${
+                  isAr ? "not-italic" : "italic"
+                }`}
               >
-                ZAMALEK — NILE
+                {isAr ? "الزمالك — على النيل" : "Zamalek — On the Nile"}
               </h2>
             </div>
 
@@ -225,10 +226,12 @@ export default async function HomePage({
           >
             <div className="py-6 sm:pe-8">
               <p
-                dir="ltr"
-                className="font-display text-3xl font-normal italic tabular-nums text-[#F5F1E8] sm:text-4xl"
+                dir={isAr ? undefined : "ltr"}
+                className={`font-display text-3xl font-normal tabular-nums text-[#F5F1E8] sm:text-4xl ${
+                  isAr ? "not-italic" : "italic"
+                }`}
               >
-                08:00 – 04:00
+                {isAr ? "8 ص – 4 ف" : "8 AM – 4 AM"}
               </p>
               <p
                 className={`mt-1.5 text-[10.5px] font-bold text-[#C7A480] ${eyebrowTrack}`}

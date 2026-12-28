@@ -193,7 +193,7 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
           }`}
         >
           <span>{isAr ? "01 / على النيل" : "01 / ON THE NILE"}</span>
-          <span className="text-[#5A616D]">
+          <span className="text-[#4A515C]">
             {isAr ? "الزمالك · مركب نايل سيتي" : "ZAMALEK · NILE CITY BOAT"}
           </span>
         </div>
@@ -224,7 +224,7 @@ export function NileRhythmSection({ locale }: { locale: Locale }) {
         <EditorialReveal className="mt-7 grid grid-cols-1 gap-6 md:mt-9 md:grid-cols-12">
           <div className="md:col-span-5" />
           <div className="md:col-span-7">
-            <p className="max-w-lg text-sm leading-relaxed text-[#5A616D] sm:text-[15px]">
+            <p className="max-w-lg text-sm leading-relaxed text-[#4A515C] sm:text-[15px]">
               {isAr
                 ? "مكان واحد في الزمالك يجمع بين الأكل الحلو والقعدة المريحة وفيو النيل المفتوح، سواء جاي تفطر، تتغدى مع صحابك، أو تحتفل بمناسبة خاصة على المية."
                 : "Good food, comfortable seating, and open Nile views in one spot in Zamalek, whether you're coming for morning coffee, dinner with friends, or a private celebration on the water."}

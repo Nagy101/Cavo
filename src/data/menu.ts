@@ -534,6 +534,6 @@ export const menuItems: MenuItem[] = [
     },
     priceEgp: 500,
     image: "/media/venues/elite/cavo-sign-glow.jpg",
-    tags: ["vegetarian"],
+    tags: [],
   },
 ];

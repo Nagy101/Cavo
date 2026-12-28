@@ -376,7 +376,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
       </div>
 
       {/* CHAPTER 1 — AIRY SUNLIT ALABASTER OPENING + NILE DINING MOMENTS */}
-      <header className={`relative z-10 pt-[76px] pb-4 md:pt-[80px] ${containerPad}`}>
+      <header className={`relative z-10 pt-[74px] pb-3 md:pt-[78px] ${containerPad}`}>
         <div
           className={`flex items-center justify-between border-b border-[#151920]/12 pb-2 text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}
         >
@@ -385,7 +385,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               ? "مطبخ كافو آيلاند · أكثر من 378 صنف ومشروب"
               : "CAVO KITCHEN & BAR · 378+ ITEMS"}
           </span>
-          <span className="hidden text-[#5A616D] sm:inline">
+          <span className="hidden text-[#4A515C] sm:inline">
             {isAr ? "الزمالك · مركب نايل سيتي" : "ZAMALEK · NILE CITY BOAT"}
           </span>
         </div>
@@ -395,7 +395,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             <h1 className="font-display text-[2.35rem] font-normal italic leading-[1.04] text-[#151920] sm:text-5xl lg:text-[3.35rem]">
               {isAr ? "المنيو." : "The Menu."}
             </h1>
-            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[#5A616D]">
+            <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[#4A515C]">
               <span className="hidden lg:inline">
                 {isAr
                   ? "فطار الصبح، مشويات على الفحم، طواجن، وموكتيلات. قف على أي طبق عشان تشوفه أو بدّل لعرض الصور."
@@ -423,14 +423,14 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   }
                 }}
                 placeholder={isAr ? "ابحث عن طبق أو مشروب..." : "Search dishes or drinks..."}
-                className="h-9 w-full border-b border-[#151920]/22 bg-transparent ps-6 pe-6 text-xs text-[#151920] placeholder:text-[#5A616D]/75 outline-none transition focus:border-[#6B4E34]"
+                className="h-9 w-full border-b border-[#151920]/22 bg-transparent ps-6 pe-6 text-xs text-[#151920] placeholder:text-[#4A515C]/75 outline-none transition focus:border-[#6B4E34]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label={isAr ? "مسح البحث" : "Clear search"}
-                  className="absolute top-1/2 end-0 -translate-y-1/2 p-1 text-[#5A616D] hover:text-[#151920]"
+                  className="absolute top-1/2 end-0 -translate-y-1/2 p-1 text-[#4A515C] hover:text-[#151920]"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -463,9 +463,14 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        {/* BY THE NILE HOUR — 3 Authentic Real-HD Tasting Moment Selectors */}
-        <div className="mt-3.5">
-          <div className="cavo-no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+        {/* BY THE NILE HOUR — Compact Single-Row Pill Filter */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span
+            className={`shrink-0 text-[10.5px] font-bold text-[#6B4E34] ${eyebrowTrack}`}
+          >
+            {isAr ? "أوقات اليوم:" : "By the hour:"}
+          </span>
+          <div className="cavo-no-scrollbar -mx-5 flex items-center gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
             {NILE_MOMENTS.map((moment) => {
               const isSelected = activeMoment === moment.id;
               return (
@@ -474,38 +479,20 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => toggleMoment(moment.id)}
                   aria-pressed={isSelected}
-                  className={`group flex h-[62px] w-[300px] shrink-0 items-center gap-3 overflow-hidden border text-start transition-all duration-300 md:h-[60px] md:w-auto ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11.5px] font-semibold transition-all ${
                     isSelected
-                      ? "border-[#6B4E34] bg-[#EFE9DE] shadow-[0_14px_34px_-22px_rgba(107,78,52,0.55)]"
-                      : "border-[#151920]/10 bg-[#F5F1E8]/80 hover:border-[#6B4E34]/45 hover:bg-[#EFE9DE]/75"
+                      ? "border-[#6B4E34] bg-[#6B4E34] text-[#F5F1E8] shadow-sm"
+                      : "border-[#151920]/15 bg-[#EFE9DE]/70 text-[#151920] hover:border-[#6B4E34]/50"
                   }`}
                 >
-                  <div className="relative h-full w-[68px] shrink-0 overflow-hidden bg-[#DDD5C7] md:w-[72px]">
-                    <Image
-                      src={moment.image}
-                      alt={moment.title[locale]}
-                      fill
-                      sizes="72px"
-                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-1 start-1 bg-[#151920]/75 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-[#F5F1E8]">
-                      {moment.num}
-                    </span>
-                  </div>
-
-                  <div className="min-w-0 flex-1 pe-3">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="font-display truncate text-[1.02rem] font-normal italic leading-tight text-[#151920] group-hover:text-[#6B4E34] md:text-[1.08rem]">
-                        {moment.title[locale]}
-                      </span>
-                      <span className="shrink-0 text-[9.5px] font-semibold tabular-nums text-[#6B4E34] md:text-[10px]">
-                        {moment.hours[locale]}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 truncate text-[11px] text-[#5A616D]">
-                      {moment.subtitle[locale]}
-                    </p>
-                  </div>
+                  <span>{moment.title[locale]}</span>
+                  <span
+                    className={`text-[10px] font-normal tabular-nums ${
+                      isSelected ? "text-[#F5F1E8]/85" : "text-[#4A515C]"
+                    }`}
+                  >
+                    · {moment.hours[locale]}
+                  </span>
                 </button>
               );
             })}
@@ -527,12 +514,12 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   key={tab.id}
                   type="button"
                   onClick={() => selectCategory(tab.id)}
-                  className={`relative shrink-0 py-3.5 text-[12.5px] font-semibold transition-colors ${
+                  className={`relative shrink-0 py-3 text-[12.5px] font-semibold transition-colors ${
                     isAr ? "tracking-normal" : "tracking-[0.03em]"
                   } ${
                     active
                       ? "text-[#151920]"
-                      : "text-[#5A616D] hover:text-[#6B4E34]"
+                      : "text-[#4A515C] hover:text-[#6B4E34]"
                   }`}
                 >
                   <span>{tab.label[locale]}</span>
@@ -564,13 +551,13 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
       {/* CHAPTER 3 — DUAL-MODE CURATED MENU STAGE (EDITORIAL LIST ⇄ VISUAL GALLERY) */}
       <section className={`relative z-10 py-4 md:py-5 ${containerPad}`}>
         {/* Single Unified Calm Sub-Bar on Desktop: Heading + Inline Dietary Chips + View Toggle */}
-        <div className="mb-5 flex flex-col gap-3 border-b border-[#151920]/14 pb-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mb-4 flex flex-col gap-3 border-b border-[#151920]/14 pb-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <div className="flex items-baseline gap-2.5">
               <h2 className="font-display text-2xl font-normal italic text-[#151920] sm:text-[1.75rem]">
                 {sectionHeading}
               </h2>
-              <span className="font-mono text-[11px] tabular-nums text-[#5A616D]">
+              <span className="font-mono text-[11px] tabular-nums text-[#4A515C]">
                 {String(visibleItems.length).padStart(2, "0")}{" "}
                 {isAr ? "صنف" : visibleItems.length === 1 ? "dish" : "dishes"}
               </span>
@@ -596,7 +583,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                     activeDietary === null
                       ? "border-[#6B4E34] bg-[#6B4E34] text-[#F5F1E8]"
-                      : "border-[#151920]/14 bg-transparent text-[#5A616D] hover:border-[#6B4E34]/50 hover:text-[#151920]"
+                      : "border-[#151920]/14 bg-transparent text-[#4A515C] hover:border-[#6B4E34]/50 hover:text-[#151920]"
                   }`}
                 >
                   {isAr ? "الكل" : "All"}
@@ -613,7 +600,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition ${
                         isSelected
                           ? "border-[#6B4E34] bg-[#6B4E34] text-[#F5F1E8]"
-                          : "border-[#151920]/14 bg-transparent text-[#5A616D] hover:border-[#6B4E34]/50 hover:text-[#151920]"
+                          : "border-[#151920]/14 bg-transparent text-[#4A515C] hover:border-[#6B4E34]/50 hover:text-[#151920]"
                       }`}
                     >
                       <span>{dietaryLabels[tag][locale]}</span>
@@ -644,7 +631,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11px] font-semibold transition-all ${
                 viewMode === "editorial"
                   ? "bg-[#151920] text-[#F5F1E8] shadow-sm"
-                  : "text-[#5A616D] hover:text-[#151920]"
+                  : "text-[#4A515C] hover:text-[#151920]"
               }`}
             >
               <LayoutList className="h-3.5 w-3.5" />
@@ -657,7 +644,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11px] font-semibold transition-all ${
                 viewMode === "gallery"
                   ? "bg-[#151920] text-[#F5F1E8] shadow-sm"
-                  : "text-[#5A616D] hover:text-[#151920]"
+                  : "text-[#4A515C] hover:text-[#151920]"
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -739,7 +726,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                             {item.name[locale]}
                           </h3>
                         </button>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#5A616D] sm:text-[13px]">
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4A515C] sm:text-[13px]">
                           {item.description[locale]}
                         </p>
                       </div>
@@ -747,7 +734,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       <div className="mt-4 flex items-center justify-between border-t border-[#151920]/10 pt-3.5">
                         <span className="font-mono text-[15px] font-bold tabular-nums text-[#151920]">
                           {item.priceEgp}{" "}
-                          <span className="text-[11px] font-normal text-[#5A616D]">
+                          <span className="text-[11px] font-normal text-[#4A515C]">
                             {isAr ? "ج.م" : "EGP"}
                           </span>
                         </span>
@@ -791,7 +778,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               })}
             </div>
 
-            <p className="mt-8 border-t border-[#151920]/10 pt-5 text-xs text-[#5A616D]">
+            <p className="mt-8 border-t border-[#151920]/10 pt-5 text-xs text-[#4A515C]">
               {siteConfig.taxNotice[locale]}
             </p>
           </div>
@@ -879,7 +866,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                               )}
                             </div>
 
-                            <p className="mt-1 line-clamp-2 max-w-xl text-[12.5px] leading-relaxed text-[#5A616D] sm:text-[13.5px]">
+                            <p className="mt-1 line-clamp-2 max-w-xl text-[12.5px] leading-relaxed text-[#4A515C] sm:text-[13.5px]">
                               {item.description[locale]}
                             </p>
                           </div>
@@ -888,7 +875,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                           <div className="mt-2.5 flex items-center justify-between gap-3 lg:hidden">
                             <span className="font-mono text-sm font-bold tabular-nums text-[#151920]">
                               {item.priceEgp}{" "}
-                              <span className="text-[11px] font-normal text-[#5A616D]">
+                              <span className="text-[11px] font-normal text-[#4A515C]">
                                 {isAr ? "ج.م" : "EGP"}
                               </span>
                             </span>
@@ -931,7 +918,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                         <div className="hidden shrink-0 items-center gap-4 lg:flex">
                           <span className="font-mono text-[15px] font-semibold tabular-nums text-[#151920]">
                             {item.priceEgp}{" "}
-                            <span className="text-[11px] font-normal text-[#5A616D]">
+                            <span className="text-[11px] font-normal text-[#4A515C]">
                               {isAr ? "ج.م" : "EGP"}
                             </span>
                           </span>
@@ -976,7 +963,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               </div>
 
               {/* Quiet Tax Note Below Menu List */}
-              <p className="mt-8 border-t border-[#151920]/10 pt-5 text-xs text-[#5A616D]">
+              <p className="mt-8 border-t border-[#151920]/10 pt-5 text-xs text-[#4A515C]">
                 {siteConfig.taxNotice[locale]}
               </p>
             </div>
@@ -1043,7 +1030,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                     </span>
                   </div>
 
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5A616D]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4A515C]">
                     {previewDish.description[locale]}
                   </p>
 
@@ -1187,7 +1174,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                   {detailItem.priceEgp} {isAr ? "ج.م" : "EGP"}
                 </span>
               </div>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#5A616D]">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#4A515C]">
                 {detailItem.description[locale]}
               </p>
 
@@ -1267,7 +1254,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               <button
                 type="button"
                 onClick={() => setTray({})}
-                className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#5A616D] transition hover:text-rose-700"
+                className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-[#4A515C] transition hover:text-rose-700"
               >
                 {isAr ? "مسح الكل" : "Clear"}
               </button>
@@ -1290,7 +1277,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
               <p className="font-display text-2xl italic text-[#151920]">
                 {isAr ? "مفيش أصناف مضافة لسه" : "Nothing added yet"}
               </p>
-              <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#5A616D]">
+              <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#4A515C]">
                 {isAr
                   ? "أضف أي أطباق أو مشروبات من المنيو عشان تحسب الإجمالي بالخدمة والضريبة وتقسمه على عددكم."
                   : "Add dishes or drinks from the menu to see your total with 12% service & 14% VAT and split it per person."}
@@ -1349,7 +1336,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
                       type="button"
                       onClick={() => updateQty(item.id, -qty)}
                       aria-label={isAr ? "حذف الصنف" : "Remove item"}
-                      className="text-[#5A616D] transition hover:text-rose-700"
+                      className="text-[#4A515C] transition hover:text-rose-700"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -1362,19 +1349,19 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
 
         {trayEntries.length > 0 && (
           <div className="space-y-3 border-t border-[#151920]/12 bg-[#EFE9DE] px-6 py-5 text-xs">
-            <div className="flex justify-between text-[#5A616D]">
+            <div className="flex justify-between text-[#4A515C]">
               <span>{isAr ? "المجموع الفرعي" : "Subtotal"}</span>
               <span className="font-mono tabular-nums">
                 {bill.subtotal} {isAr ? "ج.م" : "EGP"}
               </span>
             </div>
-            <div className="flex justify-between text-[#5A616D]">
+            <div className="flex justify-between text-[#4A515C]">
               <span>{isAr ? "الخدمة (12%)" : "Service Charge (12%)"}</span>
               <span className="font-mono tabular-nums">
                 {bill.serviceCharge} {isAr ? "ج.م" : "EGP"}
               </span>
             </div>
-            <div className="flex justify-between text-[#5A616D]">
+            <div className="flex justify-between text-[#4A515C]">
               <span>{isAr ? "ضريبة القيمة المضافة (14%)" : "VAT (14%)"}</span>
               <span className="font-mono tabular-nums">
                 {bill.vat} {isAr ? "ج.م" : "EGP"}
@@ -1391,7 +1378,7 @@ export function MenuExplorer({ locale }: { locale: Locale }) {
             </div>
 
             <div className="flex items-center justify-between border border-[#151920]/12 bg-[#F5F1E8] px-3 py-2">
-              <span className="text-[#5A616D]">
+              <span className="text-[#4A515C]">
                 {isAr ? "تقسيم على" : "Split between"}{" "}
                 <strong className="font-mono tabular-nums text-[#151920]">
                   {splitBy}

@@ -17,7 +17,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="relative overflow-hidden border-t border-[#151920]/12 text-[#151920]">
-      <div className="cavo-wave-light px-6 pt-14 pb-8 md:px-10 md:pt-16 lg:px-14">
+      <div className="cavo-wave-light px-6 pt-11 pb-6 md:px-10 md:pt-14 lg:px-14">
         <div className="mx-auto max-w-[1680px]">
           <EditorialReveal>
             <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
@@ -60,7 +60,7 @@ export function Footer({ locale }: { locale: Locale }) {
                   </div>
                 ))}
               </div>
-              <p className="text-xs leading-relaxed text-[#5A616D]">
+              <p className="text-xs leading-relaxed text-[#4A515C]">
                 {siteConfig.address[locale]}
                 <br />
                 {siteConfig.hours[locale]}
@@ -196,15 +196,15 @@ export function Footer({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          {/* Monumental Architectural Wordmark */}
+          {/* Restrained Architectural Serif Wordmark */}
           <EditorialReveal y={18}>
             <div
               aria-hidden="true"
-              className="mt-12 select-none overflow-hidden text-center leading-none"
+              className="mt-8 select-none overflow-hidden text-center leading-none md:mt-10"
             >
               <span
                 dir="ltr"
-                className="font-watermark block text-[21vw] leading-[0.82] tracking-[-0.02em] text-[#151920]/[0.075]"
+                className="font-display block text-[11vw] font-normal leading-none tracking-[0.22em] text-[#151920]/[0.075] sm:text-[9vw] lg:text-[7.25vw]"
               >
                 CAVO ISLAND
               </span>
@@ -212,7 +212,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </EditorialReveal>
 
           {/* Quiet Legal Sub-Bar */}
-          <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#151920]/12 pt-6 text-[11px] text-[#5A616D] sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#151920]/12 pt-5 text-[11px] text-[#4A515C] sm:flex-row sm:items-center">
             <span suppressHydrationWarning>
               © {new Date().getFullYear()} {siteConfig.brandName[locale]} ·{" "}
               {isAr ? "جميع الحقوق محفوظة" : "All rights reserved"}

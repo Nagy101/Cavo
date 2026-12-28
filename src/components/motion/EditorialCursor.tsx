@@ -86,13 +86,16 @@ export function EditorialCursor({ locale }: { locale: Locale }) {
     };
 
     const onLeave = () => setVisible(false);
+    const onScroll = () => setMode("default");
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", onLeave);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerleave", onLeave);
     };
   }, []);
@@ -118,7 +121,11 @@ export function EditorialCursor({ locale }: { locale: Locale }) {
       style={{ willChange: "transform" }}
     >
       {label && (
-        <span className="text-[10px] font-bold tracking-[0.14em] uppercase">
+        <span
+          className={`text-[10px] font-bold ${
+            locale === "ar" ? "tracking-normal" : "uppercase tracking-[0.14em]"
+          }`}
+        >
           {label}
         </span>
       )}

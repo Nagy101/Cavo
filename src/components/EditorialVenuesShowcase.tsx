@@ -17,36 +17,41 @@ interface VenueRowVisual {
   aspectClass: string;
   widthClass: string;
   sizes: string;
+  objectPosClass: string;
 }
 
 const VENUE_VISUALS: Record<VenueSlug, VenueRowVisual> = {
   "main-restaurant": {
     image: "/media/real/nile-panorama-hd.jpg",
     alt: "Main Restaurant sunlit timber pergola and Nile booths",
-    aspectClass: "aspect-[16/9]",
-    widthClass: "w-full md:w-[50%] lg:w-[48%]",
-    sizes: "(max-width: 768px) 100vw, 48vw",
+    aspectClass: "aspect-[4/3]",
+    widthClass: "w-full md:w-[46%] lg:w-[44%]",
+    sizes: "(max-width: 768px) 100vw, 46vw",
+    objectPosClass: "object-center",
   },
   boat: {
     image: "/media/real/boat-arch-hd.jpg",
     alt: "CAVO Island open-air Zamalek riverside arch",
-    aspectClass: "aspect-[3/2]",
+    aspectClass: "aspect-[4/3]",
     widthClass: "w-full md:w-[46%] lg:w-[44%]",
-    sizes: "(max-width: 768px) 100vw, 44vw",
+    sizes: "(max-width: 768px) 100vw, 46vw",
+    objectPosClass: "object-center",
   },
   "private-yacht": {
     image: "/media/real/yacht-day-hd.jpg",
     alt: "Yachts by Cavo daytime cruiser deck on the Nile",
-    aspectClass: "aspect-[3/4]",
-    widthClass: "w-full max-w-[320px] md:w-[290px] lg:w-[310px]",
-    sizes: "(max-width: 768px) 320px, 310px",
+    aspectClass: "aspect-[4/3]",
+    widthClass: "w-full md:w-[46%] lg:w-[44%]",
+    sizes: "(max-width: 768px) 100vw, 46vw",
+    objectPosClass: "object-[center_45%]",
   },
   elite: {
     image: "/media/real/elite-service-hd.jpg",
     alt: "CAVO Elite candlelit Nile-view dining booth",
-    aspectClass: "aspect-[3/4]",
-    widthClass: "w-full max-w-[320px] md:w-[290px] lg:w-[310px]",
-    sizes: "(max-width: 768px) 320px, 310px",
+    aspectClass: "aspect-[4/3]",
+    widthClass: "w-full md:w-[46%] lg:w-[44%]",
+    sizes: "(max-width: 768px) 100vw, 46vw",
+    objectPosClass: "object-[center_45%]",
   },
 };
 
@@ -88,15 +93,9 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
                   fill
                   quality={90}
                   sizes={visual.sizes}
-                  className="object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                  className={`object-cover ${visual.objectPosClass} transition-transform duration-1000 ease-out group-hover:scale-[1.03]`}
                 />
                 <WebGLPhotoCurtain src={visual.image} intensity={0.95} />
-                <span
-                  dir="ltr"
-                  className="absolute top-3 start-3 z-10 bg-[#F5F1E8]/94 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums tracking-[0.2em] text-[#151920]"
-                >
-                  {venue.number}
-                </span>
               </CurtainMediaFrame>
             </Link>
 
@@ -125,7 +124,7 @@ export function EditorialVenuesShowcase({ locale }: { locale: Locale }) {
                   </h3>
                 </Link>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#5A616D] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-[#4A515C] sm:text-base">
                   {venue.shortDesc[locale]}
                 </p>
 

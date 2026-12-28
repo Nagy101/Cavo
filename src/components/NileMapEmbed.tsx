@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { Compass, ExternalLink, MapPin } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { CairoLiveStatus } from "@/components/CairoLiveStatus";
 import { WebGLPhotoCurtain } from "@/components/motion/WebGLPhotoCurtain";
 import { siteConfig } from "@/data/site";
 import { trackCavoEvent } from "@/lib/analytics";
@@ -66,14 +65,14 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
               alt={siteConfig.address[locale]}
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-center opacity-70"
+              className="object-cover object-center opacity-85"
             />
             <WebGLPhotoCurtain
               src="/media/real/boat-arch-hd.jpg"
               intensity={0.85}
-              className="opacity-70"
+              className="opacity-85"
             />
-            <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-[#151920]/95 via-[#151920]/48 to-[#151920]/30" />
+            <div className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-[#151920]/92 via-[#151920]/42 to-[#151920]/18" />
 
             <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
               <span
@@ -96,12 +95,8 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
 
             <div className="relative z-10 space-y-5">
               <div className="space-y-2">
-                <CairoLiveStatus locale={locale} tone="dark" />
                 <p className="font-display text-3xl italic text-[#F5F1E8] sm:text-4xl">
                   {siteConfig.address[locale]}
-                </p>
-                <p className="text-xs text-[#F5F1E8]/75 sm:text-sm">
-                  {siteConfig.hoursInstagramNote[locale]}
                 </p>
               </div>
 
@@ -125,7 +120,7 @@ export function NileMapEmbed({ locale, className = "" }: NileMapEmbedProps) {
                 <button
                   type="button"
                   onClick={() => setShowLiveEmbed(true)}
-                  className={`cavo-btn-ghost inline-flex h-11 items-center rounded-full px-5 text-[11px] font-semibold ${
+                  className={`inline-flex h-11 items-center rounded-full border border-[#F5F1E8]/50 bg-[#151920]/80 px-5 text-[11px] font-semibold text-[#F5F1E8] backdrop-blur-md transition hover:border-[#C7A480] hover:bg-[#151920]/95 active:scale-95 ${
                     isAr ? "" : "uppercase tracking-[0.18em]"
                   }`}
                 >

@@ -301,7 +301,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
         style={{ willChange: "transform, opacity" }}
       >
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
           className={`text-[11px] font-semibold text-[#C7A480] ${
@@ -315,7 +315,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
 
         {/* LEAD ELEMENT: Title enters first with the longest vertical travel */}
         <motion.h1
-          initial={{ opacity: 0, y: 22 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.72, delay: 0.06, ease: EASE_OUT_EXPO }}
           className="mt-4 flex flex-col items-center"
@@ -340,7 +340,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
 
         {/* SUPPORT: Single-Row Serif Venue Links */}
         <motion.nav
-          initial={{ opacity: 0, y: 14 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.62, delay: 0.16, ease: EASE_OUT_EXPO }}
           aria-label={isAr ? "وجهات كافو الأربع" : "CAVO Venues"}
@@ -427,7 +427,7 @@ export function EditorialHero({ locale }: { locale: Locale }) {
 
         {/* SUPPORT: Magnetic Reservations CTA + Watch Film */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.56, delay: 0.24, ease: EASE_OUT_EXPO }}
           className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6"
